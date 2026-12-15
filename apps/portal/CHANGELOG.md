@@ -2,6 +2,24 @@
 
 # Changelog — `portal` (`portal.xernerx.com`)
 
+## 1.7.11
+
+### Patch Changes
+
+- ## Scoped Vercel Deployment Installs
+  
+  Configured scoped pnpm workspace installation for Xernerx Portal deployments so Vercel builds only install `portal` and its direct workspace dependencies.
+  
+  ### Changed
+  
+  - **Vercel Deployment Configuration (`apps/portal/vercel.json`)**: Added `"installCommand": "pnpm install --filter portal..."` to prevent unrelated workspace packages from being installed during Xernerx Portal deployments.
+- Updated dependencies
+  - @xernerx/components@0.22.0
+  - @xernerx/lib@1.32.0
+  - @xernerx/providers@0.26.1
+  - @xernerx/ui@0.11.1
+  - @xernerx/feedback@0.7.6
+
 ## 1.7.10
 
 ### Patch Changes

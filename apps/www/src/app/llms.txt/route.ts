@@ -27,6 +27,7 @@ export async function GET() {
 - [Xernerx Store](https://store.xernerx.com/): Ultra Ecosystem bundle, Virtue Pass, YourApps Pass, To-Do List Bot Pass, Metamorphosis Pass, Zodiac Pass, Developer Pro API plan, and the Credit Store Cosmetics Vault.
 - [Xernerx Info & Support Hub](https://info.xernerx.com/): Live 9-service status matrix (/status), public roadmap (/roadmap), community suggestions (/suggestions), bug tracker (/issues), unified changelog (/changelog), and FAQ (/faq).
 - [Xernerx Newsroom & Blog](https://blog.xernerx.com/): Official engineering deep-dives, security architecture reports, product announcements, and RSS feed (/rss.xml).
+- [Xernerx Translate](https://translate.xernerx.com/): Self-hosted neural machine translation workspace and Bearer-authenticated API (/api) supporting 200+ languages via LibreTranslate and Meta NLLB-200 with zero persistent text storage.
 - [Xernerx Desktop Client Download](https://www.xernerx.com/download): Native Electron companion app for Windows, macOS, and Linux with multi-account session isolation and an always-on-top in-game overlay (/overlay).
 
 ## Open-Source TypeScript SDKs & NPM Packages
@@ -52,10 +53,12 @@ export async function GET() {
 
 ## Security, Privacy & Legal Compliance
 
-- [Platform & Bot Security Architecture](https://www.xernerx.com/security): Zero message content logging in Virtue, Universal 3-Tier Privacy Truth (Public, Limited, Private), SHA-256 hashed API tokens with optional TTL & IP allowlists, and self-service data deletion.
+- [Platform & Bot Security Architecture](https://www.xernerx.com/security): Zero message content logging in Virtue & YourApps, ephemeral translation processing in Metamorphosis & Xernerx Translate, Universal 3-Tier Privacy Truth (Public, Limited, Private), cryptographically random scoped Bearer API tokens with optional TTL & IP allowlists, SHA-256 hashed mobile session tokens, and self-service data deletion.
 - [Terms of Service](https://www.xernerx.com/terms)
 - [Privacy Policy](https://www.xernerx.com/privacy)
 - [Cookie Policy](https://www.xernerx.com/cookies)
+- [Software & Ecosystem License](https://www.xernerx.com/license)
+- [Internal Developer Policy](https://www.xernerx.com/developer-policy)
 - [Full LLM Context Reference](https://www.xernerx.com/llms-full.txt)
 `;
 

@@ -1,4 +1,5 @@
 {
+	"installCommand": "pnpm install --filter account...",
 	"ignoreCommand": "node ../../.xernerx/cli/vercel-ignore.mjs account",
 	"git": {
 		"deploymentEnabled": {

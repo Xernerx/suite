@@ -22,6 +22,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 		{ url: `${baseUrl}/privacy`, lastModified: now, changeFrequency: 'monthly', priority: 0.5 },
 		{ url: `${baseUrl}/cookies`, lastModified: now, changeFrequency: 'monthly', priority: 0.5 },
 		{ url: `${baseUrl}/license`, lastModified: now, changeFrequency: 'monthly', priority: 0.5 },
+		{ url: `${baseUrl}/developer-policy`, lastModified: now, changeFrequency: 'monthly', priority: 0.5 },
 	];
 
 	// Include canonical multi-option invite chooser pages (never /invites/<bot>/<preset> OAuth redirect endpoints)

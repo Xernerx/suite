@@ -1,4 +1,5 @@
 {
+	"installCommand": "pnpm install --filter haste...",
 	"ignoreCommand": "node ../../.xernerx/cli/vercel-ignore.mjs haste",
 	"git": {
 		"deploymentEnabled": {

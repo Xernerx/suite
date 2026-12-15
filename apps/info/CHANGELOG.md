@@ -2,6 +2,32 @@
 
 # info
 
+## 1.14.0
+
+### Minor Changes
+
+- ## Interactive Translate Languages FAQ Table & Scoped Builds
+  
+  Added an interactive searchable and filterable supported-languages table to the Xernerx Info FAQ for Xernerx Translate, and scoped cloud deployment installs.
+  
+  ### Added
+  
+  - **Supported Translate Languages FAQ Table**: Added an interactive table in the FAQ Translations section displaying supported languages, native names, language codes, and translation engines (`LibreTranslate` vs. `Meta NLLB-200`) with instant search and engine filter pills.
+  
+  ### Changed
+  
+  - **FAQ Search Indexing**: Indexed all supported translation languages, codes, and engine names into page-wide FAQ search.
+  - **Deployment Build Pipeline**: Scoped cloud deployment installs exclusively to Xernerx Info and its shared libraries, reducing build install size and speeding up release rollouts.
+
+### Patch Changes
+
+- Updated dependencies
+  - @xernerx/components@0.22.0
+  - @xernerx/lib@1.32.0
+  - @xernerx/providers@0.26.1
+  - @xernerx/ui@0.11.1
+  - @xernerx/feedback@0.7.6
+
 ## 1.13.8
 
 ### Patch Changes

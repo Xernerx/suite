@@ -1,4 +1,5 @@
 {
+	"installCommand": "pnpm install --filter translate...",
 	"ignoreCommand": "node ../../.xernerx/cli/vercel-ignore.mjs translate",
 	"git": {
 		"deploymentEnabled": {

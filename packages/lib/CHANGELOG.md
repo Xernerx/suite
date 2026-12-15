@@ -2,6 +2,23 @@
 
 # @xernerx/lib
 
+## 1.32.0
+
+### Minor Changes
+
+- ## Expanded FAQ Blueprints, Translate Language Catalog & December 2026 Policy Dictionaries
+  
+  Added the canonical Xernerx Translate supported languages catalog, twelve new FAQ blueprint cards across platform and account categories, and updated all six legal and security policy dictionaries.
+  
+  ### Added
+  
+  - **Translate Languages Catalog (`faqTranslateLanguages.ts`)**: Added `FAQ_TRANSLATE_LANGUAGES_CATALOG` covering LibreTranslate and Meta NLLB-200 language names, native names, ISO codes, and engine tags.
+  - **Expanded FAQ Blueprints & Subdomains**: Added 12 new FAQ cards (Blog Newsroom, Mobile Companion App, Official First-Party Bots, Bot Releases & Changelogs, Server Vitals & Reviews, Virtue Config Portability, Compare Bots & Servers, Organization Credit Treasuries, Vote & Daily Gift Reminders, Achievements & Referrals, Xernerx Translate overview, and Supported Translate Languages), added `translate` and `panel` to `FAQ_SUBDOMAINS_CATALOG`, and added `/license` and `/developer-policy` quick links.
+  
+  ### Changed
+  
+  - **Policy & FAQ Dictionaries (`en-GB.json`)**: Added 47 new keys and updated 57 existing keys across all six policy namespaces (`www.terms`, `www.privacy`, `www.cookies`, `www.security`, `www.license`, `www.developerPolicy`) and FAQ namespaces (`faq.*`), pruning modified keys across non-source locale files.
+
 ## 1.31.0
 
 ### Minor Changes

@@ -68,6 +68,9 @@ export default function Page() {
 						<PolicySubsection code="4.4" id="api-usage-4-4">
 							{t('www.terms.sections.apiUsage.items.3')}
 						</PolicySubsection>
+						<PolicySubsection code="4.5" id="api-usage-4-5">
+							{t('www.terms.sections.apiUsage.items.4')}
+						</PolicySubsection>
 					</div>
 				</div>
 			),
@@ -259,7 +262,7 @@ export default function Page() {
 							>
 								{t('www.terms.header.title')}
 							</h1>
-							<div className="text-sm font-medium tracking-wide uppercase text-(--text-muted)">{t('www.terms.header.effectiveDate')} 20 November 2026</div>
+							<div className="text-sm font-medium tracking-wide uppercase text-(--text-muted)">{t('www.terms.header.effectiveDate')} 15 December 2026</div>
 						</header>
 
 						<div className="bg-(--foreground)/30 backdrop-blur-md border border-(--border)/10 rounded-3xl p-10 shadow-sm space-y-16">

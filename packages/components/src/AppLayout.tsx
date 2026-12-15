@@ -19,6 +19,7 @@ import {
 	LoadingProvider,
 	useSession,
 	signOut,
+	useCookie,
 	useEnvironment,
 } from '@xernerx/providers';
 import { usePathname } from 'next/navigation';
@@ -81,6 +82,17 @@ function AuthWatcher() {
 	return null;
 }
 
+function AdSenseConsentGate({ enableAds, isAdExcludedRoute }: { enableAds: boolean; isAdExcludedRoute: boolean }) {
+	const { preferences } = useCookie();
+	const clientId = process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID;
+
+	if (!enableAds || isAdExcludedRoute || !clientId || !preferences?.marketing) {
+		return null;
+	}
+
+	return <script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${clientId}`} crossOrigin="anonymous" />;
+}
+
 export function AppLayout({
 	dictionary,
 	children,
@@ -93,7 +105,7 @@ export function AppLayout({
 	enableAds?: boolean;
 }) {
 	const pathname = usePathname() || '/';
-	const isAdExcludedRoute = /^\/(?:terms|privacy|cookies|security|disclaimer|contact|applications|invites|login|logout|overlay)(?:\/|$)/i.test(pathname);
+	const isAdExcludedRoute = /^\/(?:terms|privacy|cookies|security|license|developer-policy|disclaimer|contact|applications|invites|login|logout|overlay)(?:\/|$)/i.test(pathname);
 
 	if (typeof window !== 'undefined') {
 		const w = window as any;
@@ -159,9 +171,6 @@ export function AppLayout({
 			}}
 		>
 			<ThemeScript />
-			{enableAds && !isAdExcludedRoute && process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID && (
-				<script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID}`} crossOrigin="anonymous" />
-			)}
 
 			<DictionaryProvider dictionary={dictionary}>
 				<EnvironmentProvider initialEnvironment={initialEnvironment}>
@@ -176,6 +185,7 @@ export function AppLayout({
 												<SidebarProvider>
 													<ShortcutsProvider>
 														<CookieProvider>
+															<AdSenseConsentGate enableAds={enableAds} isAdExcludedRoute={isAdExcludedRoute} />
 															<VersionTracker />
 															<SupportProvider>
 																<LoadingProvider>

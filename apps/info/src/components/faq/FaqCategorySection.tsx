@@ -2,10 +2,11 @@
 'use client';
 
 import { Command, Compass, Globe, HelpCircle } from 'lucide-react';
-import { FAQ_BLUEPRINTS, FAQ_SUBDOMAINS_CATALOG, type FaqInteractiveAction, type RawCardBlueprint, type RawCategoryBlueprint } from '@xernerx/lib';
+import { FAQ_BLUEPRINTS, FAQ_SUBDOMAINS_CATALOG, FAQ_TRANSLATE_LANGUAGES_CATALOG, type FaqInteractiveAction, type RawCardBlueprint, type RawCategoryBlueprint } from '@xernerx/lib';
 import { useDictionary, useShortcuts } from '@xernerx/providers';
 import { CollapsibleCard } from '@xernerx/ui';
 import { FaqInlineLink, FaqQuickLinks } from './FaqQuickLinks';
+import { FaqTranslateLanguagesTable } from './FaqTranslateLanguagesTable';
 
 const HTML_TAG_REGEX = /<[a-z][\s\S]*>/i;
 
@@ -40,6 +41,11 @@ export function buildCardSearchableText(card: RawCardBlueprint, categoryTitle: s
 			t('faq.environments.table.dev.label'),
 			t('faq.environments.table.dev.description')
 		);
+	} else if (card.tableType === 'translateLanguages') {
+		parts.push(t('faq.translations.table.engineLibre'), t('faq.translations.table.engineNllb'));
+		for (const lang of FAQ_TRANSLATE_LANGUAGES_CATALOG) {
+			parts.push(lang.name, lang.nativeName, lang.code);
+		}
 	}
 
 	return parts.join(' ').toLowerCase();
@@ -95,7 +101,11 @@ export default function FaqCategorySection({ categoryId, searchQuery = '' }: { c
 		);
 	};
 
-	const renderTable = (tableType: 'subdomains' | 'environments') => {
+	const renderTable = (tableType: 'subdomains' | 'environments' | 'translateLanguages') => {
+		if (tableType === 'translateLanguages') {
+			return <FaqTranslateLanguagesTable pageSearchQuery={searchQuery} />;
+		}
+
 		if (tableType === 'subdomains') {
 			return (
 				<div className="overflow-x-auto rounded-2xl border border-(--border)/10">

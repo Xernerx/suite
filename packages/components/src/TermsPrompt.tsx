@@ -16,8 +16,8 @@ export function TermsPrompt() {
 	const [submitting, setSubmitting] = useState(false);
 
 	// These dates are automatically bumped by the `suite commit` script
-	const TERMS_VERSION = new Date('2026-11-20T00:00:00Z').getTime();
-	const PRIVACY_VERSION = new Date('2026-11-20T00:00:00Z').getTime();
+	const TERMS_VERSION = new Date('2026-12-15T00:00:00Z').getTime();
+	const PRIVACY_VERSION = new Date('2026-12-15T00:00:00Z').getTime();
 
 	useEffect(() => {
 		// Don't block the screen if they are currently trying to read the policies!

@@ -13,7 +13,7 @@ allowBuilds:
     electron: true
     electron-winstaller: true
     esbuild: true
-    mongodb-memory-server: true
+    mongodb-memory-server: false
     sharp: true
     ssh2: false
     unrs-resolver: true

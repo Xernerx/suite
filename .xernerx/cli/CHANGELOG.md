@@ -2,6 +2,20 @@
 
 # @xernerx/cli
 
+## 2.9.3
+
+### Patch Changes
+
+- ## Scoped Vercel Installs & Disable Eager MongoDB Binary Download
+  
+  Eliminated full-monorepo installs and redundant build-step reinstalls on Vercel deployments, and stopped `mongodb-memory-server` from downloading its 122 MB binary during `pnpm install`.
+  
+  ### Changed
+  
+  - **Vercel Build Preparation (`prepare-package.mjs`)**: Skipped the redundant second scoped `pnpm install` on Vercel (`process.env.VERCEL`) when the target app's `node_modules` directory is already populated by the Install step.
+  - **Workspace Build Allowlist (`pnpm-workspace.yaml`)**: Set `allowBuilds.mongodb-memory-server` to `false` so `pnpm install` no longer eagerly downloads `mongod` in CI, Docker, or cloud builds (while still downloading lazily on demand if `pnpm dev` spawns local MongoDB).
+  - **App Deployment Configs (`apps/*/vercel.json`)**: Added `"installCommand": "pnpm install --filter <app>..."` across all 15 web application `vercel.json` configs to keep repository settings aligned with Vercel projects.
+
 ## 2.9.2
 
 ### Patch Changes

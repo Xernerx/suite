@@ -43,8 +43,11 @@ function shouldRunScopedInstall() {
 	const localNodeModules = path.join(cwd, 'node_modules');
 	if (!fs.existsSync(localNodeModules)) return true;
 
-	const isCIOrContainer =
-		process.env.CI === 'true' || process.env.CI === '1' || Boolean(process.env.VERCEL) || Boolean(process.env.NIXPACKS_METADATA) || Boolean(process.env.CONTAINER) || fs.existsSync('/.dockerenv');
+	// On Vercel, each project's Install Command runs a scoped pnpm install before build;
+	// skip repeating a second install when node_modules is already populated.
+	if (process.env.VERCEL) return false;
+
+	const isCIOrContainer = process.env.CI === 'true' || process.env.CI === '1' || Boolean(process.env.NIXPACKS_METADATA) || Boolean(process.env.CONTAINER) || fs.existsSync('/.dockerenv');
 
 	if (isCIOrContainer) return true;
 

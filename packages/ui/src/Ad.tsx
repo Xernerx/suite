@@ -3,6 +3,7 @@
 
 import { useEffect, useRef } from 'react';
 import Script from 'next/script';
+import { useCookie } from '@xernerx/providers';
 
 export interface AdProps {
 	type?: 'square' | 'rectangle';
@@ -16,15 +17,25 @@ const AD_SLOTS: Record<'square' | 'rectangle', string> = {
 };
 
 export function Ad({ type = 'rectangle', className = '' }: AdProps) {
+	const { preferences } = useCookie();
+	const marketingAllowed = Boolean(preferences?.marketing);
 	const pushedRef = useRef(false);
 
 	useEffect(() => {
+		if (!marketingAllowed) {
+			pushedRef.current = false;
+			return;
+		}
 		if (pushedRef.current) return;
 		pushedRef.current = true;
 		try {
 			((window as any).adsbygoogle = (window as any).adsbygoogle || []).push({});
 		} catch {}
-	}, [type]);
+	}, [marketingAllowed, type]);
+
+	if (!marketingAllowed) {
+		return null;
+	}
 
 	return (
 		<div className={`rounded-3xl border border-(--border)/10 bg-(--foreground)/30 backdrop-blur-md overflow-hidden p-2 ${className}`.trim()}>

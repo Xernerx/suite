@@ -2,6 +2,24 @@
 
 # cdn
 
+## 1.5.6
+
+### Patch Changes
+
+- ## Faster Scoped Cloud Deployments
+  
+  Configured scoped deployment installs for Xernerx CDN so updates build and ship faster without installing unrelated platform packages.
+  
+  ### Changed
+  
+  - **Deployment Build Pipeline**: Scoped cloud deployment installs exclusively to Xernerx CDN and its shared libraries, reducing build install size and speeding up release rollouts.
+- Updated dependencies
+  - @xernerx/components@0.22.0
+  - @xernerx/lib@1.32.0
+  - @xernerx/providers@0.26.1
+  - @xernerx/ui@0.11.1
+  - @xernerx/feedback@0.7.6
+
 ## 1.5.5
 
 ### Patch Changes
