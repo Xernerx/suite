@@ -2,6 +2,13 @@
 
 # `@xernerx/app`
 
+## 2.7.9
+
+### Patch Changes
+
+- Updated dependencies
+  - @xernerx/lib@1.32.0
+
 ## 2.7.8
 
 ### Patch Changes

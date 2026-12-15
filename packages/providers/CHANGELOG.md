@@ -2,6 +2,20 @@
 
 # @xernerx/providers
 
+## 0.26.1
+
+### Patch Changes
+
+- ## Updated Cookie Policy Consent Version
+  
+  Bumped the Cookie Policy consent version to trigger a fresh preference prompt following the December 2026 Cookie Policy and marketing consent updates.
+  
+  ### Changed
+  
+  - **Cookie Consent Version (`CookieProvider`)**: Updated `COOKIES_VERSION` from `2026-11-20T00:00:00Z` to `2026-12-15T00:00:00Z`.
+- Updated dependencies
+  - @xernerx/lib@1.32.0
+
 ## 0.26.0
 
 ### Minor Changes

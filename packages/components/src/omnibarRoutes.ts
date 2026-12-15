@@ -61,6 +61,7 @@ export const SUBDOMAIN_ROUTES: Record<string, { path: string; label: string }[]>
 		{ path: '/', label: 'Documentation Home' },
 		{ path: '/api/v1', label: 'v1 REST API Reference' },
 		{ path: '/cdn', label: 'CDN Media Reference' },
+		{ path: '/translate', label: 'Translate API Reference' },
 		{ path: '/websocket', label: 'WebSocket Gateway Reference' },
 		{ path: '/packages', label: 'TypeScript SDK Packages' },
 	],

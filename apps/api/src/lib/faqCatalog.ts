@@ -1,7 +1,7 @@
 /** @format */
 
 import { dictionary, type Locale, locales } from '@xernerx/lib/server';
-import { FAQ_BLUEPRINTS, FAQ_SUBDOMAINS_CATALOG } from './faqBlueprints';
+import { FAQ_BLUEPRINTS, FAQ_SUBDOMAINS_CATALOG, FAQ_TRANSLATE_LANGUAGES_CATALOG } from './faqBlueprints';
 
 export interface FaqQuickLinkItem {
 	label: string;
@@ -130,6 +130,16 @@ export async function buildFaqCatalog(requestedLocale?: string | null, reqUrl?: 
 						[t('faq.environments.table.canary.label'), '*.canary.xernerx.com', t('faq.environments.table.canary.description')],
 						[t('faq.environments.table.dev.label'), '*.dev.xernerx.com', t('faq.environments.table.dev.description')],
 					],
+				};
+			} else if (card.tableType === 'translateLanguages') {
+				table = {
+					headers: [t('faq.translations.table.language'), t('faq.translations.table.nativeName'), t('faq.translations.table.code'), t('faq.translations.table.engine')],
+					rows: FAQ_TRANSLATE_LANGUAGES_CATALOG.map((lang) => [
+						lang.name,
+						lang.nativeName,
+						lang.code,
+						lang.engine === 'libretranslate' ? t('faq.translations.table.engineLibre') : t('faq.translations.table.engineNllb'),
+					]),
 				};
 			}
 

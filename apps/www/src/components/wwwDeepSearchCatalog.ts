@@ -139,7 +139,7 @@ export function buildWwwStaticSearchEntries(params: {
 			title: t('www.developerPolicy.header.title'),
 			description: t('www.developerPolicy.header.subtitle'),
 			subLabel: 'xernerx.com/developer-policy',
-			keywords: 'developer policy internal engineering governance secrets canary soak branches changesets rbac legal',
+			keywords: 'developer policy internal engineering governance secrets confidentiality audit log bots info command sdk apache legal',
 			href: '/developer-policy',
 		},
 		{
@@ -174,7 +174,7 @@ export function buildWwwStaticSearchEntries(params: {
 			id: 'page-compare',
 			category: 'pages',
 			title: 'Compare Bots & Servers Studio',
-			description: 'Compare up to 4 Discord bots or community servers side-by-side across stats, features, and verification.',
+			description: 'Compare any two public Discord bots or community servers side-by-side across stats, features, and verification.',
 			subLabel: 'app.xernerx.com/compare',
 			keywords: 'compare vs comparison side by side bots servers stats metrics',
 			href: getEnvUrl('https://app.xernerx.com/compare'),
@@ -222,6 +222,16 @@ export function buildWwwStaticSearchEntries(params: {
 			href: getEnvUrl('https://info.xernerx.com'),
 			external: true,
 		},
+		{
+			id: 'page-translate',
+			category: 'pages',
+			title: 'Xernerx Translate',
+			description: 'Self-hosted 202-language neural translation workspace and Developer Translate API with zero third-party data sharing.',
+			subLabel: 'translate.xernerx.com',
+			keywords: 'translate translation languages libretranslate nllb neural auto-detect localization api',
+			href: getEnvUrl('https://translate.xernerx.com'),
+			external: true,
+		},
 	];
 
 	const officialBots: WwwSearchResult[] = (
@@ -230,7 +240,7 @@ export function buildWwwStaticSearchEntries(params: {
 			['yourapps', 'yourapps forms applications recruitment appeals modals discord bot'],
 			['todo', 'todo list bot tasks boards productivity discord'],
 			['zodiac', 'zodiac astrology horoscopes discord bot'],
-			['metamorphosis', 'metamorphosis logging moderation discord bot'],
+			['metamorphosis', 'metamorphosis translate translation multilingual bridge languages discord bot'],
 		] as const
 	).map(([slug, keywords]) => ({
 		id: `bot-${slug}`,

@@ -3,6 +3,7 @@
 import { type RawCategoryBlueprint, FAQ_PLATFORM_AND_COMMUNITY_BLUEPRINTS, c, ql } from './faqBlueprintsPlatform';
 
 export { FAQ_SUBDOMAINS_CATALOG, type FaqInteractiveAction, type RawCardBlueprint, type RawCategoryBlueprint } from './faqBlueprintsPlatform';
+export { FAQ_TRANSLATE_LANGUAGES_CATALOG, type FaqTranslateEngineId, type FaqTranslateLanguageEntry } from './faqTranslateLanguages';
 
 const FAQ_ACCOUNT_AND_DEVS_BLUEPRINTS: RawCategoryBlueprint[] = [
 	{
@@ -171,6 +172,17 @@ const FAQ_ACCOUNT_AND_DEVS_BLUEPRINTS: RawCategoryBlueprint[] = [
 				['faq.preferences.card8.description'],
 				[ql('notificationPrefs', 'https://account.xernerx.com/?tab=notifications', 'account.xernerx.com/notifications'), ql('storeHub', 'https://store.xernerx.com', 'store.xernerx.com')]
 			),
+			c(
+				'card12',
+				'vote-daily-gift-reminders',
+				'faq.preferences.card12.title',
+				['faq.preferences.card12.description'],
+				[
+					ql('notificationPrefs', 'https://account.xernerx.com/?tab=notifications', 'account.xernerx.com/notifications'),
+					ql('billingTab', 'https://account.xernerx.com/?tab=billing', 'account.xernerx.com/billing'),
+					ql('leaderboards', 'https://app.xernerx.com/leaderboard', 'app.xernerx.com/leaderboard'),
+				]
+			),
 		],
 	},
 	{
@@ -202,6 +214,8 @@ const FAQ_ACCOUNT_AND_DEVS_BLUEPRINTS: RawCategoryBlueprint[] = [
 					ql('privacyPolicy', 'https://www.xernerx.com/privacy', 'xernerx.com/privacy'),
 					ql('cookiePolicy', 'https://www.xernerx.com/cookies', 'xernerx.com/cookies'),
 					ql('securityPolicy', 'https://www.xernerx.com/security', 'xernerx.com/security'),
+					ql('licensePolicy', 'https://www.xernerx.com/license', 'xernerx.com/license'),
+					ql('developerPolicy', 'https://www.xernerx.com/developer-policy', 'xernerx.com/developer-policy'),
 				]
 			),
 			c(
@@ -361,6 +375,16 @@ const FAQ_ACCOUNT_AND_DEVS_BLUEPRINTS: RawCategoryBlueprint[] = [
 					ql('exploreBots', 'https://app.xernerx.com/bots', 'app.xernerx.com/bots'),
 					ql('billingTab', 'https://account.xernerx.com/?tab=billing', 'account.xernerx.com/billing'),
 					ql('supporters', 'https://app.xernerx.com/supporters', 'app.xernerx.com/supporters'),
+				]
+			),
+			c(
+				'card11',
+				'achievements-and-referrals',
+				'faq.credits.card11.title',
+				['faq.credits.card11.description'],
+				[
+					ql('billingTab', 'https://account.xernerx.com/?tab=billing', 'account.xernerx.com/billing'),
+					ql('profileSettings', 'https://account.xernerx.com/?tab=profile', 'account.xernerx.com/profile'),
 				]
 			),
 		],
@@ -629,6 +653,25 @@ const FAQ_ACCOUNT_AND_DEVS_BLUEPRINTS: RawCategoryBlueprint[] = [
 				'faq.translations.card5.title',
 				['faq.translations.card5.description'],
 				[ql('languagePrefs', 'https://account.xernerx.com/?tab=language', 'account.xernerx.com/language'), ql('cookiePolicy', 'https://www.xernerx.com/cookies', 'xernerx.com/cookies')]
+			),
+			c(
+				'card6',
+				'what-is-xernerx-translate',
+				'faq.translations.card6.title',
+				['faq.translations.card6.p1', 'faq.translations.card6.p2'],
+				[
+					ql('xernerxTranslate', 'https://translate.xernerx.com', 'translate.xernerx.com'),
+					ql('translateApiDocs', 'https://docs.xernerx.com/translate', 'docs.xernerx.com/translate'),
+					ql('storeHub', 'https://store.xernerx.com', 'store.xernerx.com'),
+				]
+			),
+			c(
+				'card7',
+				'supported-translate-languages',
+				'faq.translations.card7.title',
+				['faq.translations.card7.description'],
+				[ql('xernerxTranslate', 'https://translate.xernerx.com', 'translate.xernerx.com'), ql('translateApiDocs', 'https://docs.xernerx.com/translate', 'docs.xernerx.com/translate')],
+				{ tableType: 'translateLanguages' }
 			),
 		],
 	},

@@ -1,4 +1,5 @@
 {
+	"installCommand": "pnpm install --filter panel...",
 	"ignoreCommand": "node ../../.xernerx/cli/vercel-ignore.mjs panel",
 	"git": {
 		"deploymentEnabled": {

@@ -53,10 +53,10 @@ export async function GET() {
 - **Official Invite Link**: https://www.xernerx.com/invites/todo
 - **Key Capabilities**: Personal Discord checklists, shared guild task boards, priority statuses, due reminders, and dashboard synchronization with strict personal vs. server board isolation.
 
-### 2.4 Metamorphosis — Dynamic Voice & Multilingual Translation Discord Bot
+### 2.4 Metamorphosis — Real-Time Multilingual Translation Discord Bot
 - **Canonical Bot Profile**: https://app.xernerx.com/bots/metamorphosis (Discord Application ID: \`881678826906730547\`)
 - **Official Invite Link**: https://www.xernerx.com/invites/metamorphosis
-- **Key Capabilities**: On-demand temporary voice channel creation, automated room permission management, real-time multilingual message translation, and language role routing.
+- **Key Capabilities**: Real-time multilingual Discord translation supporting on-demand \`/translate\` and message context commands, automatic multilingual Bridge Channels, per-server language & mention-sanitization filters, and ephemeral in-memory text processing with zero chat transcript archiving.
 
 ### 2.5 Zodiac — Astrology, Horoscopes & Compatibility Discord Bot
 - **Canonical Bot Profile**: https://app.xernerx.com/bots/zodiac (Discord Application ID: \`950251264095162418\`)
@@ -78,7 +78,8 @@ Every resource across the Xernerx Suite (Users, Bots, Servers, Organizations, CD
 
 - **API Base URL**: \`https://api.xernerx.com/v1\`
 - **Interactive API Documentation**: https://docs.xernerx.com/api/v1
-- **Authentication**: Scoped \`Authorization: Bearer xrx_...\` tokens generated at https://account.xernerx.com/tokens. Tokens are hashed with SHA-256 at rest, remain long-lived by default with optional TTL expiration (\`expiresAt\`), and support optional IPv4/IPv6 allowlists (\`allowedIps\`).
+- **Authentication**: Scoped \`Authorization: Bearer xrn_...\` / \`xrx_...\` tokens generated at https://account.xernerx.com/tokens (with optional TTL expiration \`expiresAt\`, optional IPv4/IPv6 allowlists \`allowedIps\`, and granular \`secure\`, \`websocket\`, and \`translate\` scopes). Mobile companion sessions are separately protected with SHA-256 hashed session tokens in hardware-backed Expo SecureStore.
+- **Xernerx Translate API**: \`https://translate.xernerx.com/api\` — Bearer-authenticated neural machine translation across 200+ languages powered by self-hosted LibreTranslate & Meta NLLB-200 with zero persistent text storage (Free vs. Premium tiers).
 - **Key Public v1 Endpoints**:
   - \`GET /v1/status\` & \`GET /v1/status/badge.svg\`: Live platform health and embeddable SVG status badge.
   - \`GET /v1/leaderboard\`: Top bots, servers, and user daily streaks.

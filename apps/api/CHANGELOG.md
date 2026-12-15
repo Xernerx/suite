@@ -2,6 +2,32 @@
 
 # api
 
+## 0.40.0
+
+### Minor Changes
+
+- ## Hardened Account Deletion Cleanup, Translate FAQ Catalog & Scoped Builds
+  
+  Expanded self-service account deletion to clean up mobile sessions, auth approvals, API tokens, and panel SSH keys without retaining PII in audit logs, added Translate language catalog output to the FAQ API, and scoped Vercel installs.
+  
+  ### Added
+  
+  - **Translate Languages FAQ Table Data**: Added `translateLanguages` table generation (`FAQ_TRANSLATE_LANGUAGES_CATALOG`) to `buildFaqCatalog` and re-exported translate catalog types from `apps/api/src/lib/faqBlueprints.ts`.
+  
+  ### Changed
+  
+  - **Complete Account Deletion & PII Scrubbing**: Updated `handleDeleteUserById` to delete associated `MobileSession`, `AuthApprovalRequest`, single-owner `Token` (and pull user IDs from shared tokens), and `PanelSshKey` records, while removing user name and email PII from `user.delete` audit log entries.
+  - **Vercel Deployment Configuration (`apps/api/vercel.json`)**: Added `"installCommand": "pnpm install --filter api..."` to prevent unrelated workspace packages from being installed during Xernerx API deployments.
+
+### Patch Changes
+
+- Updated dependencies
+  - @xernerx/components@0.22.0
+  - @xernerx/lib@1.32.0
+  - @xernerx/providers@0.26.1
+  - @xernerx/ui@0.11.1
+  - @xernerx/feedback@0.7.6
+
 ## 0.39.0
 
 ### Minor Changes

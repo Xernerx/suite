@@ -10,15 +10,16 @@ import { PageFaqSection } from '@/components/PageFaqSection';
 import { PolicySubsection, PolicyTocSidebar } from '@/components/PolicySubsection';
 
 const PLAIN_TEXT_LICENSE = `XERNERX STUDIOS PROPRIETARY & SAAS LICENSE
-Version 1.0 — November 2026
+Version 1.1 — December 2026
 
 Copyright (c) 2022-2026 Xernerx Studios. All rights reserved.
 
 This software, source code, documentation, visual design system, and associated
 services (collectively, the "Software"), including the Xernerx Suite, Virtue,
 YourApps, Metamorphosis, Zodiac, To-Do List Bot, Xernerx App, Xernerx Bot,
-Xernerx Blog, Xernerx Haste, Xernerx CDN, Xernerx Docs, Xernerx Examples, and
-the Xernerx Desktop and Mobile Clients, are the proprietary property of Xernerx
+Xernerx Blog, Xernerx Haste, Xernerx CDN, Xernerx Translate, Xernerx Panel,
+Xernerx Hosting Node Daemon (Wings), Xernerx Docs, Xernerx Examples, and the
+Xernerx Desktop and Mobile Clients, are the proprietary property of Xernerx
 Studios ("Licensor").
 
 1. GRANT OF LIMITED SAAS & CLIENT ACCESS
@@ -27,8 +28,8 @@ Studios ("Licensor").
    limited, non-exclusive, non-transferable, non-sublicensable, revocable
    license to access and use the Software solely through the official hosted
    web applications (*.xernerx.com), official Discord bot instances, public
-   REST/WebSocket APIs, and official Desktop Client binaries distributed by
-   Xernerx Studios.
+   REST/WebSocket APIs, and official Desktop and Mobile Client binaries
+   distributed by Xernerx Studios.
 
    Authorized Xernerx Studios staff members, moderators, and translators are
    granted limited permission to clone, inspect, and execute this repository
@@ -42,7 +43,8 @@ Studios ("Licensor").
        schemas, or UI components of the Software to any third party.
    (b) Host, deploy, or operate a public, private, or commercial instance,
        clone, fork, or derivative service based on the Software (including
-       competing Discord bots, dashboards, pastebins, or API gateways).
+       competing Discord bots, dashboards, pastebins, hosting panels, or API
+       gateways).
    (c) Reverse-engineer, decompile, disassemble, scrape, or attempt to extract
        the source code, underlying algorithms, or private API endpoints of the
        Software, except to the minimum extent expressly required by applicable
@@ -54,9 +56,10 @@ Studios ("Licensor").
    This License grants no rights whatsoever to use the trade names, trademarks,
    service marks, logos, mascot artwork, domain names, or branding assets of
    Xernerx Studios—including "Xernerx", "Xernerx Studios", "Xernerx Suite",
-   "Virtue", "YourApps", "Metamorphosis", "Zodiac", "To-Do List Bot", and all
-   static media in \`packages/public\`. All goodwill generated from the use of
-   Xernerx Studios marks inures exclusively to Xernerx Studios.
+   "Xernerx Translate", "Xernerx Panel", "Virtue", "YourApps", "Metamorphosis",
+   "Zodiac", "To-Do List Bot", and all static media in \`packages/public\`. All
+   goodwill generated from the use of Xernerx Studios marks inures exclusively
+   to Xernerx Studios.
 
 4. CONTRIBUTOR LICENSE GRANT (CLA)
    By submitting any pull request, code, localization dictionary translation,

@@ -4346,7 +4346,7 @@
 				"badge": "Software & Ecosystem Licensing",
 				"title": "Xernerx Studios License",
 				"subtitle": "How the Xernerx Suite, official Discord bots, and open-source TypeScript SDKs are licensed across our ecosystem.",
-				"effectiveDate": "Version 1.0 • Effective Date: 17 November 2026"
+				"effectiveDate": "Version 1.1 • Effective Date: 15 December 2026"
 			},
 			"actions": {
 				"copy": "Copy Plain-Text LICENSE",
@@ -4357,8 +4357,8 @@
 				"overview": {
 					"title": "1. Two-Tier Ecosystem Licensing",
 					"content": "Xernerx Studios operates a two-tier licensing structure across the entire Xernerx Studios workspace, separating our hosted platform, client applications, official Discord bots, documentation, and starter examples from our open-source developer frameworks:",
-					"proprietaryTitle": "Tier 1 — Xernerx Proprietary & SaaS License v1.0:",
-					"proprietaryDesc": "Covers the Xernerx Suite monorepo (all 13 *.xernerx.com web applications including www, app, account, portal, store, docs, info, blog, admin, hosting, cdn, haste, and api, plus shared internal packages @xernerx/components, @xernerx/feedback, @xernerx/lib, @xernerx/providers, @xernerx/styles, @xernerx/ui, and @xernerx/cli), standalone and suite Discord bots (Virtue, YourApps, Metamorphosis, Zodiac, To-Do List Bot, Xernerx App, and Xernerx Bot), the real-time WebSocket gateway (services/websocket), the package documentation repository (docs), the starter examples repository (examples), organization governance (.github), and the Xernerx Desktop and Mobile Clients. Access is granted through official hosted interfaces; source code redistribution or competing commercial deployment is prohibited.",
+					"proprietaryTitle": "Tier 1 — Xernerx Proprietary & SaaS License v1.1:",
+					"proprietaryDesc": "Covers the Xernerx Suite monorepo (all 15 *.xernerx.com web applications including www, app, account, portal, store, docs, info, blog, admin, hosting, panel, translate, cdn, haste, and api, plus shared internal packages @xernerx/components, @xernerx/feedback, @xernerx/lib, @xernerx/providers, @xernerx/styles, @xernerx/ui, and @xernerx/cli), standalone and suite Discord bots (Virtue, YourApps, Metamorphosis, Zodiac, To-Do List Bot, Xernerx App, and Xernerx Bot), the real-time WebSocket gateway (services/websocket), the Xernerx Hosting Node Daemon (Wings in Xernerx/hosting), the package documentation repository (docs), the starter examples repository (examples), organization governance (.github), and the Xernerx Desktop and Mobile Clients. Access is granted through official hosted interfaces; source code redistribution or competing commercial deployment is prohibited.",
 					"openSourceTitle": "Tier 2 — Apache License, Version 2.0 (Open-Source NPM SDKs):",
 					"openSourceDesc": "Covers all 8 standalone public npm developer packages (@xernerx/framework, @xernerx/stats, @xernerx/commands, @xernerx/websocket, @xernerx/hooks, @xernerx/terminal, @xernerx/extension-builder, and xernerx). Developers may freely install, modify, and distribute these SDKs in commercial or personal projects under the standard Apache-2.0 terms."
 				},
@@ -4499,7 +4499,7 @@
 			"sections": {
 				"introduction": {
 					"title": "1. Introduction",
-					"content": "This Privacy Policy explains how Xernerx Studios (\"we\", \"our\", \"us\") collects, uses, and protects your personal data across the entire Xernerx Studios ecosystem—including all 13 *.xernerx.com web applications (xernerx.com, app.xernerx.com, account.xernerx.com, portal.xernerx.com, store.xernerx.com, docs.xernerx.com, info.xernerx.com, blog.xernerx.com, haste.xernerx.com, cdn.xernerx.com, admin.xernerx.com, hosting.xernerx.com, and api.xernerx.com), our standalone and suite Discord bots (Virtue, YourApps, To-Do List Bot, Metamorphosis, Zodiac, Xernerx App, and Xernerx Bot), our open-source TypeScript SDKs (@xernerx/framework, @xernerx/commands, @xernerx/extension-builder, @xernerx/hooks, @xernerx/stats, @xernerx/terminal, @xernerx/websocket, and xernerx), our real-time WebSocket gateway, and the Xernerx Desktop and Mobile client applications."
+					"content": "This Privacy Policy explains how Xernerx Studios (\"we\", \"our\", \"us\") collects, uses, and protects your personal data across the entire Xernerx Studios ecosystem—including all 15 *.xernerx.com web applications (xernerx.com, app.xernerx.com, account.xernerx.com, portal.xernerx.com, store.xernerx.com, docs.xernerx.com, info.xernerx.com, blog.xernerx.com, haste.xernerx.com, cdn.xernerx.com, translate.xernerx.com, admin.xernerx.com, hosting.xernerx.com, panel.xernerx.com, and api.xernerx.com), our standalone and suite Discord bots (Virtue, YourApps, To-Do List Bot, Metamorphosis, Zodiac, Xernerx App, and Xernerx Bot), our open-source TypeScript SDKs (@xernerx/framework, @xernerx/commands, @xernerx/extension-builder, @xernerx/hooks, @xernerx/stats, @xernerx/terminal, @xernerx/websocket, and xernerx), our real-time WebSocket gateway, our internal Wings hosting node daemon, and the Xernerx Desktop and Mobile client applications."
 				},
 				"dataCollected": {
 					"title": "2. Information We Collect",
@@ -4509,23 +4509,23 @@
 					},
 					"connections": {
 						"title": "Connected Third-Party Accounts:",
-						"desc": "If you optionally link external accounts (such as GitHub, Twitch, YouTube, X/Twitter, Spotify, Steam, Bungie, or Reddit) in Account Settings, we store the public account identifier, username, display name, avatar URL, profile URL, and your visibility preference (\"Show on Public Profile\"). We immediately discard OAuth access tokens after verifying your identity. For authorized staff members who link infrastructure providers (such as Vercel or Easypanel) for internal hosting management, connection credentials are kept strictly private and are never exposed on public profiles."
+						"desc": "If you optionally link external accounts (such as GitHub, Twitch, YouTube, X/Twitter, Spotify, Steam, Bungie, or Reddit) in Account Settings, we store the public account identifier, username, display name, avatar URL, profile URL, and your visibility preference (\"Show on Public Profile\"). We immediately discard OAuth access tokens after verifying your identity. For authorized staff members who configure infrastructure integrations in hosting.xernerx.com or panel.xernerx.com (such as Vercel, Easypanel, GitHub repository deployment PATs, or VPS SSH public keys and SHA-256 fingerprints), all secrets are encrypted at rest with AES-256-GCM, restricted strictly to authorized staff, and never exposed on public profiles."
 					},
 					"developers": {
 						"title": "For API, Portal, SDK & Bot Developers:",
-						"desc": "Scoped Bearer API tokens (with optional expiresAt TTL expiration dates and allowedIps IP allowlists), webhook URLs and secrets (for vote, review, and tip events verified via @xernerx/hooks), bot release changelogs, slash/context/message command registries synced via @xernerx/commands and @xernerx/framework, automated guild/user telemetry reported via @xernerx/stats, organization membership and treasury records, real-time WebSocket gateway telemetry (@xernerx/websocket), and configuration settings managed via portal.xernerx.com and our API."
+						"desc": "Scoped Bearer API tokens (including optional translate, secure, and websocket permissions, expiresAt TTL expiration dates, and allowedIps IP allowlists), webhook URLs and secrets (for vote, review, and tip events verified via @xernerx/hooks), bot release changelogs, slash/context/message command registries synced via @xernerx/commands and @xernerx/framework, automated guild/user telemetry reported via @xernerx/stats, organization membership and treasury records, real-time WebSocket gateway telemetry (@xernerx/websocket), and configuration settings managed via portal.xernerx.com and our API."
 					},
 					"botUsers": {
 						"title": "For Bot, Virtue Leveling, YourApps & Community End Users:",
-						"desc": "When you interact with a bot powered by Xernerx (Virtue, YourApps, Zodiac, Metamorphosis, To-Do List Bot, Xernerx App, or Xernerx Bot) or open a support ticket in an official Discord support channel, we process your Discord ID, guild IDs, command inputs, and support thread metadata (reported server, channel, command, and troubleshooting checklist responses). For Virtue (our standalone global and server leveling bot operating with least-privilege Guilds, GuildMessages, and GuildVoiceStates gateway intents and zero MessageContent intent), we track four progression tiers: Global Ecosystem Level & XP, Unified Server Level & XP, Server Text Level, XP & total message count (we only increment a numeric message counter and never receive or store raw message content), and Server Voice Level, XP & cumulative active seconds in non-AFK voice channels while undeafened with at least two eligible members (including streaming XP multipliers, without ever joining voice channels or recording audio). Virtue also evaluates stackable XP boost multipliers (/boost: published bot review, 12-hour vote window, Virtue Pass / Xernerx Ultra subscription, and Server Booster / role multipliers), caches non-sensitive server role and channel metadata (IDs, names, colors, and positions) to power static level-up role rewards (/roles), channel filters, and Dynamic Hoist Roles (automatically managing milestone hoist roles and color gradients within Discord's role cap), and reads your Xernerx Account theme, accent color, and locale preferences to render personalized /level and /leaderboard cards. For YourApps (our standalone forms and applications bot operating solely with Guilds and GuildMessages intents and zero MessageContent intent), we store server-configured position forms, your resumable application drafts, limited-privacy form attachments uploaded via cdn.xernerx.com/yourapps/upload, and the explicit form responses, follow-up clarifications, and reviewer decisions (including optional anonymous poll/feedback responses where your identity is hidden from staff cards) submitted via Discord Modals V2 or the web portal (/servers/[id]/applications/[appId]) so designated server reviewers can evaluate your application. You can toggle off \"Automatic Service Profiles\" in Account Settings at any time to prevent passive Discord activity from automatically creating or updating your Xernerx User and Virtue guild progression profiles, and you can permanently wipe all of your Virtue XP and leveling data across every server via the self-service \"Delete Virtue Data\" and \"Delete YourApps Data\" buttons in Account Settings (and server administrators can permanently wipe per-server Virtue or YourApps setup configurations via \"Delete Virtue Setup\" and \"Delete YourApps Setup\" in the Server Dashboard)."
+						"desc": "When you interact with a bot powered by Xernerx (Virtue, YourApps, Zodiac, Metamorphosis, To-Do List Bot, Xernerx App, or Xernerx Bot) or open a support ticket in an official Discord support channel, we process your Discord ID, guild IDs, command inputs, and support thread metadata (reported server, channel, command, and troubleshooting checklist responses). For Virtue (our standalone global and server leveling bot operating with least-privilege Guilds, GuildMessages, and GuildVoiceStates gateway intents and zero MessageContent intent), we track four progression tiers: Global Ecosystem Level & XP, Unified Server Level & XP, Server Text Level, XP & total message count (we only increment a numeric message counter and never receive or store raw message content), and Server Voice Level, XP & cumulative active seconds in non-AFK voice channels while undeafened with at least two eligible members (including streaming XP multipliers, without ever joining voice channels or recording audio). Virtue also evaluates stackable XP boost multipliers (/boost: published bot review, 12-hour vote window, Virtue Pass / Xernerx Ultra subscription, and Server Booster / role multipliers), caches non-sensitive server role and channel metadata (IDs, names, colors, and positions) to power static level-up role rewards (/roles), channel filters, and Dynamic Hoist Roles (automatically managing milestone hoist roles and color gradients within Discord's role cap), and reads your Xernerx Account theme, accent color, and locale preferences to render personalized /level and /leaderboard cards. For YourApps (our standalone forms and applications bot operating solely with Guilds and GuildMessages intents and zero MessageContent intent), we store server-configured position forms, your resumable application drafts, limited-privacy form attachments uploaded via cdn.xernerx.com/yourapps/upload, and the explicit form responses, follow-up clarifications, and reviewer decisions (including optional anonymous poll/feedback responses where your identity is hidden from staff cards) submitted via Discord Modals V2 or the web portal (/servers/[id]/applications/[appId]) so designated server reviewers can evaluate your application. For Metamorphosis (our multilingual Discord translation bot), we store only your optional language preferences, guild bridge channel rules, and server filter/banned-word settings; message text submitted via explicit translation commands or inside administrator-configured Bridge Channels is processed ephemerally in transit solely to deliver the translation and is never archived as chat logs. You can toggle off \"Automatic Service Profiles\" in Account Settings at any time to prevent passive Discord activity from automatically creating or updating your Xernerx User and Virtue guild progression profiles, and you can permanently wipe all of your Virtue XP and leveling data across every server via the self-service \"Delete Virtue Data\" and \"Delete YourApps Data\" buttons in Account Settings (and server administrators can permanently wipe per-server Virtue or YourApps setup configurations via \"Delete Virtue Setup\" and \"Delete YourApps Setup\" in the Server Dashboard)."
 					},
 					"cdnAndContent": {
-						"title": "CDN Media, Haste Pastes, Showcases & 3-Tier Privacy:",
-						"desc": "Files uploaded to cdn.xernerx.com, code and text snippets saved on haste.xernerx.com, profile showcases, and community bug/suggestion attachments are stored and served strictly according to our universal three-tier privacy model: Public (listed in public directories and accessible by anyone), Limited (unlisted from directories, leaderboards, and search results, but accessible via direct link or ID), and Private (strictly accessible only by the owner and explicitly authorized users or organization members). Haste pastes with a configured expiration (TTL) are automatically deleted upon expiry."
+						"title": "CDN Media, Haste Pastes, Xernerx Translate & 3-Tier Privacy:",
+						"desc": "Files uploaded to cdn.xernerx.com, code and text snippets saved on haste.xernerx.com, profile showcases, and community bug/suggestion attachments are stored and served strictly according to our universal three-tier privacy model: Public (listed in public directories and accessible by anyone), Limited (unlisted from directories, leaderboards, and search results, but accessible via direct link or ID), and Private (strictly accessible only by the owner and explicitly authorized users or organization members). Haste pastes with a configured expiration (TTL) are automatically deleted upon expiry. On Xernerx Translate (translate.xernerx.com and translate.xernerx.com/api), text submitted for translation is transmitted solely to our self-hosted LibreTranslate and Meta NLLB-200 neural engines running on Xernerx Studios infrastructure, processed ephemerally in volatile memory to return the translated result, never persisted to our databases or disk logs, and never used to train AI models. Your recent web translation history (up to 6 items) exists strictly in volatile browser tab memory and clears on page refresh. Client IP addresses are inspected transiently in memory solely to enforce per-minute rate limits and optional Bearer token IP allowlists."
 					},
 					"desktop": {
 						"title": "Xernerx Desktop & Mobile Clients:",
-						"desc": "In the Xernerx Desktop App, window state, update channel preferences (Stable/Canary), hotkey bindings, idle Privacy Shield settings, local Bot Runner configurations, and isolated multi-account session slots are stored locally on your machine. If you use Desktop Quick Capture, Watch-Folder auto-upload, or the Support \"Report Bug on Page\" screenshot tool, captured images are uploaded to your cdn.xernerx.com storage under Limited (unlisted) visibility. Local biometric unlock checks and the 60-second Clipboard Secret Guard execute locally on your device. In the Xernerx Mobile App (iOS & Android), your session token and device ID are stored in hardware-backed Expo SecureStore, biometric checks (Face ID / Touch ID / Android Biometrics) execute locally via the OS enclave without ever transmitting biometric data to our servers, and an optional Expo Push Token is stored solely to deliver login approval prompts and account alerts."
+						"desc": "In the Xernerx Desktop App, window state, update channel preferences (Stable/Canary), hotkey bindings, idle Privacy Shield settings, local Bot Runner configurations, and isolated multi-account session slots are stored locally on your machine. If you use Desktop Quick Capture, Watch-Folder auto-upload, or the Support \"Report Bug on Page\" screenshot tool, captured images are uploaded to your cdn.xernerx.com storage under Limited (unlisted) visibility. Local biometric unlock checks and the 60-second Clipboard Secret Guard execute locally on your device. In the Xernerx Mobile App (iOS & Android), your session token and device ID are stored in hardware-backed Expo SecureStore, biometric checks (Face ID / Touch ID / Android Biometrics) execute locally via the OS enclave without ever transmitting biometric data to our servers, optional Camera access (expo-camera) is used exclusively on-device to scan QR sign-in codes without saving or uploading images, and an optional Expo Push Token is stored solely to deliver login approval prompts and account alerts."
 					},
 					"usage": {
 						"title": "Usage & Diagnostic Data:",
@@ -4538,7 +4538,7 @@
 				},
 				"apiData": {
 					"title": "3. API, Open-Source SDKs & Developer Obligations",
-					"content": "When developers use our REST API (/v1/* and /secure/*), Haste API (/v1/haste), embeddable public widgets, outgoing webhooks, real-time WebSocket gateway (services/websocket), or our open-source npm packages (xernerx, @xernerx/framework, @xernerx/commands, @xernerx/extension-builder, @xernerx/hooks, @xernerx/stats, @xernerx/terminal, and @xernerx/websocket) to synchronize bot statistics, verify voter/reviewer/tipper engagement in memory, or fetch metadata, we collect and store only the necessary telemetry and engagement records to render public directory pages and provide analytics. Developers are strictly prohibited from transmitting unrequested personally identifiable information (PII) of their end users to our API or Haste service. We do not sell or share API data with third-party advertisers."
+					"content": "When developers use our REST API (/v1/* and /secure/*), Haste API (/v1/haste), Xernerx Translate API (translate.xernerx.com/api), embeddable public widgets, outgoing webhooks, real-time WebSocket gateway (services/websocket), or our open-source npm packages (xernerx, @xernerx/framework, @xernerx/commands, @xernerx/extension-builder, @xernerx/hooks, @xernerx/stats, @xernerx/terminal, and @xernerx/websocket) to synchronize bot statistics, translate text ephemerally, verify voter/reviewer/tipper engagement in memory, or fetch metadata, we collect and store only the necessary telemetry and engagement records to render public directory pages and provide analytics. Developers are strictly prohibited from transmitting unrequested personally identifiable information (PII) of their end users to our API, Translate, or Haste services. We do not sell or share API data with third-party advertisers."
 				},
 				"legalBasis": {
 					"title": "4. Legal Basis for Processing",
@@ -4564,17 +4564,17 @@
 				},
 				"retention": {
 					"title": "7. Data Retention",
-					"content": "We retain personal data only as long as necessary to provide our services and fulfill the purposes outlined in this Policy, unless longer retention is required by law (such as tax, billing, and accounting records). Code and text pastes created on haste.xernerx.com with an expiration timer (1 hour, 24 hours, 7 days, or 30 days) are automatically purged from our database upon expiration, and ephemeral QR/pairing sign-in tickets automatically expire after 3 minutes."
+					"content": "We retain personal data only as long as necessary to provide our services and fulfill the purposes outlined in this Policy, unless longer retention is required by law (such as tax, billing, and accounting records). Text submitted to translate.xernerx.com is processed strictly in volatile memory with zero database persistence. Code and text pastes created on haste.xernerx.com with an expiration timer (1 hour, 24 hours, 7 days, or 30 days) are automatically purged from our database upon expiration, and ephemeral QR/pairing sign-in tickets and Mobile Authenticator approval requests (AuthApprovalRequest) automatically expire after 3 minutes. Active mobile sessions, Expo push tokens, pending approval records, solo-owned API tokens, and staff SSH keys are immediately purged when you sign out or permanently delete your account. When you delete an account that carries an active abuse restriction (blacklisted) or an \"Automatic Service Profiles\" opt-out preference (services: false), we erase your username, email, profile, sessions, tokens, and progression while retaining only a minimal anonymized Discord ID tombstone flag strictly to prevent ban evasion or honor your opt-out preference under GDPR Art. 17(3) and Art. 6(1)(f)."
 				},
 				"security": {
 					"title": "8. Data Security",
-					"content": "We implement robust technical and organizational security measures, including AES-256-GCM encryption for cross-device sign-in tokens, HMAC-SHA256 signatures for outgoing developer webhooks, HTTP-only session cookies, scoped Bearer token authentication with optional TTL expiration dates (expiresAt) and IP allowlists (allowedIps), server-side cosmetic entitlement verification, and strict role-based access controls (see xernerx.com/security for our full architecture overview). However, no internet transmission or storage system is 100% secure."
+					"content": "We implement robust technical and organizational security measures, including AES-256-GCM encryption for cross-device sign-in tokens and staff infrastructure secrets (node secrets, service environment variables, and GitHub deployment PATs), SHA-256 hashing for mobile session tokens, HMAC-SHA256 signatures for outgoing developer webhooks and 60-second Wings daemon WebSocket tickets, HTTP-only Secure session cookies, scoped Bearer token authentication with optional TTL expiration dates (expiresAt) and IP allowlists (allowedIps), server-side cosmetic entitlement verification, and strict role-based access controls (see xernerx.com/security for our full architecture overview). However, no internet transmission or storage system is 100% secure."
 				},
 				"rights": {
 					"title": "9. Your Rights (GDPR & CCPA)",
 					"items": [
 						"Right to access and export your personal data (available any time via the self-service \"Download My Data (.json)\" tool in Account -> Settings and Account -> Activity).",
-						"Right to rectification, profile reset, permanent Virtue progression wipe (\"Delete Virtue Data\"), permanent YourApps submission & draft wipe (\"Delete YourApps Data\"), or permanent account deletion (available directly in Account -> Settings, even if your account is restricted from platform services).",
+						"Right to rectification, profile reset, permanent Virtue progression wipe (\"Delete Virtue Data\"), permanent YourApps submission & draft wipe (\"Delete YourApps Data\"), or permanent account deletion—which also revokes and erases mobile sessions, Expo push tokens, pending login approval records, solo API tokens, and staff SSH keys (available directly in Account -> Settings, even if your account is restricted from platform services).",
 						"Right to opt out of automatic Discord profile creation (\"Automatic Service Profiles\" toggle in Account -> Settings), restrict or object to certain data processing activities, and unlink connected third-party accounts at any time.",
 						"Right to withdraw consent for non-essential cookies and marketing communications."
 					],
@@ -4623,7 +4623,7 @@
 			"sections": {
 				"introduction": {
 					"title": "1. Introduction",
-					"content": "These Terms of Service (\"Terms\") govern your access to the entire Xernerx Studios ecosystem—including all 13 *.xernerx.com websites and dashboards (xernerx.com, app.xernerx.com, account.xernerx.com, portal.xernerx.com, store.xernerx.com, docs.xernerx.com, info.xernerx.com, blog.xernerx.com, haste.xernerx.com, cdn.xernerx.com, admin.xernerx.com, hosting.xernerx.com, and api.xernerx.com), standalone and suite Discord bots (Virtue, YourApps, To-Do List Bot, Metamorphosis, Zodiac, Xernerx App, and Xernerx Bot), open-source TypeScript SDK packages (xernerx, @xernerx/framework, @xernerx/commands, @xernerx/extension-builder, @xernerx/hooks, @xernerx/stats, @xernerx/terminal, and @xernerx/websocket), starter examples (examples), and package documentation (docs), REST and WebSocket APIs, CDN services, and the Xernerx Desktop and Mobile client applications provided by Xernerx Studios. By accessing or using our services, you agree to be legally bound by these Terms."
+					"content": "These Terms of Service (\"Terms\") govern your access to the entire Xernerx Studios ecosystem—including all 15 *.xernerx.com websites and dashboards (xernerx.com, app.xernerx.com, account.xernerx.com, portal.xernerx.com, store.xernerx.com, docs.xernerx.com, info.xernerx.com, blog.xernerx.com, haste.xernerx.com, cdn.xernerx.com, translate.xernerx.com, admin.xernerx.com, hosting.xernerx.com, panel.xernerx.com, and api.xernerx.com), standalone and suite Discord bots (Virtue, YourApps, To-Do List Bot, Metamorphosis, Zodiac, Xernerx App, and Xernerx Bot), open-source TypeScript SDK packages (xernerx, @xernerx/framework, @xernerx/commands, @xernerx/extension-builder, @xernerx/hooks, @xernerx/stats, @xernerx/terminal, and @xernerx/websocket), starter examples (examples), package documentation (docs), the Xernerx Hosting Node Daemon (Wings), REST and WebSocket APIs, CDN services, and the Xernerx Desktop and Mobile client applications provided by Xernerx Studios. By accessing or using our services, you agree to be legally bound by these Terms."
 				},
 				"eligibility": {
 					"title": "2. Eligibility",
@@ -4632,20 +4632,21 @@
 				"acceptableUse": {
 					"title": "3. Acceptable Use",
 					"items": [
-						"Do not engage in unlawful, fraudulent, or abusive activities. Never upload or publish illegal content, malware, doxxing material, or leaked credentials to our CDN (cdn.xernerx.com), Haste pastebin (haste.xernerx.com), profile showcases, or community portals.",
-						"Do not attempt to access accounts, private CDN blobs, private Haste pastes, API endpoints, or staff hosting/administration tools without explicit authorization.",
+						"Do not engage in unlawful, fraudulent, or abusive activities. Never upload, translate, or publish illegal content, malware, doxxing material, or leaked credentials via our CDN (cdn.xernerx.com), Haste pastebin (haste.xernerx.com), Translate service (translate.xernerx.com), profile showcases, or community portals.",
+						"Do not attempt to access accounts, private CDN blobs, private Haste pastes, API endpoints, or staff hosting, panel, or administration tools (admin.xernerx.com, hosting.xernerx.com, panel.xernerx.com, or Wings nodes) without explicit authorization.",
 						"Do not manipulate platform systems, including artificially inflating bot/server votes, reviews, referral bonuses, achievement unlocks, daily streaks, or Virtual Credit balances through multi-accounting, automation, or deceptive practices.",
-						"Do not disrupt, overload, scrape, or reverse-engineer any Xernerx service, rate limit, WebSocket gateway, or client application, or squat/impersonate others using custom Vanity URL slugs."
+						"Do not disrupt, overload, scrape, or reverse-engineer any Xernerx service, translation quota, rate limit, WebSocket gateway, or client application, or squat/impersonate others using custom Vanity URL slugs."
 					]
 				},
 				"apiUsage": {
 					"title": "4. Developer Portal, Open-Source SDKs, API, Widgets & WebSocket Terms",
-					"content": "Developers using portal.xernerx.com, our open-source npm SDKs (xernerx, @xernerx/framework, @xernerx/commands, @xernerx/extension-builder, @xernerx/hooks, @xernerx/stats, @xernerx/terminal, and @xernerx/websocket), our REST API (/v1/* and /secure/*), Haste API (/v1/haste), outgoing webhooks, embeddable public widgets, or real-time WebSocket RPC gateway (services/websocket) must follow these rules:",
+					"content": "Developers using portal.xernerx.com, our open-source npm SDKs (xernerx, @xernerx/framework, @xernerx/commands, @xernerx/extension-builder, @xernerx/hooks, @xernerx/stats, @xernerx/terminal, and @xernerx/websocket), our REST API (/v1/* and /secure/*), Haste API (/v1/haste), Xernerx Translate API (translate.xernerx.com/api), outgoing webhooks, embeddable public widgets, or real-time WebSocket RPC gateway (services/websocket) must follow these rules:",
 					"items": [
-						"Respect all rate limits and plan quotas. Never spam, scrape, or abuse API endpoints, Haste document creation, webhook deliveries, or WebSocket connections.",
-						"Keep your Bearer API tokens and webhook secrets confidential, and use optional token TTL expirations (expiresAt) and IP allowlists (allowedIps) where appropriate. You are responsible for all actions performed with your keys and organization credentials.",
+						"Respect all rate limits, character limits, batch sizes, and plan quotas across our REST API, Haste API, and Xernerx Translate API (Free vs. Premium tiers). Never spam, scrape, bypass IP rate limits, or abuse API endpoints, webhook deliveries, or WebSocket connections.",
+						"Keep your Bearer API tokens (including tokens with translate, secure, or websocket scopes) and webhook secrets confidential, and use optional token TTL expirations (expiresAt) and IP allowlists (allowedIps) where appropriate. You are responsible for all actions performed with your keys and organization credentials.",
 						"Submit accurate telemetry, slash command registries, release notes, and bot statistics. Never artificially inflate server or user metrics.",
-						"We may revoke API tokens, disable webhooks, reclaim abusive vanity slugs, or suspend bots, organizations, and user accounts that degrade platform stability or violate these Terms."
+						"We may revoke API tokens, disable webhooks, reclaim abusive vanity slugs, or suspend bots, organizations, and user accounts that degrade platform stability or violate these Terms.",
+						"Automated Machine Translation Disclaimer (Xernerx Translate & Metamorphosis): Translations generated by translate.xernerx.com (powered by self-hosted LibreTranslate and Meta NLLB-200 neural models) and our Metamorphosis Discord bot are automated outputs provided \"as is\" for general communication and convenience. Automated translations may contain inaccuracies, omissions, or cultural nuances and must not be relied upon for legal, medical, financial, emergency, or safety-critical decisions."
 					]
 				},
 				"botUsage": {
@@ -4669,7 +4670,7 @@
 				},
 				"desktopClient": {
 					"title": "8. Xernerx Desktop & Mobile Clients",
-					"content": "We grant you a limited, non-exclusive, revocable license to use the Xernerx Desktop and Xernerx Mobile applications. The Desktop client supports automatic updates across Stable or Canary channels, optional global shortcuts, a floating mini overlay, isolated multi-account Chromium partitions, an idle Privacy Shield with local OS biometric unlock, a Clipboard Secret Guard that automatically clears copied xrn_/xrx_ tokens after 60 seconds, quick screen/watch-folder CDN captures, local Discord Rich Presence, and an optional Local Bot Runner that executes bot processes on your machine at your sole responsibility. The Mobile client (iOS & Android) provides account management, hardware-backed SecureStore session storage, local biometric lock (Face ID / Touch ID / Android Biometrics), push notifications, and number-matching Authenticator login approvals."
+					"content": "We grant you a limited, non-exclusive, revocable license to use the Xernerx Desktop and Xernerx Mobile applications. The Desktop client supports automatic updates across Stable or Canary channels, optional global shortcuts, a floating mini overlay, isolated multi-account Chromium partitions, an idle Privacy Shield with local OS biometric unlock, a Clipboard Secret Guard that automatically clears copied xrn_/xrx_ tokens after 60 seconds, quick screen/watch-folder CDN captures, local Discord Rich Presence, and an optional Local Bot Runner that executes bot processes on your machine at your sole responsibility. The Mobile client (iOS & Android) provides account management, hardware-backed SecureStore session storage, local biometric lock (Face ID / Touch ID / Android Biometrics), on-device QR login camera scanning, push notifications, and number-matching Authenticator login approvals."
 				},
 				"data": {
 					"title": "9. User Data & Cookies",
@@ -4681,9 +4682,9 @@
 				},
 				"availability": {
 					"title": "10. Service Availability",
-					"content": "We strive for high availability across our suite, but we do not guarantee uninterrupted operation. Features, bot modules, APIs, Haste storage, or experimental Canary builds may be updated or discontinued at any time.",
+					"content": "We strive for high availability across our suite, but we do not guarantee uninterrupted operation. Features, bot modules, APIs, neural translation engines, Haste storage, or experimental Canary builds may be updated, rate-limited, or discontinued at any time.",
 					"items": {
-						"0": "We strive for high availability across our suite, but we do not guarantee uninterrupted operation. Features, bot modules, APIs, Haste storage, or experimental Canary builds may be updated, rate-limited, or discontinued at any time.",
+						"0": "We strive for high availability across our suite, but we do not guarantee uninterrupted operation. Features, bot modules, APIs, neural translation engines (translate.xernerx.com), Haste storage, or experimental Canary builds may be updated, rate-limited, or discontinued at any time.",
 						"1": "Force Majeure & Upstream Outages: Xernerx Studios is not liable for service interruptions, webhook delays, or data unavailability caused by events beyond our reasonable control, including upstream outages of Discord (Gateway or REST API), Cloudflare, Vercel, MongoDB Atlas, Stripe, internet backbone failures, or denial-of-service attacks."
 					}
 				},
@@ -4697,9 +4698,9 @@
 				},
 				"intellectualProperty": {
 					"title": "12. Intellectual Property & User Content",
-					"content": "All Xernerx software, branding, and visual assets—including the Xernerx Suite monorepo, Virtue, YourApps, Metamorphosis, Zodiac, To-Do List Bot, Xernerx App, Xernerx Bot, Xernerx Blog, Xernerx Haste, Xernerx CDN, package documentation repository (docs), starter examples repository (examples), organization governance (.github), and the Xernerx Desktop and Mobile Clients—remain the exclusive property of Xernerx Studios under the Xernerx Studios Proprietary & SaaS License (xernerx.com/license). Our 8 standalone open-source npm packages (xernerx, @xernerx/framework, @xernerx/commands, @xernerx/extension-builder, @xernerx/hooks, @xernerx/stats, @xernerx/terminal, and @xernerx/websocket) are governed by the Apache License, Version 2.0. You keep ownership of content you upload to cdn.xernerx.com, code and text pastes you publish on haste.xernerx.com, and showcase content on your profile. You grant Xernerx Studios a license to host, cache, and deliver that content solely according to your chosen visibility setting (public, limited, or private) and configured expiration (TTL).",
+					"content": "All Xernerx software, branding, and visual assets—including the Xernerx Suite monorepo, Virtue, YourApps, Metamorphosis, Zodiac, To-Do List Bot, Xernerx App, Xernerx Bot, Xernerx Blog, Xernerx Haste, Xernerx CDN, Xernerx Translate, Xernerx Panel, Xernerx Hosting Node Daemon (Wings), package documentation repository (docs), starter examples repository (examples), organization governance (.github), and the Xernerx Desktop and Mobile Clients—remain the exclusive property of Xernerx Studios under the Xernerx Studios Proprietary & SaaS License (xernerx.com/license). Our 8 standalone open-source npm packages (xernerx, @xernerx/framework, @xernerx/commands, @xernerx/extension-builder, @xernerx/hooks, @xernerx/stats, @xernerx/terminal, and @xernerx/websocket) are governed by the Apache License, Version 2.0. You keep ownership of content you upload to cdn.xernerx.com, code and text pastes you publish on haste.xernerx.com, text you submit to translate.xernerx.com (processed ephemerally in memory solely to return your translation), and showcase content on your profile. You grant Xernerx Studios a license to process, host, cache, and deliver that content solely according to your chosen visibility setting (public, limited, or private) and configured expiration (TTL).",
 					"items": {
-						"0": "Platform & Open-Source Ownership: All Xernerx software, branding, and visual assets—including the Xernerx Suite monorepo, Virtue, YourApps, Metamorphosis, Zodiac, To-Do List Bot, Xernerx App, Xernerx Bot, Xernerx Blog, Xernerx Haste, Xernerx CDN, package documentation repository (docs), starter examples repository (examples), organization governance (.github), and the Xernerx Desktop and Mobile Clients—remain the exclusive property of Xernerx Studios under the Xernerx Studios Proprietary & SaaS License (xernerx.com/license). Our 8 standalone open-source npm packages (xernerx, @xernerx/framework, @xernerx/commands, @xernerx/extension-builder, @xernerx/hooks, @xernerx/stats, @xernerx/terminal, and @xernerx/websocket) are governed by the Apache License, Version 2.0. You keep ownership of content you upload to cdn.xernerx.com, code and text pastes you publish on haste.xernerx.com, and showcase content on your profile, granting Xernerx Studios a license to host, cache, and deliver that content solely according to your chosen visibility setting (public, limited, or private) and configured expiration (TTL).",
+						"0": "Platform & Open-Source Ownership: All Xernerx software, branding, and visual assets—including the Xernerx Suite monorepo, Virtue, YourApps, Metamorphosis, Zodiac, To-Do List Bot, Xernerx App, Xernerx Bot, Xernerx Blog, Xernerx Haste, Xernerx CDN, Xernerx Translate, Xernerx Panel, Xernerx Hosting Node Daemon (Wings), package documentation repository (docs), starter examples repository (examples), organization governance (.github), and the Xernerx Desktop and Mobile Clients—remain the exclusive property of Xernerx Studios under the Xernerx Studios Proprietary & SaaS License (xernerx.com/license). Our 8 standalone open-source npm packages (xernerx, @xernerx/framework, @xernerx/commands, @xernerx/extension-builder, @xernerx/hooks, @xernerx/stats, @xernerx/terminal, and @xernerx/websocket) are governed by the Apache License, Version 2.0. Self-hosted third-party neural translation engines powering translate.xernerx.com (LibreTranslate and Meta NLLB-200) remain subject to their respective upstream open-source licenses. You keep full ownership of content you upload to cdn.xernerx.com, code and text pastes you publish on haste.xernerx.com, text you submit to translate.xernerx.com (processed ephemerally in memory solely to return your requested translation), and showcase content on your profile, granting Xernerx Studios a limited license to process, host, cache, and deliver that content solely according to your chosen visibility setting (public, limited, or private) and configured expiration (TTL).",
 						"1": "Copyright / DMCA Takedown & Repeat Infringer Policy: Xernerx Studios respects intellectual property rights and responds to valid copyright takedown notices under the DMCA (17 U.S.C. § 512) and EU Digital Services Act. If you believe content hosted on cdn.xernerx.com, haste.xernerx.com, or a public directory profile infringes your copyright, send a written notice to legal@xernerx.com identifying the copyrighted work, the exact offending URL, your contact information, and a good-faith statement under penalty of perjury that the use is unauthorized. We promptly remove or disable access to verified infringing material and terminate repeat infringers."
 					}
 				},
@@ -4752,7 +4753,7 @@
 			"sections": {
 				"introduction": {
 					"title": "1. Introduction",
-					"content": "This Cookie Policy explains how Xernerx Studios (\"we\", \"our\", or \"us\") uses cookies, local storage, and session partitions across all 13 *.xernerx.com web applications (xernerx.com, app.xernerx.com, account.xernerx.com, portal.xernerx.com, store.xernerx.com, docs.xernerx.com, info.xernerx.com, blog.xernerx.com, haste.xernerx.com, cdn.xernerx.com, admin.xernerx.com, hosting.xernerx.com, and api.xernerx.com) and the Xernerx Desktop and Mobile client applications. Our standalone and suite Discord bots (Virtue, YourApps, To-Do List Bot, Metamorphosis, Zodiac, Xernerx App, and Xernerx Bot) and open-source npm SDK packages (xernerx, @xernerx/framework, @xernerx/commands, @xernerx/extension-builder, @xernerx/hooks, @xernerx/stats, @xernerx/terminal, and @xernerx/websocket) operate server-side via cryptographic tokens and webhooks and never set browser cookies."
+					"content": "This Cookie Policy explains how Xernerx Studios (\"we\", \"our\", or \"us\") uses cookies, local storage, session storage, and Chromium session partitions across all 15 *.xernerx.com web applications (xernerx.com, app.xernerx.com, account.xernerx.com, portal.xernerx.com, store.xernerx.com, docs.xernerx.com, info.xernerx.com, blog.xernerx.com, haste.xernerx.com, cdn.xernerx.com, translate.xernerx.com, admin.xernerx.com, hosting.xernerx.com, panel.xernerx.com, and api.xernerx.com) and the Xernerx Desktop and Mobile client applications. Our standalone and suite Discord bots (Virtue, YourApps, To-Do List Bot, Metamorphosis, Zodiac, Xernerx App, and Xernerx Bot) and open-source npm SDK packages (xernerx, @xernerx/framework, @xernerx/commands, @xernerx/extension-builder, @xernerx/hooks, @xernerx/stats, @xernerx/terminal, and @xernerx/websocket) operate server-side via cryptographic tokens and webhooks and never set browser cookies."
 				},
 				"whatAreCookies": {
 					"title": "2. What Are Cookies?",
@@ -4781,8 +4782,8 @@
 					"title": "4. Specific Cookies We Set",
 					"content": "Across the Xernerx ecosystem (.xernerx.com), we set and read the following first-party cookies:",
 					"auth": {
-						"title": "Authentication & OAuth State (__Secure-next-auth.session-token, __Secure-next-auth.csrf-token, __Secure-next-auth.callback-url, __Secure-next-auth.state, __xernerx_conn_oauth):",
-						"desc": "Essential HTTP-only secure cookies managed by NextAuth. They keep you signed in across subdomains, block cross-site request forgery, and verify short-lived OAuth state on account.xernerx.com."
+						"title": "Authentication & OAuth State (__Secure-next-auth.session-token, __Secure-xernerx-auth.csrf-token, __Secure-xernerx-auth.callback-url, __Secure-xernerx-auth.state, __xernerx_conn_oauth):",
+						"desc": "Essential HTTP-only Secure cookies managed by our NextAuth authentication layer. __Secure-next-auth.session-token (Domain=.xernerx.com, SameSite=None, Secure, HttpOnly) keeps you signed in seamlessly across all *.xernerx.com subdomains, while __Secure-xernerx-auth.csrf-token, __Secure-xernerx-auth.callback-url, __Secure-xernerx-auth.state (15-minute expiry, SameSite=Lax), and __xernerx_conn_oauth protect against cross-site request forgery and verify short-lived OAuth sign-in and account-linking flows."
 					},
 					"consent": {
 						"title": "Cookie Consent (xernerx-cookie-consent):",
@@ -4798,12 +4799,12 @@
 					}
 				},
 				"localStorage": {
-					"title": "5. Local Storage & Desktop Client Storage",
-					"content": "We also use browser localStorage to cache non-sensitive theme, zoom, page width, dot-matrix stage, ambient scene, glass surface, cursor FX, header/icon style, and overlay skin preferences (theme, accent, uiZoom, uiGap, textScale, pageWidth, clientSync, syncFromDiscord, pref_dotMatrixStage, pref_dotMatrixType, pref_dotMatrixRenderStyle, pref_dotMatrixAnimation, pref_windowControls, pref_uiIconStyle, pref_ambientScene, pref_surfaceStyle, pref_cursorFx, pref_overlaySkin, pref_headerSubdomains, and related pref_* workspace flags), dismissed announcement banner IDs (xernerx-dismissed-announcements), interactive tour and post-invite onboarding progress (xernerx_tour_postponed, xernerx_tour_nav_explained, xernerx_post_first_signin_return_url, xernerx_onboarded_bots, xernerx_bot_onboarded_guilds_v1, xernerx_dashboard_bot_tour_v1), and sidebar state for instant startup. All Credit Store cosmetics cached in localStorage are automatically verified against your account’s unlockedBadges ledger on sync. In the Xernerx Desktop App, local settings, taskbar/Dock app icon crests, and Local Bot Runner configurations live in metadata.json, and each account slot uses an isolated Chromium session partition (persist:xernerx-<slot>). In the Xernerx Mobile App, session and preference keys (xernerx_mobile_access_token, xernerx_mobile_device_id, xernerx_mobile_env, xernerx_mobile_theme, xernerx_mobile_accent, xernerx_mobile_locale, xernerx_mobile_biometrics) are stored in hardware-encrypted device storage (Expo SecureStore) rather than browser cookies."
+					"title": "5. Local Storage, Session Storage & Client Storage",
+					"content": "We use browser localStorage to cache non-sensitive visual and workspace preferences for instant startup: theme, accent, uiZoom, uiGap, textScale, pageWidth, clientSync, syncFromDiscord, dot-matrix/ambient/surface/cursor/overlay preferences (pref_dotMatrixStage, pref_dotMatrixType, pref_dotMatrixRenderStyle, pref_dotMatrixAnimation, pref_windowControls, pref_uiIconStyle, pref_ambientScene, pref_surfaceStyle, pref_cursorFx, pref_overlaySkin, pref_headerSubdomains, pref_defaultSidebarCollapsed, and related pref_* workspace flags), Xernerx Translate language pair preferences (pref_translateSourceLang, pref_translateTargetLang, pref_translateRecentLangs — translation text history itself is never written to localStorage), notification/banner state (xernerx-dismissed-announcements, xernerx-dismissed-giveaways, xernerx-read-globals, xernerx-deleted-globals, xernerx-read-invites, xernerx_changelog_reacted), onboarding progress (xernerx_tour_postponed, xernerx_tour_nav_explained, xernerx_post_first_signin_return_url, xernerx_onboarded_bots, xernerx_bot_onboarded_guilds_v1, xernerx_dashboard_bot_tour_v1), and utility state (explore-context, xernerx_sidebar_view_/, xernerx-pref-lang, xernerx_docs_pkgman, xernerx_docs_playground_history_v1, xernerx_mobile_approval_identifier, and staff xernerx_panel_active_app). All Credit Store cosmetics cached in localStorage are verified server-side against your unlockedBadges ledger on sync. We also use ephemeral browser sessionStorage—automatically cleared when your tab closes—for login return redirects (xernerx_login_redirect, xernerx_login_redirect_ts, hasRedirectedToDashboard), active promo codes (xernerx_store_promo), and unsaved feedback form drafts (xernerx_bug_draft, xernerx_issue_draft, xernerx_suggestion_draft). In the Xernerx Desktop App, local settings, taskbar/Dock icon crests, and Local Bot Runner configurations live in metadata.json, and each account slot uses an isolated Chromium session partition (persist:xernerx-<slot>). In the Xernerx Mobile App, session and preference keys (xernerx_mobile_access_token, xernerx_mobile_device_id, xernerx_mobile_env, xernerx_mobile_theme, xernerx_mobile_accent, xernerx_mobile_locale, xernerx_mobile_biometrics) are stored in hardware-encrypted device storage (Expo SecureStore) rather than browser cookies."
 				},
 				"thirdParty": {
 					"title": "6. Third-Party Cookies",
-					"content": "Some features connect with third-party services such as Discord, Stripe, and Google AdSense. Optional connected account providers (GitHub, Twitch, YouTube, X/Twitter, Spotify, Steam, Bungie, and Reddit) are only contacted when you link an account. These third parties may set their own cookies under their respective privacy policies."
+					"content": "Some features connect with third-party services such as Discord, Stripe, and Google AdSense. Google AdSense scripts and marketing cookies are strictly gated behind your Cookie Preferences and are only loaded if you explicitly opt in to Marketing cookies (and are never loaded on legal, authentication, or overlay pages). Optional connected account providers (GitHub, Twitch, YouTube, X/Twitter, Spotify, Steam, Bungie, and Reddit) are only contacted when you actively link an account. These third parties may set their own cookies under their respective privacy policies."
 				},
 				"managing": {
 					"title": "7. Managing Your Preferences",
@@ -4858,14 +4859,14 @@
 			"sections": {
 				"overview": {
 					"title": "1. Ecosystem & Monorepo Defense-in-Depth Architecture",
-					"content": "The Xernerx Studios workspace is engineered as a unified, strictly typed TypeScript ecosystem spanning the Xernerx Suite monorepo—housing all 13 web applications (www, app, account, portal, store, docs, info, blog, admin, hosting, cdn, haste, and our core API gateway at api.xernerx.com), shared internal libraries (@xernerx/components, @xernerx/feedback, @xernerx/lib, @xernerx/providers, @xernerx/styles, @xernerx/ui, and @xernerx/cli), the real-time WebSocket microservice router (services/websocket), the Xernerx App and Xernerx Bot daemons (services/app and services/bot), and the Xernerx Desktop and Mobile Clients—alongside our standalone Virtue (apps/virtue) and YourApps (apps/yourapps) Discord bot repositories, our 8 standalone open-source npm SDKs (xernerx, @xernerx/framework, @xernerx/commands, @xernerx/extension-builder, @xernerx/hooks, @xernerx/stats, @xernerx/terminal, and @xernerx/websocket), our canonical package documentation & security governance repository (docs), and our official TypeScript and JavaScript starter examples repository (examples). By sharing a single canonical security layer (@xernerx/lib), authentication checks, schema validations, and privacy rules are enforced identically across every subdomain, bot, SDK, and service."
+					"content": "The Xernerx Studios workspace is engineered as a unified, strictly typed TypeScript ecosystem spanning the Xernerx Suite monorepo—housing all 15 web applications (www, app, account, portal, store, docs, info, blog, admin, hosting, panel, translate, cdn, haste, and our core API gateway at api.xernerx.com), shared internal libraries (@xernerx/components, @xernerx/feedback, @xernerx/lib, @xernerx/providers, @xernerx/styles, @xernerx/ui, and @xernerx/cli), the real-time WebSocket microservice router (services/websocket), the Xernerx App and Xernerx Bot daemons (services/app and services/bot), and the Xernerx Desktop and Mobile Clients—alongside our standalone Virtue (apps/virtue) and YourApps (apps/yourapps) Discord bot repositories, our standalone Xernerx Hosting Node Daemon (Wings in Xernerx/hosting), our 8 standalone open-source npm SDKs (xernerx, @xernerx/framework, @xernerx/commands, @xernerx/extension-builder, @xernerx/hooks, @xernerx/stats, @xernerx/terminal, and @xernerx/websocket), our canonical package documentation repository (docs), and our official TypeScript and JavaScript starter examples repository (examples). By sharing a single canonical security layer (@xernerx/lib), authentication checks, schema validations, and privacy rules are enforced identically across every subdomain, bot, SDK, and service."
 				},
 				"authentication": {
 					"title": "2. Identity, Sessions & Desktop Partitioning",
 					"items": {
 						"oauth": {
 							"title": "Passwordless Discord OAuth 2.0:",
-							"desc": "Xernerx never collects or stores plaintext passwords. Authentication is delegated to Discord OAuth 2.0 via NextAuth using encrypted, HTTP-only, SameSite=Lax cookies (__Secure-next-auth.session-token) scoped across *.xernerx.com."
+							"desc": "Xernerx never collects or stores plaintext passwords. Authentication is delegated to Discord OAuth 2.0 via NextAuth using encrypted, HTTP-only, Secure session cookies (__Secure-next-auth.session-token, SameSite=None across *.xernerx.com) paired with SameSite=Lax OAuth state and CSRF flow cookies (__Secure-xernerx-auth.csrf-token, __Secure-xernerx-auth.callback-url, and 15-minute __Secure-xernerx-auth.state), plus read-only Server Component token guards that prevent accidental refresh-token burnout."
 						},
 						"devices": {
 							"title": "Active Device Tracking & Instant Revocation:",
@@ -4881,7 +4882,7 @@
 						},
 						"connections": {
 							"title": "Sanitized Secondary Connections:",
-							"desc": "Linked third-party OAuth accounts (GitHub, Twitch, YouTube, X/Twitter, Spotify, Steam, Bungie, and Reddit) immediately discard OAuth access tokens after identity verification, and staff-only infrastructure connections (Easypanel and Vercel, gated by the hosting RBAC permission) strip all secret fields at the API boundary so credentials are never exposed on public profiles."
+							"desc": "Linked third-party OAuth accounts (GitHub, Twitch, YouTube, X/Twitter, Spotify, Steam, Bungie, and Reddit) immediately discard OAuth access tokens after identity verification, and staff-only infrastructure connections (Easypanel, Vercel, and AES-256-GCM encrypted Panel GitHub PATs gated by the hosting RBAC permission) strip all secret fields at the API boundary so credentials are never exposed on public profiles."
 						}
 					}
 				},
@@ -4924,12 +4925,12 @@
 						]
 					},
 					"metamorphosis": {
-						"title": "Metamorphosis (Dynamic Voice & Server Automation Bot)",
-						"badge": "Ephemeral Voice Lifecycle",
+						"title": "Metamorphosis (Real-Time Multilingual Discord Translation Bot)",
+						"badge": "Ephemeral Translation Processing",
 						"points": [
-							"Automatic Ephemeral Teardown: Temporary voice channels and custom room permission overrides are created on demand and automatically deleted the instant the last member leaves, preventing orphaned channels or lingering permission escalations.",
-							"Category & Hierarchy Sandboxing: Metamorphosis operates strictly within administrator-designated hub categories and respects Discord's native role hierarchy so members cannot lock out staff or modify protected channels.",
-							"Minimal Configuration Footprint: Stores only guild channel IDs, hub templates, and active room state—never recording voice activity or member conversations."
+							"Scoped Ephemeral Message Translation: Metamorphosis processes Discord message text strictly in volatile memory when explicitly invoked via /translate, message context menus, or inside administrator-configured Bridge Channels—never archiving or storing raw chat transcripts in our database.",
+							"Bridge Channel Filters & Mention Sanitization: Server administrators configure per-channel bridge groups, strict mode, link/TTS/bot filters, custom banned-word lists, and automatic mention sanitization (@everyone, @here, role, and user ping controls) so translated relays cannot be abused for mention spam.",
+							"Minimal Language Profile & Instant Server Reset: Stores only guild bridge rules and optional user/member language preferences, provides built-in public/private profile toggles, and resets server bridge configuration if removed from a guild."
 						]
 					},
 					"zodiac": {
@@ -4957,7 +4958,7 @@
 					"items": {
 						"tokens": {
 							"title": "Scoped Bearer Tokens (xrn_):",
-							"desc": "Developer API keys and bot tokens are generated using cryptographically secure random bytes, scoped to granular permissions (bots, guilds, users, stats, /secure, WebSocket), and support optional TTL expiration dates (expiresAt), IP allowlists (allowedIps), multi-owner access, and 1-click key rotation."
+							"desc": "Developer API keys and bot tokens (xrn_ / xrx_) are generated using cryptographically secure random bytes, scoped to granular permissions (bots, guilds, users, stats, /secure, WebSocket, and admin-gated Translate API access for translate.xernerx.com/api), and support optional TTL expiration dates (expiresAt), IP allowlists (allowedIps), multi-owner access, and 1-click key rotation."
 						},
 						"webhooks": {
 							"title": "HMAC-SHA256 Signed Webhooks & Engagement Cache (@xernerx/hooks):",
@@ -4985,8 +4986,12 @@
 							"desc": "All Store subscriptions and Credit Top-Up purchases are processed directly by Stripe or official Discord Application Storefront SKUs. Xernerx never touches or stores raw credit card numbers, all subscription unlocks verify cryptographic Stripe webhook signatures or live Discord SKU entitlements, and all Credit Store cosmetic equips (stage render forms, ambient scenes, cursor FX, icon packs, avatar frames, nameplates, card themes, and overlay skins) enforce server-side ownership checks against your unlockedBadges ledger."
 						},
 						"audit": {
-							"title": "RBAC, Blacklist Enforcement & Immutable Staff Audit Logs:",
-							"desc": "Administrative actions in admin.xernerx.com and hosting.xernerx.com are gated by role-based access control (RBAC) permissions and recorded in an append-only AuditLog with actor, target, and metadata diffs. Suspended/blacklisted accounts are immediately restricted across web, API, WebSocket, and Desktop surfaces via BlacklistGate while retaining self-service access to Account Settings to export or delete their data."
+							"title": "RBAC, Panel Wings Encryption, Blacklist Enforcement & Immutable Audit Logs:",
+							"desc": "Administrative actions in admin.xernerx.com, hosting.xernerx.com, and panel.xernerx.com are gated by role-based access control (RBAC) permissions and recorded in an append-only AuditLog with actor, target, and metadata diffs. In panel.xernerx.com and our standalone Wings node daemon (Xernerx/hosting), VPS node secrets, project environment variables, and GitHub deployment PATs are encrypted at rest with AES-256-GCM (PANEL_MASTER_KEY), SSH public keys are verified via SHA-256 fingerprints, project filesystems are jailed per service, and live browser-to-daemon WebSocket streams require short-lived 60-second HMAC-SHA256 tickets minted by api.xernerx.com. Suspended/blacklisted accounts are immediately restricted across web, API, WebSocket, and Desktop surfaces via BlacklistGate while retaining self-service access to Account Settings to export or delete their data."
+						},
+						"translate": {
+							"title": "Self-Hosted Neural Translation Pipeline (translate.xernerx.com):",
+							"desc": "Xernerx Translate routes requests exclusively to our own self-hosted LibreTranslate (50 core languages) and Meta NLLB-200 (152 extended languages / 200+ total with automatic failover) instances running on private Xernerx Studios VPS nodes—never forwarding user text to external commercial AI vendors, never persisting translated text to databases, and enforcing in-memory per-minute rate limits and optional Bearer token IP allowlists."
 						}
 					}
 				},
@@ -4998,7 +5003,7 @@
 						"Automatic Service Profiles (Opt-Out Toggle): Control whether Discord activity in servers with Virtue can automatically create or update your Xernerx User and Virtue progression profiles.",
 						"Delete Profile Data: Reset your bio, birthday, pronouns, timezone, and showcases while keeping your account active and switching your profile visibility to Private.",
 						"Delete Virtue Data: Permanently wipe all of your Virtue text XP, voice XP, unified levels, message counts, voice time, and Virtue preferences across all Discord servers.",
-						"Delete Account: Permanently purge your Xernerx account, appearance settings, credits, levels, subscriptions, and Virtue records across our databases.",
+						"Delete Account: Permanently purge your Xernerx account, appearance settings, credits, levels, subscriptions, mobile sessions, Expo push tokens, pending approval records, solo API tokens, staff SSH keys, YourApps submissions, and Virtue records across our databases (retaining only a minimal anonymized ID tombstone if an active abuse ban or Automatic Service Profiles opt-out flag applies).",
 						"Delete YourApps Data & Server Bot Setup: Permanently wipe all of your submitted YourApps form applications, answers, and saved resumable drafts across all Discord servers from Account Settings, or wipe per-server Virtue and YourApps setup configurations from the Server Dashboard."
 					]
 				},
@@ -5006,7 +5011,7 @@
 					"title": "8. Software & Ecosystem Licensing",
 					"intro": "To protect platform integrity, intellectual property, and open-source developer freedom, Xernerx Studios enforces a strict two-tier licensing model across all repositories and packages in the Xernerx Studios workspace:",
 					"proprietaryTitle": "Xernerx Studios Proprietary & SaaS License v1.0:",
-					"proprietaryDesc": "Governs the Xernerx Suite monorepo (all 13 *.xernerx.com web applications including Xernerx Blog, Xernerx Haste, and Xernerx CDN), standalone and suite Discord bots (Virtue, YourApps, Metamorphosis, Zodiac, To-Do List Bot, Xernerx App, and Xernerx Bot), the canonical package documentation repository (docs), the official starter examples repository (examples), organization governance (.github), and the Xernerx Desktop and Mobile Clients. Prohibits unauthorized source code redistribution, reverse-engineering, or competing commercial deployments.",
+					"proprietaryDesc": "Governs the Xernerx Suite monorepo (all 15 *.xernerx.com web applications including Xernerx Blog, Xernerx Haste, Xernerx CDN, Xernerx Translate, and Xernerx Panel), standalone and suite Discord bots (Virtue, YourApps, Metamorphosis, Zodiac, To-Do List Bot, Xernerx App, and Xernerx Bot), the Xernerx Hosting Node Daemon (Wings in Xernerx/hosting), the canonical package documentation repository (docs), the official starter examples repository (examples), organization governance (.github), and the Xernerx Desktop and Mobile Clients. Prohibits unauthorized source code redistribution, reverse-engineering, or competing commercial deployments.",
 					"proprietaryLink": "Read the Xernerx Proprietary & SaaS License (/license)",
 					"plainTextLink": "View Plain-Text LICENSE",
 					"apacheTitle": "Apache License, Version 2.0 (Open-Source NPM SDKs):",
@@ -5606,7 +5611,7 @@
 			"sections": {
 				"scope": {
 					"title": "1. Scope & Applicability (Internal Team vs. External API Users)",
-					"content": "This Internal Developer Policy (\"Policy\") governs internal Xernerx Studios developers, staff engineers, bot maintainers, moderators, translators, and contractors who are granted privileged access to internal Xernerx Studios repositories, staging and production infrastructure, or staff administration portals (admin.xernerx.com and hosting.xernerx.com).",
+					"content": "This Internal Developer Policy (\"Policy\") governs internal Xernerx Studios developers, staff engineers, bot maintainers, moderators, translators, and contractors who are granted privileged access to internal Xernerx Studios repositories, staging and production infrastructure, or staff administration portals (admin.xernerx.com, hosting.xernerx.com, and panel.xernerx.com).",
 					"externalPrefix": "If you are an external community developer building third-party applications or Discord bots using our public REST APIs, webhooks, WebSocket gateway, or open-source @xernerx/* packages, your access is governed instead by Section 4 of our",
 					"termsLink": "Terms of Service (/terms)",
 					"andText": "and our",
@@ -5620,7 +5625,7 @@
 					"items": {
 						"proprietaryAssets": {
 							"title": "Protection of Proprietary Assets:",
-							"desc": "All non-public source code, database schemas, security architectures, unreleased product roadmaps, financial metrics, and internal documentation across the Xernerx Suite, official Discord bots (Virtue, YourApps, Metamorphosis, Zodiac, To-Do List Bot, Xernerx App, and Xernerx Bot), and client applications are the confidential property of Xernerx Studios under the Xernerx Studios Proprietary & SaaS License v1.0."
+							"desc": "All non-public source code, database schemas, security architectures, unreleased product roadmaps, financial metrics, and internal documentation across the Xernerx Suite (all 15 *.xernerx.com apps including Xernerx Translate and Xernerx Panel), the Xernerx Hosting Node Daemon (Wings), official Discord bots (Virtue, YourApps, Metamorphosis, Zodiac, To-Do List Bot, Xernerx App, and Xernerx Bot), and Desktop/Mobile client applications are the confidential property of Xernerx Studios under the Xernerx Studios Proprietary & SaaS License v1.1."
 						},
 						"authorizedUse": {
 							"title": "Authorized Workstation Custody Only:",
@@ -5638,11 +5643,11 @@
 					"items": {
 						"accountSecurity": {
 							"title": "Workstation & Account Protection:",
-							"desc": "Internal developers must secure their GitHub, Discord, cloud hosting (Vercel, Easypanel), and workstation accounts with strong authentication and multi-factor verification where supported. Never share your personal staff session, API tokens, or SSH/GPG keys with anyone else."
+							"desc": "Internal developers must secure their GitHub, Discord, cloud hosting (Vercel, Easypanel, panel.xernerx.com, and Wings VPS nodes), and workstation accounts with strong authentication and multi-factor verification where supported. Never share your personal staff session, API tokens, or SSH/GPG private keys with anyone else."
 						},
 						"secretHandling": {
 							"title": "Strict Secret Isolation:",
-							"desc": "Production and staging secrets—including Discord bot tokens, OAuth client secrets, database connection URIs, payment processor keys (Stripe), private blob storage tokens, and deployment keys—must never be committed to Git history, exposed in client-facing bundles, pasted into haste.xernerx.com, or shared in public or unencrypted channels."
+							"desc": "Production and staging secrets—including Discord bot tokens, OAuth client secrets, database connection URIs, payment processor keys (Stripe), private blob storage tokens, PANEL_MASTER_KEY, Wings NODE_SECRET tokens, GitHub deployment PATs, and SSH private keys—must never be committed to Git history, exposed in client-facing bundles, pasted into haste.xernerx.com, or shared in public or unencrypted channels."
 						},
 						"incidentReporting": {
 							"title": "Mandatory Incident & Exposure Escalation:",
@@ -5652,7 +5657,7 @@
 				},
 				"dataEthics": {
 					"title": "4. Production Data Ethics, User Privacy & Staff Portal Conduct",
-					"intro": "Internal developers and staff members with access to production databases or administrative portals (admin.xernerx.com and hosting.xernerx.com) are bound by strict ethical and legal data-protection standards:",
+					"intro": "Internal developers and staff members with access to production databases or administrative portals (admin.xernerx.com, hosting.xernerx.com, and panel.xernerx.com) are bound by strict ethical and legal data-protection standards:",
 					"items": {
 						"needToKnow": {
 							"title": "Strict Need-to-Know Production Access:",
@@ -5660,7 +5665,7 @@
 						},
 						"privacyCommitments": {
 							"title": "Preserving User Privacy & Data Minimization:",
-							"desc": "Internal developers must uphold every commitment made in our Privacy Policy and Security Overview—including our universal 3-tier privacy model (Public, Limited, and Private), our zero-message-content and zero-audio-capture guarantees across Discord bots, and our self-service GDPR/CCPA data export and deletion tools."
+							"desc": "Internal developers must uphold every commitment made in our Privacy Policy, Cookie Policy, and Security Overview—including our universal 3-tier privacy model (Public, Limited, and Private), our zero-message-content-archiving and zero-audio-capture guarantees across Discord bots, zero persistent storage of translated text on translate.xernerx.com, marketing cookie consent gating, and our self-service GDPR/CCPA data export and deletion tools."
 						},
 						"noManipulation": {
 							"title": "Prohibition on Economy, Entitlement & Metric Manipulation:",
@@ -5708,7 +5713,7 @@
 					"items": {
 						"accessRevocation": {
 							"title": "Immediate Revocation Upon Role Change or Departure:",
-							"desc": "When an internal developer, maintainer, moderator, or contractor leaves the Xernerx Studios team or transitions out of an engineering role, all GitHub organization seats, staff RBAC permissions (admin.xernerx.com and hosting.xernerx.com), cloud hosting seats, and internal credentials are immediately revoked."
+							"desc": "When an internal developer, maintainer, moderator, or contractor leaves the Xernerx Studios team or transitions out of an engineering role, all GitHub organization seats, staff RBAC permissions (admin.xernerx.com, hosting.xernerx.com, and panel.xernerx.com), Wings VPS SSH authorized_keys, cloud hosting seats, and internal credentials are immediately revoked."
 						},
 						"dataDestruction": {
 							"title": "Deletion of Local Clones & Credentials:",
@@ -5744,7 +5749,7 @@
 						},
 						"leastPrivilege": {
 							"title": "Least-Privilege Intents & Data Minimization:",
-							"desc": "Official bots must operate with the minimum Discord Gateway intents and permissions required for their functionality, never enable the privileged MessageContent intent to log or store raw chat messages, never record voice audio, and persist data through authenticated API or WebSocket services rather than exposing direct production database credentials."
+							"desc": "Official bots must operate with the minimum Discord Gateway intents and permissions required for their functionality, never enable the privileged MessageContent intent to log or archive raw chat messages (any bot requiring transient message text for explicit features such as real-time translation in Metamorphosis must process text strictly in volatile memory without storing chat transcripts), never record voice audio, and persist data through authenticated API or WebSocket services rather than exposing direct production database credentials."
 						},
 						"selfServiceWipe": {
 							"title": "Self-Service User & Server Data Controls:",
@@ -5866,7 +5871,14 @@
 			"portalSubdomain": "Developer Portal",
 			"hostingConsole": "Hosting Console",
 			"blogNewsroom": "Official Blog",
-			"applicationsSettings": "Server Applications Studio"
+			"applicationsSettings": "Server Applications Studio",
+			"xernerxTranslate": "Xernerx Translate",
+			"translateApiDocs": "Translate API Docs",
+			"licensePolicy": "Software License",
+			"developerPolicy": "Internal Developer Policy",
+			"translateApp": "Xernerx Translate",
+			"blogRss": "Blog RSS Feed",
+			"compareStudio": "Compare Bots & Servers"
 		},
 		"overview": {
 			"navTitle": "Ecosystem",
@@ -5876,7 +5888,7 @@
 				"purpose": "Purpose & Core Features"
 			},
 			"subdomains": {
-				"www": "Marketing showcase, company timeline, official bot invites (/invites), open team applications (/applications), legal & security policies (/terms, /privacy, /cookies, /security), and Desktop Client downloads (/download).",
+				"www": "Marketing showcase, company timeline, official bot invites (/invites), open team applications (/applications), legal & security policies (/terms, /privacy, /cookies, /security, /license, /developer-policy), and Desktop Client downloads (/download).",
 				"app": "Bot & Server Discovery (/bots, /servers), Ecosystem Leaderboards (/leaderboard), Supporters showcase (/supporters), Server Dashboard with Virtue & YourApps config (/dashboard), Public User & Organization profiles (/users/[id], /organization/[id]), and Live Overlay Monitor (/overlay).",
 				"account": "Unified Discord identity hub, profile & cosmetics (/profile), QR/6-character device pairing & active sessions (/devices), secondary OAuth connections (/connections), theme & UI scaling (/appearance), workspace & desktop preferences (/preferences), localization (/language), notification matrix (/notifications), billing & daily gifts (/billing), API tokens (/tokens), activity & JSON data export (/activity), and media library (/media).",
 				"store": "Ecosystem store portal for Monthly & Annual subscriptions, the €0 Free Tier, the Ultra Ecosystem master pass, Virtue — Premium User Pass, Developer Pro, and the Credit Store & Top-Up Packs.",
@@ -5885,17 +5897,19 @@
 				"docs": "Developer documentation hub featuring interactive REST API specs (/api/v1, /api/core, /api/secure) with an in-browser API Playground, CDN docs (/cdn), live NPM Package docs reader (/packages), and WebSocket Gateway architecture specs (/websocket).",
 				"info": "Support & feedback hub housing the Public Roadmap (/roadmap), Suggestion Centre (/suggestions), Issue & Bug Tracker (/issues), Live System Status (/status), Unified Changelog (/changelog), and FAQ (/faq).",
 				"haste": "First-party Hastebin-compatible code pastebin with syntax highlighting, configurable TTL expirations, 3-tier privacy, and /raw/[id] streaming.",
+				"translate": "Self-hosted neural machine translation workspace and Bearer-authenticated API (/api) supporting 200+ languages via LibreTranslate and Meta NLLB-200 with zero persistent text storage.",
 				"blog": "Official newsroom, security & engineering deep-dives, product announcements, and /rss.xml syndication.",
 				"api": "Core backend HTTP gateway, Bearer token validator, Discord & Stripe webhook processor, live SVG/PNG/iframe widget renderer, and rate-limited REST router.",
 				"admin": "Internal staff RBAC portal for moderation, role management, Translation Studio (/translations), application reviews, announcements, store catalog, and support operations.",
-				"hosting": "Staff-only multi-node server infrastructure and container management console."
+				"hosting": "Staff-only multi-node server infrastructure and container management console.",
+				"panel": "Staff-only multi-server Docker control plane managing VPS Wings daemons, GitHub deployments, jailed project files, SSH keys, and live container logs."
 			},
 			"card0": {
 				"title": "What is the Xernerx Suite?",
 				"description": "The Xernerx Suite is an interconnected ecosystem of Discord bots, community discovery directories, server analytics, developer tools, and web applications built by Xernerx Studios. A single passwordless Discord sign-in carries your identity, custom theme & scaling preferences, notifications, and Xernerx Credits seamlessly across every subdomain and our native Desktop App."
 			},
 			"card1": {
-				"title": "How is the Xernerx Suite organized across its 13 subdomains?",
+				"title": "How is the Xernerx Suite organized across its 15 subdomains?",
 				"description": "Each part of the Xernerx ecosystem lives on its own dedicated subdomain while sharing one unified session, theme, and navigation shell:"
 			},
 			"card2": {
@@ -5904,7 +5918,7 @@
 			},
 			"card7": {
 				"title": "How does the App Drawer (Ctrl + Space) work?",
-				"description": "Press Ctrl + Space (or Alt + A) anywhere in the suite—or click the grid icon in the top header—to open the App Drawer. It presents a visual launcher grid of Xernerx applications so you can jump between App, Account, Store, Portal, CDN, Docs, Info, Haste, and Blog while staying in your active Release, Canary, or Dev environment."
+				"description": "Press Ctrl + Space (or Alt + A) anywhere in the suite—or click the grid icon in the top header—to open the App Drawer. It presents a visual launcher grid of Xernerx applications so you can jump between App, Account, Store, Portal, CDN, Docs, Info, Haste, Translate, and Blog while staying in your active Release, Canary, or Dev environment."
 			},
 			"card8": {
 				"title": "How does the URL Omnibar (Ctrl + .) work?",
@@ -5921,6 +5935,10 @@
 			"card6": {
 				"title": "What are Custom Vanity Slugs for Bots, Servers, Organizations, and Users?",
 				"description": "Custom Vanity Slugs replace long numeric Discord Snowflake IDs with clean, memorable URLs—such as app.xernerx.com/bots/virtue, app.xernerx.com/servers/xernerx, and app.xernerx.com/users/alex. Vanity URL slots can be unlocked in the Credit Store (or included via supporter perks) and configured in your Profile Settings, Server Dashboard, or Developer Portal."
+			},
+			"card9": {
+				"title": "What is the Xernerx Official Blog & Newsroom (blog.xernerx.com)?",
+				"description": "blog.xernerx.com is our official newsroom for product announcements, platform security advisories, developer engineering deep-dives, and community highlights. Filter articles by audience (All, End-User, Developer) or category, navigate long reads with the sticky On This Page table of contents and reading-time indicators, react with community emojis when signed in, or subscribe to our RSS 2.0 feed at blog.xernerx.com/rss.xml."
 			}
 		},
 		"environments": {
@@ -6028,6 +6046,10 @@
 			"card5": {
 				"title": "How do Taskbar JumpLists, Desktop logs, metadata.json, and cache clearing work?",
 				"description": "Right-clicking the Xernerx icon on your Windows Taskbar or macOS Dock opens JumpList shortcuts to launch your Dashboard, Developer Portal, Live Overlay, or a CDN Screen Capture. For troubleshooting, open account.xernerx.com/preferences to inspect or copy diagnostic Desktop Logs, edit raw local metadata.json flags, or click Clear Cache to reset cached Chromium assets."
+			},
+			"card8": {
+				"title": "What is the Xernerx Mobile App for iOS and Android?",
+				"description": "Xernerx Mobile is our native iOS and Android companion app—built natively without WebView wrappers—for passwordless authentication and on-the-go account management. It delivers Outlook/GitHub-style 2-digit number-matching Push Sign-In Approvals (with device, IP, and location context plus optional Face ID / Touch ID biometric verification), a built-in camera QR and 6-character code scanner, and a full native Account Hub for managing your Profile, 3-tier Privacy, Active Devices, Notifications, Credits Ledger, Daily Gift claims, and API Tokens."
 			}
 		},
 		"bots": {
@@ -6036,6 +6058,10 @@
 			"card0": {
 				"title": "What is the Xernerx Bot Directory?",
 				"description": "The Xernerx Bot Directory (app.xernerx.com/bots) is a curated showcase of both official first-party Xernerx Studios bots (such as Virtue, YourApps, To-Do List Bot, Metamorphosis, and Zodiac) and community-built Discord bots—complete with interactive slash command search, verified server telemetry, user reviews, 12-hour voting, and custom vanity URLs."
+			},
+			"card14": {
+				"title": "What official Discord bots does Xernerx Studios operate?",
+				"description": "Xernerx Studios maintains six official first-party Discord bots: Virtue (text & voice XP leveling, seasonal leaderboards, and dynamic hoist roles), YourApps (13-question-type recruitment, appeal, and poll forms with Discord Modals V2 and a web review studio), Metamorphosis (ephemeral /translate, context-menu translation, and admin-configured multilingual Bridge Channels with mention sanitization), Zodiac (opt-in horoscopes, sign compatibility, and scheduled daily horoscope feeds), To-Do List Bot (personal checklists and shared server task boards), and Xernerx App (interactive /faq, /docs, /status, /roadmap, /changelog, /issues, and /suggestions commands)."
 			},
 			"card2": {
 				"title": "How do I register my Discord bot and bind an API token?",
@@ -6056,6 +6082,10 @@
 			"card10": {
 				"title": "How do Bot Reviews, Star Ratings, and Developer Responses work?",
 				"description": "Signed-in users can leave a 1-to-5 star rating and written review on any public bot profile, mark reviews as helpful, and filter by star rating or sort order (Most Helpful, Newest, Highest/Lowest Rated). Verified bot owners can post an official Developer Response directly beneath any review."
+			},
+			"card15": {
+				"title": "How do Bot Version Releases and Changelogs work?",
+				"description": "Bot owners can publish versioned release notes (with semantic version tags, titles, and Markdown changelogs) under their bot’s Releases tab in portal.xernerx.com or programmatically via /v1/bots/[id]/releases. Published releases appear in chronological order under the Releases tab on app.xernerx.com/bots/[id] and automatically trigger subscribed POST release webhooks."
 			},
 			"card3": {
 				"title": "Where can I find official invite links for Xernerx Studios bots?",
@@ -6088,6 +6118,10 @@
 			"card11": {
 				"title": "How do Server Applications and YourApps work?",
 				"description": "Invite YourApps and open the Applications tab (app.xernerx.com/dashboard?tab=applications) to create custom staff, appeal, event, poll, or feedback forms using 13 question types, conditional skip logic, scheduled open/close windows, and auto-synced Components V2 Apply panels. Members can apply natively inside Discord Modals V2 (/positions) or on the web at app.xernerx.com/servers/[id]/applications/[appId], while staff review submissions in Discord (/review, /submissions) or the Dashboard with consensus voting, internal notes, follow-up clarifications, private interview rooms, and lifecycle role triggers."
+			},
+			"card12": {
+				"title": "How do Server Vitals, Reviews, and Star Ratings work on public Server profiles?",
+				"description": "Every public Discord server page (app.xernerx.com/servers/[id]) displays a Server Vitals sidebar highlighting Verified Community status, active Spotlight Boost badges, privacy tier, category tags, linked Organization ownership, and official links, alongside a dedicated Reviews tab where community members can leave 1-to-5 star ratings, vote helpful reviews up, and read official Server Owner responses."
 			}
 		},
 		"virtue": {
@@ -6121,6 +6155,10 @@
 			"card11": {
 				"title": "What are Dynamic Hoist Roles in Virtue?",
 				"description": "Instead of manually creating dozens of level roles, Dynamic Hoist Roles automatically create, hoist in the member list, smoothly interpolate role colors between Color A and Color B, and consolidate/prune up to 250 active level roles above your chosen Level 1 Base Anchor Role as members level up."
+			},
+			"card12": {
+				"title": "Can I clone my Virtue configuration across servers or export/import JSON backups?",
+				"description": "Yes! Inside app.xernerx.com/dashboard?tab=virtue, the Configuration Portability card lets you clone XP curve modes, seasonal reset cycles, booster multipliers, dynamic role templates, and level-up announcement settings directly from any other Discord server you manage—or export and import portable .json configuration backups in one click."
 			}
 		},
 		"leaderboards": {
@@ -6133,6 +6171,10 @@
 			"card8": {
 				"title": "How does Bot and Server Discovery work on app.xernerx.com?",
 				"description": "On app.xernerx.com, switch between Bots and Servers in the explorer, search by keyword or category tag, and browse curated discovery shelves including Top Voted, Promoted, Staff Picks, Biggest on Platform, Biggest Communities, and Newly Added."
+			},
+			"card10": {
+				"title": "How does the Compare Bots & Servers Studio (app.xernerx.com/compare) work?",
+				"description": "Open app.xernerx.com/compare to benchmark any two public Discord Bots side-by-side (comparing server count, user reach, shards, slash commands, total votes, average star rating, and verification) or switch to Servers mode to compare any two public Discord communities (members, 30-minute message activity, server boosts, bots, votes, and tags), complete with 1-click A/B swap and shareable ?type=&a=&b= links."
 			},
 			"card5": {
 				"title": "How do Bot and Server voting and 12-hour cooldowns work?",
@@ -6169,6 +6211,10 @@
 			"card7": {
 				"title": "How do I reset or permanently delete a Bot or Server listing?",
 				"description": "In the Settings tab of your Bot or Server, Reset Data clears custom descriptions, external links, and widget settings back to a clean slate while keeping your listing registered, whereas Delete permanently removes the Bot or Server profile from Xernerx."
+			},
+			"card8": {
+				"title": "How do Organization Credit Treasuries work?",
+				"description": "Every Organization in portal.xernerx.com includes a shared Credit Treasury where team members can deposit 50+ personal Credits into a pooled balance tracked by a transparent team ledger. Authorized Organization managers can spend Treasury Credits directly on 24-Hour or 7-Day Community Spotlight Boosts for the Organization or any of its linked Bots and Servers, or unlock an Organization Vanity URL."
 			}
 		},
 		"account": {
@@ -6183,8 +6229,8 @@
 				"description": "Signing in via Discord requests basic identity, email, linked connections, your server list (to populate the Server Dashboard for guilds you manage), and guilds.join (only used when you explicitly click Join Support Server). You can inspect every scope under About permissions on account.xernerx.com/login."
 			},
 			"card13": {
-				"title": "How does QR Code and 6-Character Device Pairing work?",
-				"description": "When signing into the Desktop App or a new browser, you can skip typing credentials or 2FA codes: either scan the login QR code with an already signed-in mobile device, or open account.xernerx.com/devices and enter the 6-character pairing code shown on screen to approve the login instantly."
+				"title": "How do Mobile Number-Matching Approvals, QR Code Sign-In, and 6-Character Pairing work?",
+				"description": "When signing into the Desktop App or a new browser, you can authenticate passwordlessly without typing credentials: approve a 2-digit number-matching Push Sign-In prompt in the Xernerx Mobile app, scan the login QR code with an already signed-in mobile device, or open account.xernerx.com/devices (or /login/approve) and enter the 6-character pairing code shown on screen."
 			},
 			"card5": {
 				"title": "How do I view and revoke active device sessions?",
@@ -6192,7 +6238,7 @@
 			},
 			"card6": {
 				"title": "Which secondary OAuth Connections can I link to my account?",
-				"description": "In account.xernerx.com/connections, alongside your primary Discord identity, you can link verified GitHub, Twitch, YouTube, X (Twitter), Spotify, Steam, and Reddit accounts. Each connection has its own Display on public profile toggle, and OAuth access tokens are discarded immediately after verification."
+				"description": "In account.xernerx.com/connections, alongside your primary Discord identity, you can link verified GitHub, Twitch, YouTube, X (Twitter), Spotify, Steam, Bungie, and Reddit accounts. Each connection has its own Display on public profile toggle, and OAuth access tokens are discarded immediately after verification."
 			},
 			"card10": {
 				"title": "Where can I view my Account Activity Log?",
@@ -6245,6 +6291,10 @@
 			"card8": {
 				"title": "How does the Granular Notification Matrix work?",
 				"description": "On account.xernerx.com/notifications, you can toggle alerts individually across In-App, Discord DM, and Email channels for 6 categories: API, Billing, Apps, Community, General, and Virtue. Community email alerts are free for everyone, while transactional API/Billing/Apps emails unlock with an active pass."
+			},
+			"card12": {
+				"title": "How do 12-Hour Vote and 24-Hour Daily Gift Cooldown Reminders work?",
+				"description": "Whenever you vote for a Bot or Server (12-hour cooldown) or claim your Daily Credit Gift (24-hour cooldown), you can opt into an automatic cooldown reminder delivered through your active notification channels the moment your next vote or claim unlocks. Active reminders can be inspected, toggled off individually, or cleared in one click on account.xernerx.com/notifications."
 			}
 		},
 		"privacy": {
@@ -6256,7 +6306,7 @@
 			},
 			"card4": {
 				"title": "How do Terms of Service, Privacy Policy, and Cookie consent work?",
-				"description": "Xernerx uses strictly necessary first-party cookies for authentication and your NEXT_LOCALE preference, and prompts signed-in users whenever our versioned Terms of Service (/terms), Privacy Policy (/privacy), or Cookie Policy (/cookies) are materially updated. Full security practices are documented at xernerx.com/security."
+				"description": "Xernerx uses strictly necessary first-party cookies for authentication and your NEXT_LOCALE preference, strictly gates optional Google AdSense marketing scripts behind explicit Marketing cookie consent, and prompts signed-in users whenever our versioned Terms of Service (/terms), Privacy Policy (/privacy), or Cookie Policy (/cookies) are materially updated. Full security, licensing, and internal governance policies are published at xernerx.com/security, xernerx.com/license, and xernerx.com/developer-policy."
 			},
 			"card12": {
 				"title": "How can I download a copy of my personal data (.json)?",
@@ -6327,6 +6377,10 @@
 			"card7": {
 				"title": "Can I tip Credits to other users or bot developers?",
 				"description": "Yes! Peer-to-Peer Credit Tipping lets you send 50–2,500 spendable Credits directly to friends, contributors, or bot developers from their public User or Bot profile. Both sender and recipient receive an instant ledger receipt, and bots can listen for tips in real time via POST tip webhooks."
+			},
+			"card11": {
+				"title": "How do Milestone Achievements and Friend Referral Links work?",
+				"description": "Open account.xernerx.com/billing to track and claim Milestone Achievement badges and Credit rewards (Streak Master 7 / 30 / 100 days for +150 / +500 / +2,000 Credits, Top Voter 10 / 50 votes for +150 / +500 Credits, and Ecosystem Builder for +500 Credits) or copy your personal ?ref= Referral Link—awarding +250 Credits to both you and your referred friend as soon as they claim their first Daily Gift."
 			}
 		},
 		"cdn": {
@@ -6361,8 +6415,8 @@
 				"description": "Generate Bearer tokens (prefixed with xrx_) at account.xernerx.com/tokens and pass them in the Authorization: Bearer <token> HTTP header. When a new token is first used on a /v1/bots/[id]/* mutation, it automatically binds to that bot ID and scopes mutations to your bot."
 			},
 			"card7": {
-				"title": "What do Token Lifecycle States, TTL Expirations, IP Allowlists, and Roll Token do?",
-				"description": "Tokens transition across Pending (unused), Active (bound and valid), Inactive, and Suspended states while tracking live requestCount and lastUsedAt telemetry. You can configure optional TTL expirations (7d, 30d, 90d, 365d, or Long-Lived), restrict usage to comma-separated IP/CIDR allowlists, and click Roll Token to rotate a compromised secret key in-place without losing settings."
+				"title": "What do Token Lifecycle States, TTL Expirations, IP Allowlists, Multi-Owner Access, and Roll Token do?",
+				"description": "Tokens transition across Pending (unused), Active (bound and valid), Inactive, and Suspended states while tracking live requestCount and lastUsedAt telemetry. You can configure optional TTL expirations (7d, 30d, 90d, 365d, or Long-Lived), restrict usage to comma-separated IP/CIDR allowlists, share management access with trusted co-owners, inspect provisioned scopes (such as Translate API access for translate.xernerx.com/api), and click Roll Token to rotate a compromised secret key in-place without losing settings."
 			},
 			"card2": {
 				"title": "What are the API rate limits and CORS policies?",
@@ -6452,6 +6506,28 @@
 			"card5": {
 				"title": "How does language detection and cross-subdomain syncing work?",
 				"description": "Your chosen language is stored in a first-party NEXT_LOCALE cookie shared across *.xernerx.com and saved to your Xernerx profile, keeping every web app and the Desktop Client in sync automatically."
+			},
+			"table": {
+				"searchPlaceholder": "Filter 202 languages by name, native script, or code...",
+				"filterAll": "All ({count})",
+				"filterLibre": "LibreTranslate ({count})",
+				"filterNllb": "Meta NLLB-200 ({count})",
+				"language": "Language",
+				"nativeName": "Native Script",
+				"code": "Code",
+				"engine": "Engine",
+				"engineLibre": "LibreTranslate",
+				"engineNllb": "Meta NLLB-200",
+				"noMatch": "No supported languages match \"{query}\"."
+			},
+			"card6": {
+				"title": "What is Xernerx Translate (translate.xernerx.com) and how do Free vs. Premium tiers work?",
+				"p1": "Xernerx Translate (translate.xernerx.com) is our self-hosted hybrid neural translation platform combining LibreTranslate (50 core languages), Meta NLLB-200 (152 extended languages), and 218-language fastText automatic source detection—running entirely on Xernerx infrastructure with zero third-party data sharing.",
+				"p2": "Anyone can translate for free on the web with no login or API key (up to 2,500 characters per request). Signing in with any active Xernerx subscription unlocks Premium Translate (up to 25,000 characters per request, 100-item batching, beam-search alternative phrasings, and HTML-preserving translation). Authorized developers and bots can also integrate programmatically via GET & POST https://translate.xernerx.com/api using a Translate API scoped Bearer token."
+			},
+			"card7": {
+				"title": "Which 202 languages are supported by Xernerx Translate?",
+				"description": "Xernerx Translate supports 202 languages out of the box across our self-hosted LibreTranslate (50 languages) and Meta NLLB-200 (152 additional regional and low-resource languages) neural engines. Pass any language code below (or auto for automatic source detection) on translate.xernerx.com and translate.xernerx.com/api:"
 			}
 		}
 	},

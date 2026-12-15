@@ -247,11 +247,20 @@ export async function handleDeleteUserById(req: NextRequest, id: string): Promis
 		let wasServicesOptOut = (deletedUser as any).services === false;
 
 		const DispatchInvite = (models.dispatch as any)?.Invite;
+		const MobileSessionModel = (models.users as any)?.MobileSession;
+		const AuthApprovalModel = (models.users as any)?.AuthApprovalRequest;
+		const TokenModel = (models.users as any)?.Token;
+		const PanelSshKeyModel = (models as any)?.panel?.SshKey;
 		await Promise.all([
 			models.users.Appearance.findOneAndDelete({ ownerId: resolvedId }),
 			models.users.Credit.findOneAndDelete({ ownerId: resolvedId }),
 			models.users.Level.deleteMany({ ownerId: resolvedId }),
 			models.users.Subscription.deleteMany({ ownerId: resolvedId }),
+			MobileSessionModel?.deleteMany({ userId: resolvedId }).catch(() => null),
+			AuthApprovalModel?.deleteMany({ userId: resolvedId }).catch(() => null),
+			TokenModel?.deleteMany({ owners: [resolvedId] }).catch(() => null),
+			TokenModel?.updateMany({ owners: resolvedId }, { $pull: { owners: resolvedId } }).catch(() => null),
+			PanelSshKeyModel?.deleteMany({ userId: resolvedId }).catch(() => null),
 			DispatchInvite?.deleteMany({ targetId: resolvedId }).catch(() => null),
 			DispatchInvite?.updateMany({ targetId: 'global', $or: [{ readBy: resolvedId }, { deletedBy: resolvedId }] }, { $pull: { readBy: resolvedId, deletedBy: resolvedId } }).catch(() => null),
 		]);
@@ -310,9 +319,8 @@ export async function handleDeleteUserById(req: NextRequest, id: string): Promis
 			action: 'user.delete',
 			targetType: 'user',
 			targetId: resolvedId,
-			summary: `Deleted user "${deletedUser.name || resolvedId}"${wasBlacklisted || wasServicesOptOut ? ' (tombstone persisted)' : ''}`,
+			summary: `Deleted user ${resolvedId}${wasBlacklisted || wasServicesOptOut ? ' (tombstone persisted)' : ''}`,
 			metadata: {
-				email: deletedUser.email || null,
 				tombstonePersisted: wasBlacklisted || wasServicesOptOut,
 				...(wasBlacklisted ? { blacklisted: true } : {}),
 				...(wasServicesOptOut ? { services: false } : {}),

@@ -2,6 +2,20 @@
 
 # @xernerx/ui
 
+## 0.11.1
+
+### Patch Changes
+
+- ## Marketing Cookie Consent Gate for Ad Slots
+  
+  Updated the shared `<Ad />` component to render and initialize AdSense slots only when the user has granted marketing cookie consent.
+  
+  ### Changed
+  
+  - **Consent-Aware `<Ad />` Component (`Ad.tsx`)**: Checked `useCookie().preferences?.marketing` before rendering the ad container or pushing to `window.adsbygoogle`, resetting slot state when marketing consent is disabled.
+- Updated dependencies
+  - @xernerx/providers@0.26.1
+
 ## 0.11.0
 
 ### Minor Changes

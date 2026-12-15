@@ -1,4 +1,5 @@
 {
+	"installCommand": "pnpm install --filter portal...",
 	"ignoreCommand": "node ../../.xernerx/cli/vercel-ignore.mjs portal",
 	"git": {
 		"deploymentEnabled": {

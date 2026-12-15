@@ -1,4 +1,5 @@
 {
+	"installCommand": "pnpm install --filter blog...",
 	"ignoreCommand": "node ../../.xernerx/cli/vercel-ignore.mjs blog",
 	"git": {
 		"deploymentEnabled": {

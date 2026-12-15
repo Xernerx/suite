@@ -2,6 +2,32 @@
 
 # @xernerx/components
 
+## 0.22.0
+
+### Minor Changes
+
+- ## Marketing Consent AdSense Gating, Policy Re-Agreement Bump & Translate Docs Omnibar Route
+  
+  Gated Google AdSense script injection behind marketing cookie consent, excluded additional legal pages from ads, bumped Terms & Privacy re-agreement dates to 15 December 2026, and added Translate API docs to omnibar navigation.
+  
+  ### Added
+  
+  - **AdSense Marketing Consent Gate**: Added `AdSenseConsentGate` inside `AppLayout` so the AdSense script only loads when the user has enabled `marketing` cookies via `useCookie()`.
+  - **Omnibar Translate API Route**: Added `/translate` (`Translate API Reference`) to `docs` entries in `SUBDOMAIN_ROUTES` (`omnibarRoutes.ts`).
+  
+  ### Changed
+  
+  - **Ad-Excluded Legal Routes**: Extended `isAdExcludedRoute` in `AppLayout` to exclude `/license` and `/developer-policy` alongside existing policy and utility routes.
+  - **Policy Re-Agreement Versions**: Bumped `TERMS_VERSION` and `PRIVACY_VERSION` in `TermsPrompt` to `2026-12-15T00:00:00Z`.
+
+### Patch Changes
+
+- Updated dependencies
+  - @xernerx/lib@1.32.0
+  - @xernerx/providers@0.26.1
+  - @xernerx/ui@0.11.1
+  - @xernerx/feedback@0.7.6
+
 ## 0.21.0
 
 ### Minor Changes

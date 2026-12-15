@@ -2,6 +2,33 @@
 
 # www
 
+## 0.31.0
+
+### Minor Changes
+
+- ## December 2026 Policy & License v1.1 Updates, Translate Discovery & Scoped Builds
+  
+  Updated all six legal and security policy pages for December 2026 (including Proprietary & SaaS License v1.1 and Xernerx Translate coverage), expanded search and discovery metadata, and scoped cloud deployment installs.
+  
+  ### Added
+  
+  - **Xernerx Translate & Developer Policy Coverage**: Added Terms of Service subsection `4.5` and Platform Security subsection `6.5` detailing Xernerx Translate's ephemeral translation processing, added Xernerx Translate to Quick Search (`Ctrl + K`) and LLM site indexes, and added `/developer-policy` to the sitemap.
+  
+  ### Changed
+  
+  - **Policy Effective Dates & License v1.1**: Updated all six policy pages (`/terms`, `/privacy`, `/cookies`, `/security`, `/license`, `/developer-policy`) to `15 December 2026` and refreshed the Proprietary & SaaS License to Version 1.1 covering Xernerx Translate, Xernerx Panel, Hosting Node Daemon (Wings), and the Mobile Client.
+  - **Service Descriptions & Search Metadata**: Updated Metamorphosis and Compare Studio descriptions across Quick Search and site indexes to match current capabilities.
+  - **Deployment Build Pipeline**: Scoped cloud deployment installs exclusively to Xernerx Web and its shared libraries, reducing build install size and speeding up release rollouts.
+
+### Patch Changes
+
+- Updated dependencies
+  - @xernerx/components@0.22.0
+  - @xernerx/lib@1.32.0
+  - @xernerx/providers@0.26.1
+  - @xernerx/ui@0.11.1
+  - @xernerx/feedback@0.7.6
+
 ## 0.30.3
 
 ### Patch Changes

@@ -9,7 +9,7 @@ export interface RawCardBlueprint {
 	paragraphKeys: string[];
 	disclaimerKey?: string;
 	bulletKeys?: string[];
-	tableType?: 'subdomains' | 'environments';
+	tableType?: 'subdomains' | 'environments' | 'translateLanguages';
 	interactiveAction?: FaqInteractiveAction;
 	links: { labelKey: string; href: string; vanity?: string; external?: boolean }[];
 }
@@ -34,9 +34,11 @@ export const FAQ_SUBDOMAINS_CATALOG = [
 	{ key: 'info', href: 'https://info.xernerx.com', domain: 'info.xernerx.com' },
 	{ key: 'haste', href: 'https://haste.xernerx.com', domain: 'haste.xernerx.com' },
 	{ key: 'blog', href: 'https://blog.xernerx.com', domain: 'blog.xernerx.com' },
+	{ key: 'translate', href: 'https://translate.xernerx.com', domain: 'translate.xernerx.com' },
 	{ key: 'api', href: 'https://api.xernerx.com', domain: 'api.xernerx.com' },
 	{ key: 'admin', href: 'https://admin.xernerx.com', domain: 'admin.xernerx.com' },
 	{ key: 'hosting', href: 'https://hosting.xernerx.com', domain: 'hosting.xernerx.com' },
+	{ key: 'panel', href: 'https://panel.xernerx.com', domain: 'panel.xernerx.com' },
 ] as const;
 
 export const ql = (labelKey: string, href: string, vanity?: string, external?: boolean) => ({
@@ -52,7 +54,7 @@ export const c = (
 	titleKey: string,
 	paragraphKeys: string[],
 	links: { labelKey: string; href: string; vanity?: string; external?: boolean }[],
-	extra?: { disclaimerKey?: string; bulletKeys?: string[]; tableType?: 'subdomains' | 'environments'; interactiveAction?: FaqInteractiveAction }
+	extra?: { disclaimerKey?: string; bulletKeys?: string[]; tableType?: 'subdomains' | 'environments' | 'translateLanguages'; interactiveAction?: FaqInteractiveAction }
 ): RawCardBlueprint => ({
 	id,
 	slug,
@@ -159,6 +161,17 @@ export const FAQ_PLATFORM_AND_COMMUNITY_BLUEPRINTS: RawCategoryBlueprint[] = [
 					ql('exploreServers', 'https://app.xernerx.com/servers', 'app.xernerx.com/servers/[slug]'),
 					ql('profileSettings', 'https://account.xernerx.com/?tab=profile', 'app.xernerx.com/users/[slug]'),
 					ql('creditStore', 'https://store.xernerx.com/?category=credits', 'store.xernerx.com/?category=credits'),
+				]
+			),
+			c(
+				'card9',
+				'blog-newsroom',
+				'faq.overview.card9.title',
+				['faq.overview.card9.description'],
+				[
+					ql('blogNewsroom', 'https://blog.xernerx.com', 'blog.xernerx.com'),
+					ql('blogRss', 'https://blog.xernerx.com/rss.xml', 'blog.xernerx.com/rss.xml', true),
+					ql('changelog', 'https://info.xernerx.com/changelog', 'info.xernerx.com/changelog'),
 				]
 			),
 		],
@@ -378,6 +391,17 @@ export const FAQ_PLATFORM_AND_COMMUNITY_BLUEPRINTS: RawCategoryBlueprint[] = [
 					ql('issueTracker', 'https://info.xernerx.com/issues', 'info.xernerx.com/bugs'),
 				]
 			),
+			c(
+				'card8',
+				'mobile-companion-app',
+				'faq.desktop.card8.title',
+				['faq.desktop.card8.description'],
+				[
+					ql('signInPage', 'https://account.xernerx.com/login', 'account.xernerx.com/login'),
+					ql('devicesTab', 'https://account.xernerx.com/?tab=devices', 'account.xernerx.com/devices'),
+					ql('accountSettings', 'https://account.xernerx.com', 'account.xernerx.com'),
+				]
+			),
 		],
 	},
 	{
@@ -396,6 +420,17 @@ export const FAQ_PLATFORM_AND_COMMUNITY_BLUEPRINTS: RawCategoryBlueprint[] = [
 					ql('exploreBots', 'https://app.xernerx.com/bots', 'app.xernerx.com/bots'),
 					ql('botInvites', 'https://www.xernerx.com/invites', 'xernerx.com/invite'),
 					ql('leaderboards', 'https://app.xernerx.com/leaderboard', 'app.xernerx.com/leaderboard'),
+				]
+			),
+			c(
+				'card14',
+				'official-first-party-bots',
+				'faq.bots.card14.title',
+				['faq.bots.card14.description'],
+				[
+					ql('botInvites', 'https://www.xernerx.com/invites', 'xernerx.com/invites'),
+					ql('exploreBots', 'https://app.xernerx.com/bots', 'app.xernerx.com/bots'),
+					ql('securityPolicy', 'https://www.xernerx.com/security', 'xernerx.com/security'),
 				]
 			),
 			c(
@@ -445,6 +480,17 @@ export const FAQ_PLATFORM_AND_COMMUNITY_BLUEPRINTS: RawCategoryBlueprint[] = [
 				'faq.bots.card10.title',
 				['faq.bots.card10.description'],
 				[ql('exploreBots', 'https://app.xernerx.com/bots', 'app.xernerx.com/bots'), ql('devPortal', 'https://portal.xernerx.com', 'portal.xernerx.com')]
+			),
+			c(
+				'card15',
+				'bot-releases-changelogs',
+				'faq.bots.card15.title',
+				['faq.bots.card15.description'],
+				[
+					ql('devPortal', 'https://portal.xernerx.com', 'portal.xernerx.com'),
+					ql('exploreBots', 'https://app.xernerx.com/bots', 'app.xernerx.com/bots'),
+					ql('v1ApiDocs', 'https://docs.xernerx.com/api/v1', 'docs.xernerx.com/api/v1'),
+				]
 			),
 			c(
 				'card3',
@@ -509,6 +555,13 @@ export const FAQ_PLATFORM_AND_COMMUNITY_BLUEPRINTS: RawCategoryBlueprint[] = [
 					ql('applicationsSettings', 'https://app.xernerx.com/dashboard?tab=applications', 'app.xernerx.com/dashboard?tab=applications'),
 					ql('botInvites', 'https://www.xernerx.com/invites', 'xernerx.com/invite'),
 				]
+			),
+			c(
+				'card12',
+				'server-vitals-reviews',
+				'faq.servers.card12.title',
+				['faq.servers.card12.description'],
+				[ql('exploreServers', 'https://app.xernerx.com/servers', 'app.xernerx.com/servers'), ql('serverDashboard', 'https://app.xernerx.com/dashboard', 'app.xernerx.com/dashboard')]
 			),
 		],
 	},
@@ -585,6 +638,16 @@ export const FAQ_PLATFORM_AND_COMMUNITY_BLUEPRINTS: RawCategoryBlueprint[] = [
 					ql('botInvites', 'https://www.xernerx.com/invites', 'xernerx.com/invite'),
 				]
 			),
+			c(
+				'card12',
+				'virtue-config-portability',
+				'faq.virtue.card12.title',
+				['faq.virtue.card12.description'],
+				[
+					ql('virtueSettings', 'https://app.xernerx.com/dashboard?tab=virtue', 'app.xernerx.com/dashboard?tab=virtue'),
+					ql('serverDashboard', 'https://app.xernerx.com/dashboard', 'app.xernerx.com/dashboard'),
+				]
+			),
 		],
 	},
 	{
@@ -614,6 +677,17 @@ export const FAQ_PLATFORM_AND_COMMUNITY_BLUEPRINTS: RawCategoryBlueprint[] = [
 					ql('exploreBots', 'https://app.xernerx.com/bots', 'app.xernerx.com/bots'),
 					ql('exploreServers', 'https://app.xernerx.com/servers', 'app.xernerx.com/servers'),
 					ql('leaderboards', 'https://app.xernerx.com/leaderboard', 'app.xernerx.com/leaderboard'),
+				]
+			),
+			c(
+				'card10',
+				'compare-bots-servers',
+				'faq.leaderboards.card10.title',
+				['faq.leaderboards.card10.description'],
+				[
+					ql('compareStudio', 'https://app.xernerx.com/compare', 'app.xernerx.com/compare'),
+					ql('exploreBots', 'https://app.xernerx.com/bots', 'app.xernerx.com/bots'),
+					ql('exploreServers', 'https://app.xernerx.com/servers', 'app.xernerx.com/servers'),
 				]
 			),
 			c(
@@ -685,6 +759,13 @@ export const FAQ_PLATFORM_AND_COMMUNITY_BLUEPRINTS: RawCategoryBlueprint[] = [
 				'faq.organizations.card7.title',
 				['faq.organizations.card7.description'],
 				[ql('devPortal', 'https://portal.xernerx.com', 'portal.xernerx.com'), ql('serverSettings', 'https://app.xernerx.com/dashboard?tab=settings', 'app.xernerx.com/dashboard?tab=settings')]
+			),
+			c(
+				'card8',
+				'organization-credit-treasuries',
+				'faq.organizations.card8.title',
+				['faq.organizations.card8.description'],
+				[ql('devPortal', 'https://portal.xernerx.com', 'portal.xernerx.com'), ql('creditStore', 'https://store.xernerx.com/?category=credits', 'store.xernerx.com/?category=credits')]
 			),
 		],
 	},

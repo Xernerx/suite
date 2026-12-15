@@ -215,6 +215,9 @@ export default function SecurityPage() {
 					<PolicySubsection code="6.4" id="infrastructure-6-4" title={t('www.security.sections.infrastructure.items.audit.title')}>
 						{t('www.security.sections.infrastructure.items.audit.desc')}
 					</PolicySubsection>
+					<PolicySubsection code="6.5" id="infrastructure-6-5" title={t('www.security.sections.infrastructure.items.translate.title')}>
+						{t('www.security.sections.infrastructure.items.translate.desc')}
+					</PolicySubsection>
 				</div>
 			),
 		},
@@ -375,7 +378,7 @@ export default function SecurityPage() {
 								{t('www.security.header.title')}
 							</h1>
 							<p className="max-w-3xl text-base text-(--text-muted) leading-relaxed">{t('www.security.header.subtitle')}</p>
-							<div className="text-xs font-medium tracking-wide uppercase text-(--text-muted)">{t('www.security.header.effectiveDate')} 20 November 2026</div>
+							<div className="text-xs font-medium tracking-wide uppercase text-(--text-muted)">{t('www.security.header.effectiveDate')} 15 December 2026</div>
 						</header>
 
 						{/* Core Security Pillars Bento */}

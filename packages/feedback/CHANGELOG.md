@@ -2,6 +2,14 @@
 
 # @xernerx/feedback
 
+## 0.7.6
+
+### Patch Changes
+
+- Updated dependencies
+  - @xernerx/providers@0.26.1
+  - @xernerx/ui@0.11.1
+
 ## 0.7.5
 
 ### Patch Changes
