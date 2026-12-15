@@ -5,12 +5,30 @@ import { database } from '@xernerx/lib/server';
 import { recordAuditLog, resolveCallerAuth } from '@/lib/auditAndNotify';
 import { mergeUserDevices, parseUserAgentDevice, type TrackedUserDevice } from './userRouteActions';
 
+function isTransientMongoError(err: unknown): boolean {
+	const msg = String((err as Error)?.message || err || '');
+	const name = String((err as Error)?.name || '');
+	return (
+		/SSL routines|tlsv1 alert|SSL alert number|ECONNRESET|ETIMEDOUT|EPIPE|socket hang up|connection .* closed/i.test(msg) || name === 'MongoNetworkError' || name === 'MongoServerSelectionError'
+	);
+}
+
+async function withTransientDbRetry<T>(fn: () => Promise<T>): Promise<T> {
+	try {
+		return await fn();
+	} catch (err) {
+		if (!isTransientMongoError(err)) throw err;
+		await new Promise((resolve) => setTimeout(resolve, 180));
+		return await fn();
+	}
+}
+
 export async function handleGetUserById(req: NextRequest, id: string): Promise<NextResponse> {
 	try {
 		const requestedSecrets = req.nextUrl.searchParams.get('includeSecrets') === 'true';
 		const { models } = await database('xernerx');
 
-		const user = await models.users.User.findOne({ $or: [{ id }, { vanitySlug: id.toLowerCase() }] }).lean();
+		const user = await withTransientDbRetry(() => models.users.User.findOne({ $or: [{ id }, { vanitySlug: id.toLowerCase() }] }).lean());
 
 		if (!user) {
 			return NextResponse.json({ error: 'User not found' }, { status: 404 });
@@ -22,11 +40,11 @@ export async function handleGetUserById(req: NextRequest, id: string): Promise<N
 		const includeSecrets = requestedSecrets && Boolean(caller.isSystemToken || caller.authorized || isSelfCaller || caller.userId === id);
 
 		const [appearance, credits, levels, subscriptions, organizations, ownedBots, ownedServers, directOrgs, verifiedIssuesCount, approvedSuggestionsCount] = await Promise.all([
-			models.users.Appearance.findOne({ ownerId: resolvedId }).lean(),
-			models.users.Credit.findOne({ ownerId: resolvedId }).lean(),
-			models.users.Level.find({ ownerId: resolvedId }).lean(),
-			models.users.Subscription.find({ ownerId: resolvedId }).lean(),
-			models.organizations.Member.find({ userId: resolvedId }).lean(),
+			withTransientDbRetry(() => models.users.Appearance.findOne({ ownerId: resolvedId }).lean()),
+			withTransientDbRetry(() => models.users.Credit.findOne({ ownerId: resolvedId }).lean()),
+			withTransientDbRetry(() => models.users.Level.find({ ownerId: resolvedId }).lean()),
+			withTransientDbRetry(() => models.users.Subscription.find({ ownerId: resolvedId }).lean()),
+			withTransientDbRetry(() => models.organizations.Member.find({ userId: resolvedId }).lean()),
 			(models.bots.Bot as any)
 				.find({ owners: resolvedId })
 				.select(['id', 'name', 'avatar', 'privacy', 'verified', 'vanitySlug'])

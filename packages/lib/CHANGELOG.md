@@ -2,6 +2,22 @@
 
 # @xernerx/lib
 
+## 1.31.0
+
+### Minor Changes
+
+- ## Translate Token Schema, Host-Derived Environment Resolution & Localization
+  
+  Extend shared token/appearance schemas, localize the Translate workspace and docs, and derive Suite environments reliably from request hosts.
+  
+  ### Added
+  
+  - **Token & Navigation Registry**: Add `permissions.translate` to the Token schema, register `translate` and `panel` across Suite navigation and appearance defaults, and add Translate workspace and documentation dictionary entries.
+  
+  ### Changed
+  
+  - **Host-Derived Environment & OAuth Cookie Scoping**: Prioritize request hostnames when resolving Development, Canary, and Production environments and scope OAuth state cookies cleanly across Suite subdomains.
+
 ## 1.30.1
 
 ### Patch Changes

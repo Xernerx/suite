@@ -12,7 +12,7 @@ const WINDOW_MS = 60 * 1000;
 const MAX_REQUESTS = 100;
 const SESSION_MAX_REQUESTS = 600;
 
-const TRUSTED_SUITE_SUBDOMAINS = new Set(['www', 'api', 'cdn', 'account', 'app', 'docs', 'admin', 'info', 'store', 'portal', 'hosting', 'haste', 'blog']);
+const TRUSTED_SUITE_SUBDOMAINS = new Set(['www', 'api', 'cdn', 'account', 'app', 'docs', 'admin', 'info', 'store', 'portal', 'hosting', 'haste', 'blog', 'panel', 'translate']);
 
 function isAllowedSuiteHostname(hostname: string): boolean {
 	if (!hostname) return false;

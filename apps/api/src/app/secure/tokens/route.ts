@@ -47,9 +47,11 @@ export async function GET(request: NextRequest) {
 			const avatarUrl =
 				dc?.avatarUrl || (rawAvatar ? (String(rawAvatar).startsWith('http') ? String(rawAvatar) : `https://cdn.discordapp.com/avatars/${botDoc.id}/${rawAvatar}.png?size=64`) : null);
 
+			const hasElevatedPerm = Boolean(t.permissions?.secure || t.permissions?.websocket || t.permissions?.translate);
+
 			return {
 				id: t.id,
-				status: t.botId && t.status === 'pending' ? 'active' : !t.botId && t.status === 'active' ? 'pending' : t.status,
+				status: t.botId && t.status === 'pending' ? 'active' : !t.botId && !hasElevatedPerm && t.status === 'active' ? 'pending' : t.status,
 				name: t.name,
 				botId: t.botId || null,
 				botInfo: t.botId

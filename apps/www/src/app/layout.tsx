@@ -7,7 +7,7 @@ import { Locale, dictionary, getThemeLayoutProps } from '@xernerx/lib/server';
 import { AppLayout } from '@xernerx/components';
 import type { Metadata, Viewport } from 'next';
 import { SessionProvider } from '@xernerx/providers';
-import { auth } from '@xernerx/lib';
+import { auth, resolveSuiteEnvironment } from '@xernerx/lib';
 import { cookies, headers } from 'next/headers';
 import { getServerSession } from 'next-auth';
 
@@ -262,13 +262,8 @@ export default async function RootLayout({
 		getThemeLayoutProps().catch(() => ({ className: 'dark', style: { '--accent': '#8b7cf6', '--page-width': '90%' } as React.CSSProperties })),
 	]);
 
-	const host = headersList.get('host') || '';
-	const initialEnv: 'dev' | 'canary' | 'public' =
-		host.includes('.dev.') || host.includes('localhost') || process.env.ENVIRONMENT?.toLowerCase() === 'development'
-			? 'dev'
-			: host.includes('.canary.') || process.env.ENVIRONMENT?.toLowerCase() === 'canary'
-				? 'canary'
-				: 'public';
+	const host = headersList.get('x-forwarded-host') || headersList.get('host') || '';
+	const initialEnv = resolveSuiteEnvironment(host);
 
 	const locale = cookieStore.get('NEXT_LOCALE')?.value || headersList.get('x-locale') || 'en-GB';
 	const hasSessionCookie = Boolean(cookieStore.get('__Secure-next-auth.session-token') || cookieStore.get('next-auth.session-token'));

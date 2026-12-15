@@ -2,6 +2,27 @@
 
 # @xernerx/providers
 
+## 0.26.0
+
+### Minor Changes
+
+- ## Translate Command Palette Entry & Host-Aware Environment Context
+  
+  Register Xernerx Translate in the Global Command Palette and harden client-side environment detection.
+  
+  ### Added
+  
+  - **Command Palette Integration**: Add `Xernerx Translate` to the `Ctrl + K` Global Command Palette catalog.
+  
+  ### Changed
+  
+  - **Client Host Environment Resolution**: Ensure `EnvironmentProvider` always honors live `*.xernerx.com` and `*.canary.xernerx.com` browser hostnames.
+
+### Patch Changes
+
+- Updated dependencies
+  - @xernerx/lib@1.31.0
+
 ## 0.25.1
 
 ### Patch Changes

@@ -2,6 +2,28 @@
 
 # auth
 
+## 2.18.5
+
+### Patch Changes
+
+- ## Translate API Token Badges & Cross-Environment Sign-In Stability
+  
+  Display Translate API capabilities on eligible tokens and keep Discord sign-in scoped to the active environment.
+  
+  ### Added
+  
+  - **Translate API Badge**: Show a read-only `Translate API` badge on token cards and management views when Translate access is enabled on a token.
+  
+  ### Changed
+  
+  - **Environment-Matched Sign-In Routing**: Keep Discord OAuth callbacks and cross-subdomain session state aligned with the active Canary or Production host.
+- Updated dependencies
+  - @xernerx/components@0.21.0
+  - @xernerx/lib@1.31.0
+  - @xernerx/providers@0.26.0
+  - @xernerx/ui@0.11.0
+  - @xernerx/feedback@0.7.5
+
 ## 2.18.4
 
 ### Patch Changes

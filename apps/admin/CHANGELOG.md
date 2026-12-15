@@ -2,6 +2,27 @@
 
 # admin
 
+## 0.32.0
+
+### Minor Changes
+
+- ## Translate API Token Permission Controls
+  
+  Allow authorized staff to grant and audit Translate API access on developer and bot tokens.
+  
+  ### Added
+  
+  - **Translate API Access Toggle**: Add the `Translate API Access` permission toggle to token creation, modularized token editing modals, card badges, and CSV exports.
+
+### Patch Changes
+
+- Updated dependencies
+  - @xernerx/components@0.21.0
+  - @xernerx/lib@1.31.0
+  - @xernerx/providers@0.26.0
+  - @xernerx/ui@0.11.0
+  - @xernerx/feedback@0.7.5
+
 ## 0.31.5
 
 ### Patch Changes

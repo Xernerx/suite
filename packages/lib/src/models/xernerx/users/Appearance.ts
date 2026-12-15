@@ -15,7 +15,7 @@ const schema = new Schema(
 		uiPreferences: {
 			headerSubdomains: {
 				type: [String],
-				enum: ['app', 'dashboard', 'portal', 'store', 'account', 'info', 'docs', 'cdn', 'haste', 'blog', 'api', 'www', 'admin', 'hosting'],
+				enum: ['app', 'dashboard', 'portal', 'store', 'account', 'info', 'docs', 'cdn', 'haste', 'blog', 'api', 'www', 'admin', 'hosting', 'panel', 'translate'],
 				default: ['dashboard', 'portal', 'store'],
 			},
 			showHeaderStore: { type: Boolean, default: true },

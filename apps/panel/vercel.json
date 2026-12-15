@@ -1,0 +1,11 @@
+{
+	"ignoreCommand": "node ../../.xernerx/cli/vercel-ignore.mjs panel",
+	"git": {
+		"deploymentEnabled": {
+			"main": true,
+			"canary": true,
+			"dictionary": false,
+			"community": false
+		}
+	}
+}

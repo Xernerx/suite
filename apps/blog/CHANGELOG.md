@@ -2,6 +2,24 @@
 
 # blog
 
+## 1.2.3
+
+### Patch Changes
+
+- ## Environment-Aware Newsroom Session Routing
+  
+  Keep Blog navigation links and authentication state aligned with the active Canary or Production domain.
+  
+  ### Changed
+  
+  - **Host-Matched Environment Routing**: Resolve active Suite environment links directly from the incoming request hostname.
+- Updated dependencies
+  - @xernerx/components@0.21.0
+  - @xernerx/lib@1.31.0
+  - @xernerx/providers@0.26.0
+  - @xernerx/ui@0.11.0
+  - @xernerx/feedback@0.7.5
+
 ## 1.2.2
 
 ### Patch Changes

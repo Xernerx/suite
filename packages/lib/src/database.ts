@@ -22,7 +22,7 @@ const globalWithMongoose = global as typeof global & {
 	__db_connections_v5?: Record<string, Record<string, Connection>>;
 	__inflight_connections_v5?: Record<string, Promise<Connection> | undefined>;
 	__inflight_init_v5?: Record<string, Promise<DatabaseHandle> | undefined>;
-	__models_v44?: Record<string, Record<string, Record<string, Model<any>>>>;
+	__models_v49?: Record<string, Record<string, Record<string, Model<any>>>>;
 	[key: string]: any;
 };
 
@@ -39,7 +39,7 @@ if (globalWithMongoose.__connections_v2) {
 	delete globalWithMongoose.__models_v4;
 }
 
-for (let v = 5; v <= 43; v++) {
+for (let v = 5; v <= 48; v++) {
 	const key = `__models_v${v}`;
 	if (globalWithMongoose[key]) {
 		delete globalWithMongoose[key];
@@ -50,7 +50,7 @@ const rootConnections = globalWithMongoose.__root_connections_v5 || (globalWithM
 const activeConnections = globalWithMongoose.__db_connections_v5 || (globalWithMongoose.__db_connections_v5 = {});
 const inFlightConnections = globalWithMongoose.__inflight_connections_v5 || (globalWithMongoose.__inflight_connections_v5 = {});
 const inFlightInit = globalWithMongoose.__inflight_init_v5 || (globalWithMongoose.__inflight_init_v5 = {});
-const cachedModels = globalWithMongoose.__models_v44 || (globalWithMongoose.__models_v44 = {});
+const cachedModels = globalWithMongoose.__models_v49 || (globalWithMongoose.__models_v49 = {});
 
 function isConnectionHealthy(conn?: Connection | null): boolean {
 	if (!conn || conn.readyState !== 1 || typeof conn.useDb !== 'function') {
@@ -185,10 +185,12 @@ export async function database(projectId: DatabaseProjectId): Promise<DatabaseHa
 					const created = mongoose.createConnection(clusterUri, {
 						maxPoolSize: 5,
 						minPoolSize: 0,
-						maxIdleTimeMS: 45000,
-						connectTimeoutMS: 5000,
-						serverSelectionTimeoutMS: 5000,
+						maxIdleTimeMS: 120000,
+						connectTimeoutMS: 8000,
+						serverSelectionTimeoutMS: 8000,
 						socketTimeoutMS: 30000,
+						retryReads: true,
+						retryWrites: true,
 					});
 					created.on('error', (err) => dbLog.warn(`Mongoose connection error for ${projectId}: ${err?.message || err}`));
 					created.on('disconnected', () => clearProjectCache(projectId, created));

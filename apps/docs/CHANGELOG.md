@@ -2,6 +2,27 @@
 
 # docs
 
+## 1.16.0
+
+### Minor Changes
+
+- ## Translate API Developer Documentation
+  
+  Add permission-gated developer documentation for the programmatic Xernerx Translate API.
+  
+  ### Added
+  
+  - **Translate API Reference (/translate)**: Document `GET /api` language/quota discovery and `POST /api` single and batch array neural translation endpoints, request schemas, and Free vs Premium token quotas for developers with Translate API token access.
+
+### Patch Changes
+
+- Updated dependencies
+  - @xernerx/components@0.21.0
+  - @xernerx/lib@1.31.0
+  - @xernerx/providers@0.26.0
+  - @xernerx/ui@0.11.0
+  - @xernerx/feedback@0.7.5
+
 ## 1.15.2
 
 ### Patch Changes

@@ -42,12 +42,23 @@ const cascadiaCode = Cascadia_Code({
 });
 
 function AuthWatcher() {
-	const { data: session } = useSession();
+	const { data: session, update } = useSession();
 	const { getEnvUrl } = useEnvironment();
 	const signingOutRef = React.useRef(false);
+	const refreshingRef = React.useRef(false);
 
 	React.useEffect(() => {
+		const needsRefresh = Boolean((session as any)?.needsRefresh);
 		const sessionError = (session as any)?.error;
+
+		if (needsRefresh && !sessionError && !refreshingRef.current && !signingOutRef.current && typeof update === 'function') {
+			refreshingRef.current = true;
+			void update().finally(() => {
+				refreshingRef.current = false;
+			});
+			return;
+		}
+
 		if (
 			!signingOutRef.current &&
 			sessionError &&
@@ -65,7 +76,7 @@ function AuthWatcher() {
 
 			signOut({ callbackUrl: loginUrl });
 		}
-	}, [session, getEnvUrl]);
+	}, [session, getEnvUrl, update]);
 
 	return null;
 }

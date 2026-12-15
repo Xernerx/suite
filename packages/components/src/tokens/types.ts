@@ -21,6 +21,7 @@ export interface TokenListInfo {
 	permissions?: {
 		secure?: boolean;
 		websocket?: boolean;
+		translate?: boolean;
 		admin?: boolean;
 	};
 }
@@ -45,6 +46,7 @@ export interface Token {
 	permissions?: {
 		secure?: boolean;
 		websocket?: boolean;
+		translate?: boolean;
 	};
 	botId?: string;
 	requestCount?: number;

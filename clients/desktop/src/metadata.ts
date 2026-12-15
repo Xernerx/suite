@@ -11,7 +11,8 @@ const __dirname = path.dirname(__filename);
 
 export type WindowControlsStyle = 'system' | 'windows' | 'macos' | 'xernerx';
 export type DesktopAppIcon = 'default' | 'blue' | 'cyan' | 'green' | 'gold' | 'orange' | 'red' | 'pink' | 'white' | 'black';
-export type StartupLocation = 'last' | 'explore' | 'dashboard' | 'account' | 'store' | 'portal' | 'api' | 'docs' | 'cdn' | 'haste' | 'blog' | 'website' | 'help' | 'admin' | 'hosting';
+export type StartupLocation =
+	'last' | 'explore' | 'dashboard' | 'account' | 'store' | 'portal' | 'api' | 'docs' | 'cdn' | 'haste' | 'blog' | 'translate' | 'website' | 'help' | 'admin' | 'hosting' | 'panel';
 
 export const VALID_APP_ICONS: DesktopAppIcon[] = ['default', 'blue', 'cyan', 'green', 'gold', 'orange', 'red', 'pink', 'white', 'black'];
 
@@ -42,10 +43,12 @@ export const STARTUP_LOCATION_URLS: Record<Exclude<StartupLocation, 'last'>, str
 	cdn: 'https://cdn.xernerx.com',
 	haste: 'https://haste.xernerx.com',
 	blog: 'https://blog.xernerx.com',
+	translate: 'https://translate.xernerx.com',
 	website: 'https://www.xernerx.com',
 	help: 'https://info.xernerx.com',
 	admin: 'https://admin.xernerx.com',
 	hosting: 'https://hosting.xernerx.com',
+	panel: 'https://panel.xernerx.com',
 };
 
 export function normalizeStartupLocation(raw?: string | null): StartupLocation {
@@ -77,6 +80,8 @@ const SUBDOMAIN_TO_PORT: Record<string, string> = {
 	hosting: '4010',
 	haste: '4011',
 	blog: '4012',
+	panel: '4014',
+	translate: '4015',
 };
 
 const PORT_TO_SUBDOMAIN: Record<string, string> = {
@@ -93,6 +98,8 @@ const PORT_TO_SUBDOMAIN: Record<string, string> = {
 	'4010': 'hosting',
 	'4011': 'haste',
 	'4012': 'blog',
+	'4014': 'panel',
+	'4015': 'translate',
 };
 
 export function loadEnvDomain(): string {
@@ -145,8 +152,42 @@ export function extractSuiteSubdomain(parsed: URL, customDomain?: string): strin
 	return stripped in SUBDOMAIN_TO_PORT ? stripped : 'app';
 }
 
+export function isSuiteUrl(rawUrl: string, customDomain?: string): boolean {
+	if (!rawUrl || !/^https?:\/\//i.test(rawUrl)) return false;
+	try {
+		const parsed = new URL(rawUrl);
+		const host = parsed.hostname.toLowerCase();
+		const isHostIp = /^(?:[0-9]{1,3}\.){3}[0-9]{1,3}$/.test(host);
+		if (host === 'localhost' || host === '127.0.0.1' || isHostIp) {
+			return !parsed.port || parsed.port in PORT_TO_SUBDOMAIN;
+		}
+		const cleanDomain = (customDomain || 'xernerx.com').toLowerCase().replace(/^www\./, '');
+		return host === 'xernerx.com' || host.endsWith('.xernerx.com') || host === cleanDomain || host.endsWith(`.${cleanDomain}`);
+	} catch {
+		return false;
+	}
+}
+
+export function isPersistableSuiteUrl(rawUrl?: string | null, customDomain?: string): rawUrl is string {
+	if (!rawUrl || !isSuiteUrl(rawUrl, customDomain)) return false;
+	try {
+		const parsed = new URL(rawUrl);
+		const p = parsed.pathname.toLowerCase();
+		if (p === '/overlay' || p.startsWith('/overlay/')) return false;
+		if (p === '/login' || p.startsWith('/login/') || p === '/logout' || p.startsWith('/logout/')) return false;
+		if (p.startsWith('/api/auth')) return false;
+		if (p.startsWith('/oauth2/')) return false;
+		return true;
+	} catch {
+		return false;
+	}
+}
+
 export function resolveDesktopTargetUrl(baseUrl: string, opts: { isPackaged: boolean; isCanary: boolean; domain: string }): string {
 	const { isPackaged, isCanary, domain } = opts;
+	if (!isSuiteUrl(baseUrl, domain)) {
+		return baseUrl;
+	}
 	const isIp = /^(?:[0-9]{1,3}\.){3}[0-9]{1,3}$/.test(domain);
 	const isLocal = !isPackaged && (!domain || isIp || domain === 'localhost' || domain === '127.0.0.1');
 

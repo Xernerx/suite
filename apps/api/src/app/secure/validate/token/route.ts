@@ -71,9 +71,9 @@ export async function POST(req: NextRequest) {
 			}
 		}
 
-		// 3. Determine if the token is 'pending' (i.e., missing a link to a bot profile)
-		// Replace 'bot' with your actual schema field name if it's named something else (e.g., profile, botId)
-		const isPending = !tokenDoc.botId;
+		// 3. Determine if the token is 'pending' (i.e., missing a link to a bot profile and lacking elevated service permissions)
+		const hasElevatedPerm = Boolean((tokenDoc as any).permissions?.secure || (tokenDoc as any).permissions?.websocket || (tokenDoc as any).permissions?.translate);
+		const isPending = !tokenDoc.botId && !hasElevatedPerm;
 
 		// If it's pending, override status to 'pending'. Otherwise, use the database status.
 		const resolvedStatus = isPending ? 'pending' : tokenDoc.status;

@@ -57,8 +57,15 @@ function inferAuthType(path: string, explicit?: 'public' | 'token' | 'secure'): 
 
 function toPlaygroundSamplePath(path: string): string {
 	const basePath = path.split('?')[0];
+	const sampleId = basePath.includes('/guilds/')
+		? '687429190165069838'
+		: basePath.includes('/organizations/')
+			? 'xernerx'
+			: basePath.includes('/users/')
+				? '482513687417061376'
+				: '1484880634844287138';
 	return basePath
-		.replace('[id]', '1059956767103668244')
+		.replace('[id]', sampleId)
 		.replace('[category]', 'bots')
 		.replace('[language]', 'en-GB')
 		.replace('[reviewId]', 'sample_review_id')

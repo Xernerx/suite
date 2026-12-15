@@ -1,6 +1,6 @@
 /** @format */
 
-export { auth, wrapAuthRouteHandler, encryptQrHandoffTicket, decryptQrHandoffTicket } from './src/auth';
+export { auth, authRouteOptions, getAuthRouteOptions, wrapAuthRouteHandler, encryptQrHandoffTicket, decryptQrHandoffTicket } from './src/auth';
 export { navigation, headerSubdomainsCatalog, BungieTricornIcon, type NavigationItem, type HeaderSubdomainItem } from './src/navigation';
 export { proxy } from './src/proxy';
 export * from './src/env';

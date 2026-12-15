@@ -4,13 +4,44 @@ import { NextResponse } from 'next/server';
 import fs from 'fs';
 import path from 'path';
 
-const CORS_HEADERS = {
-	'Access-Control-Allow-Origin': '*',
-	'Access-Control-Allow-Methods': 'GET, OPTIONS',
-	'Cache-Control': 'no-store, max-age=0',
-};
+function buildCorsHeaders(req?: Request): Record<string, string> {
+	const origin = req?.headers.get('origin') || '';
+	const requestedHeaders = req?.headers.get('access-control-request-headers') || 'Content-Type, Authorization, Accept';
+	let reflectOrigin = false;
+	if (origin) {
+		try {
+			const host = new URL(origin).hostname.toLowerCase();
+			if (host === 'xernerx.com' || host.endsWith('.xernerx.com') || host === 'localhost' || host === '127.0.0.1') {
+				reflectOrigin = true;
+			}
+		} catch {}
+	}
+
+	if (reflectOrigin) {
+		return {
+			'Access-Control-Allow-Origin': origin,
+			'Access-Control-Allow-Credentials': 'true',
+			'Access-Control-Allow-Methods': 'GET, OPTIONS',
+			'Access-Control-Allow-Headers': requestedHeaders,
+			Vary: 'Origin',
+			'Cache-Control': 'no-store, max-age=0',
+		};
+	}
+
+	return {
+		'Access-Control-Allow-Origin': '*',
+		'Access-Control-Allow-Methods': 'GET, OPTIONS',
+		'Access-Control-Allow-Headers': requestedHeaders,
+		'Cache-Control': 'no-store, max-age=0',
+	};
+}
+
+export async function OPTIONS(request: Request) {
+	return new NextResponse(null, { status: 200, headers: buildCorsHeaders(request) });
+}
 
 export async function GET(request: Request) {
+	const corsHeaders = buildCorsHeaders(request);
 	try {
 		const url = new URL(request.url);
 		const requestedVersion = url.searchParams.get('version');
@@ -45,7 +76,7 @@ export async function GET(request: Request) {
 					content: content.trim(),
 					fullContent: content.trim(),
 				},
-				{ headers: CORS_HEADERS }
+				{ headers: corsHeaders }
 			);
 		}
 
@@ -59,7 +90,7 @@ export async function GET(request: Request) {
 						content: found.content,
 						fullContent: content.trim(),
 					},
-					{ headers: CORS_HEADERS }
+					{ headers: corsHeaders }
 				);
 			}
 		}
@@ -72,9 +103,9 @@ export async function GET(request: Request) {
 				content: parsedSections[0].content,
 				fullContent: content.trim(),
 			},
-			{ headers: CORS_HEADERS }
+			{ headers: corsHeaders }
 		);
 	} catch {
-		return NextResponse.json({ error: 'Changelog not found' }, { status: 404, headers: CORS_HEADERS });
+		return NextResponse.json({ error: 'Changelog not found' }, { status: 404, headers: corsHeaders });
 	}
 }

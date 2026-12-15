@@ -3,7 +3,8 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { database } from '@xernerx/lib/server';
-import { auth } from '@xernerx/lib';
+import { auth, resolveSuiteEnvironment } from '@xernerx/lib';
+import { headers } from 'next/headers';
 import { getServerSession } from 'next-auth';
 import { MediaActions } from '@/components/MediaActions';
 import { UnauthorizedView } from '@/components/UnauthorizedView';
@@ -25,9 +26,11 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
 		};
 	}
 
+	const headersList = await headers();
+	const env = resolveSuiteEnvironment(headersList.get('x-forwarded-host') || headersList.get('host'));
 	const domain = process.env.DOMAIN || 'xernerx.com';
-	const isDev = process.env.ENVIRONMENT === 'DEVELOPMENT';
-	const baseUrl = isDev ? `https://cdn.dev.${domain}` : `https://cdn.${domain}`;
+	const envSegment = env === 'public' ? '' : `.${env}`;
+	const baseUrl = `https://cdn${envSegment}.${domain}`;
 	const rawUrl = `${baseUrl}/raw/${id}`;
 	const description = `View or download ${media.filename || 'media asset'} (${media.mimeType || 'file'}) hosted on the Xernerx Studios Content Delivery Network.`;
 
@@ -85,10 +88,12 @@ export default async function MediaViewPage({ params }: { params: Promise<{ id: 
 		notFound();
 	}
 
+	const headersList = await headers();
+	const env = resolveSuiteEnvironment(headersList.get('x-forwarded-host') || headersList.get('host'));
 	const domain = process.env.DOMAIN || 'xernerx.com';
-	const isDev = process.env.ENVIRONMENT === 'DEVELOPMENT';
-	const baseUrl = isDev ? `https://cdn.dev.${domain}` : `https://cdn.${domain}`;
-	const accountUrl = isDev ? `https://account.dev.${domain}` : `https://account.${domain}`;
+	const envSegment = env === 'public' ? '' : `.${env}`;
+	const baseUrl = `https://cdn${envSegment}.${domain}`;
+	const accountUrl = `https://account${envSegment}.${domain}`;
 	const currentUrl = `${baseUrl}/view/${id}`;
 
 	// Privacy checks

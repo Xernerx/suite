@@ -10,6 +10,7 @@ export function useDocsAccess() {
 
 	const [isAdmin, setIsAdmin] = useState(false);
 	const [hasWebsocket, setHasWebsocket] = useState(false);
+	const [hasTranslate, setHasTranslate] = useState(false);
 	const [loading, setLoading] = useState(true);
 
 	useEffect(() => {
@@ -22,6 +23,7 @@ export function useDocsAccess() {
 				if (!cancelled) {
 					setIsAdmin(false);
 					setHasWebsocket(false);
+					setHasTranslate(false);
 					setLoading(false);
 				}
 				return;
@@ -34,6 +36,7 @@ export function useDocsAccess() {
 					(Array.isArray(user?.permissions) && (user.permissions.includes('admin') || user.permissions.includes('secure')));
 
 				const hasDirectWebsocket = hasDirectAdmin || user?.permissions?.websocket === true || (Array.isArray(user?.permissions) && user.permissions.includes('websocket'));
+				const hasDirectTranslate = hasDirectAdmin || user?.permissions?.translate === true || (Array.isArray(user?.permissions) && user.permissions.includes('translate'));
 
 				const roleIds = Array.isArray(user?.roles) ? user.roles.map((roleItem: any) => (typeof roleItem === 'string' ? roleItem : roleItem?.id)).filter(Boolean) : [];
 
@@ -76,10 +79,12 @@ export function useDocsAccess() {
 
 				const hasSecureToken = activeTokens.some((token: any) => token?.permissions?.secure === true || token?.permissions?.admin === true);
 				const hasWebsocketToken = activeTokens.some((token: any) => token?.permissions?.websocket === true || token?.permissions?.admin === true);
+				const hasTranslateToken = activeTokens.some((token: any) => token?.permissions?.translate === true || token?.permissions?.admin === true);
 
 				if (!cancelled) {
 					setIsAdmin(hasDirectAdmin || hasRoleAdmin || hasSecureToken);
 					setHasWebsocket(hasDirectWebsocket || hasRoleAdmin || hasWebsocketToken);
+					setHasTranslate(hasDirectTranslate || hasRoleAdmin || hasTranslateToken);
 					setLoading(false);
 				}
 			} catch (err) {
@@ -97,5 +102,5 @@ export function useDocsAccess() {
 		};
 	}, [user?.id, user?.roles, user?.permissions, userLoading, getEnvUrl]);
 
-	return { isAdmin, hasWebsocket, loading };
+	return { isAdmin, hasWebsocket, hasTranslate, loading };
 }

@@ -2,6 +2,24 @@
 
 # cdn
 
+## 1.5.5
+
+### Patch Changes
+
+- ## Translate Origin Support & Host-Matched Viewer Links
+  
+  Allow authenticated media requests from Xernerx Translate and keep media viewer links scoped to the active environment.
+  
+  ### Changed
+  
+  - **Trusted Origins & Viewer Links**: Add `translate` to trusted Suite CORS origins and resolve media viewer URLs from the active request host.
+- Updated dependencies
+  - @xernerx/components@0.21.0
+  - @xernerx/lib@1.31.0
+  - @xernerx/providers@0.26.0
+  - @xernerx/ui@0.11.0
+  - @xernerx/feedback@0.7.5
+
 ## 1.5.4
 
 ### Patch Changes

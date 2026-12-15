@@ -2,6 +2,18 @@
 
 # @xernerx/cli
 
+## 2.9.2
+
+### Patch Changes
+
+- ## Translate Local Proxy, Cloudflare Tunnel Sync & Build Ignore Support
+  
+  Register the `translate` workspace across local development orchestration and Vercel ignore checks.
+  
+  ### Changed
+  
+  - **Dev Proxy & Build Tooling**: Add `translate` (`4015`) to the lazy development proxy, automatic local `cloudflared` `config.yml` ingress sync, and `vercel-ignore.mjs`.
+
 ## 2.9.1
 
 ### Patch Changes

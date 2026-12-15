@@ -26,6 +26,8 @@ export const SUITE_APPS = [
 	{ id: 'hosting', name: 'Hosting', domain: 'hosting.xernerx.com', devPort: 4010 },
 	{ id: 'haste', name: 'Haste', domain: 'haste.xernerx.com', devPort: 4011 },
 	{ id: 'blog', name: 'Blog', domain: 'blog.xernerx.com', devPort: 4012 },
+	{ id: 'panel', name: 'Panel', domain: 'panel.xernerx.com', devPort: 4014 },
+	{ id: 'translate', name: 'Translate', domain: 'translate.xernerx.com', devPort: 4015 },
 	{ id: 'api', name: 'API', domain: 'api.xernerx.com', devPort: 4001 },
 	{ id: 'cdn', name: 'CDN', domain: 'cdn.xernerx.com', devPort: 4002 },
 ] as const;

@@ -13,6 +13,7 @@ declare module 'next-auth' {
 		accessToken?: string;
 		qrHandoffToken?: string;
 		signedInAt?: number;
+		needsRefresh?: boolean;
 		error?: string;
 	}
 }
@@ -53,6 +54,7 @@ export function decryptQrHandoffTicket(ticket: string): Record<string, any> | nu
 
 const inFlightRefreshes = new Map<string, Promise<any>>();
 const recentRefreshes = new Map<string, { token: any; expiresAt: number }>();
+const failedRefreshes = new Map<string, number>();
 
 async function performRefreshAccessToken(token: any) {
 	try {
@@ -77,22 +79,31 @@ async function performRefreshAccessToken(token: any) {
 			accessToken: refreshedTokens.access_token,
 			accessTokenExpires: Date.now() + refreshedTokens.expires_in * 1000,
 			refreshToken: refreshedTokens.refresh_token ?? token.refreshToken,
+			needsRefresh: false,
 			error: undefined,
 		};
 
 		if (token.refreshToken) {
 			recentRefreshes.set(token.refreshToken, {
 				token: updated,
-				expiresAt: Date.now() + 60_000,
+				expiresAt: Date.now() + 5 * 60_000,
 			});
 		}
 
 		return updated;
-	} catch (error) {
-		console.error('Error refreshing Discord access token', error);
+	} catch (error: any) {
+		if (token?.refreshToken) {
+			failedRefreshes.set(token.refreshToken, Date.now() + 60_000);
+		}
+		if (error?.error === 'invalid_grant') {
+			console.warn('[Auth] Discord refresh token expired or rotated (invalid_grant); prompting re-authentication.');
+		} else {
+			console.error('Error refreshing Discord access token', error);
+		}
 		return {
 			...token,
 			accessToken: undefined,
+			needsRefresh: false,
 			error: 'RefreshAccessTokenError',
 		};
 	}
@@ -104,6 +115,7 @@ async function refreshAccessToken(token: any) {
 		return {
 			...token,
 			accessToken: undefined,
+			needsRefresh: false,
 			error: 'RefreshAccessTokenError',
 		};
 	}
@@ -111,6 +123,16 @@ async function refreshAccessToken(token: any) {
 	const cached = recentRefreshes.get(key);
 	if (cached && Date.now() < cached.expiresAt) {
 		return { ...token, ...cached.token };
+	}
+
+	const failedUntil = failedRefreshes.get(key);
+	if (failedUntil && Date.now() < failedUntil) {
+		return {
+			...token,
+			accessToken: undefined,
+			needsRefresh: false,
+			error: 'RefreshAccessTokenError',
+		};
 	}
 
 	const existing = inFlightRefreshes.get(key);
@@ -125,177 +147,221 @@ async function refreshAccessToken(token: any) {
 	return await promise;
 }
 
-export const auth: NextAuthOptions = {
-	secret: process.env.NEXTAUTH_SECRET,
-	pages: {
-		signIn: '/login',
-		error: '/login',
-		signOut: '/logout',
-	},
-	providers: [
-		DiscordProvider({
-			clientId: process.env.DISCORD_CLIENT_ID!,
-			clientSecret: process.env.DISCORD_CLIENT_SECRET!,
-			issuer: 'https://discord.com',
-			authorization: {
-				params: {
-					scope: 'identify guilds guilds.join email connections guilds.members.read',
+function createAuthOptions({ canRefreshTokens, shareFlowCookiesAcrossDomain = false }: { canRefreshTokens: boolean; shareFlowCookiesAcrossDomain?: boolean }): NextAuthOptions {
+	const flowCookieDomain = shareFlowCookiesAcrossDomain ? { domain: '.xernerx.com' } : {};
+	return {
+		secret: process.env.NEXTAUTH_SECRET,
+		pages: {
+			signIn: '/login',
+			error: '/login',
+			signOut: '/logout',
+		},
+		providers: [
+			DiscordProvider({
+				clientId: process.env.DISCORD_CLIENT_ID!,
+				clientSecret: process.env.DISCORD_CLIENT_SECRET!,
+				issuer: 'https://discord.com',
+				authorization: {
+					params: {
+						scope: 'identify guilds guilds.join email connections guilds.members.read',
+					},
+				},
+			}),
+			CredentialsProvider({
+				id: 'qr-login',
+				name: 'QR Login',
+				credentials: {
+					ticket: { label: 'Ticket', type: 'text' },
+				},
+				async authorize(credentials) {
+					if (!credentials?.ticket) return null;
+					const data = decryptQrHandoffTicket(credentials.ticket);
+					if (!data || !data.sub) return null;
+					return {
+						id: String(data.sub),
+						name: data.name || null,
+						email: data.email || null,
+						image: data.picture || null,
+						accessToken: data.accessToken,
+						refreshToken: data.refreshToken,
+						accessTokenExpires: data.accessTokenExpires,
+					} as any;
+				},
+			}),
+		],
+		session: {
+			strategy: 'jwt',
+		},
+		useSecureCookies: true,
+		cookies: {
+			sessionToken: {
+				name: '__Secure-next-auth.session-token',
+				options: {
+					domain: '.xernerx.com',
+					path: '/',
+					httpOnly: true,
+					sameSite: 'none',
+					secure: true,
 				},
 			},
-		}),
-		CredentialsProvider({
-			id: 'qr-login',
-			name: 'QR Login',
-			credentials: {
-				ticket: { label: 'Ticket', type: 'text' },
+			callbackUrl: {
+				name: '__Secure-xernerx-auth.callback-url',
+				options: {
+					...flowCookieDomain,
+					path: '/',
+					httpOnly: true,
+					sameSite: 'lax',
+					secure: true,
+				},
 			},
-			async authorize(credentials) {
-				if (!credentials?.ticket) return null;
-				const data = decryptQrHandoffTicket(credentials.ticket);
-				if (!data || !data.sub) return null;
-				return {
-					id: String(data.sub),
-					name: data.name || null,
-					email: data.email || null,
-					image: data.picture || null,
-					accessToken: data.accessToken,
-					refreshToken: data.refreshToken,
-					accessTokenExpires: data.accessTokenExpires,
-				} as any;
+			csrfToken: {
+				name: '__Secure-xernerx-auth.csrf-token',
+				options: {
+					path: '/',
+					httpOnly: true,
+					sameSite: 'lax',
+					secure: true,
+				},
 			},
-		}),
-	],
-	session: {
-		strategy: 'jwt',
-	},
-	useSecureCookies: true,
-	cookies: {
-		sessionToken: {
-			name: '__Secure-next-auth.session-token',
-			options: {
-				domain: '.xernerx.com',
-				path: '/',
-				httpOnly: true,
-				sameSite: 'none',
-				secure: true,
+			state: {
+				name: '__Secure-xernerx-auth.state',
+				options: {
+					...flowCookieDomain,
+					path: '/',
+					httpOnly: true,
+					sameSite: 'lax',
+					secure: true,
+					maxAge: 60 * 15,
+				},
 			},
 		},
-		callbackUrl: {
-			name: '__Secure-xernerx-auth.callback-url',
-			options: {
-				path: '/',
-				httpOnly: true,
-				sameSite: 'lax',
-				secure: true,
-			},
-		},
-		csrfToken: {
-			name: '__Secure-xernerx-auth.csrf-token',
-			options: {
-				path: '/',
-				httpOnly: true,
-				sameSite: 'lax',
-				secure: true,
-			},
-		},
-		state: {
-			name: '__Secure-xernerx-auth.state',
-			options: {
-				path: '/',
-				httpOnly: true,
-				sameSite: 'lax',
-				secure: true,
-				maxAge: 60 * 15,
-			},
-		},
-	},
-	callbacks: {
-		async redirect({ url, baseUrl }) {
-			if (url.startsWith('/')) return `${baseUrl}${url}`;
-			try {
-				const parsedUrl = new URL(url);
-				const isIp = /^(?:[0-9]{1,3}\.){3}[0-9]{1,3}$/.test(parsedUrl.hostname);
-				if (parsedUrl.hostname.endsWith('xernerx.com') || parsedUrl.hostname === 'localhost' || isIp) {
-					return url;
+		callbacks: {
+			async redirect({ url, baseUrl }) {
+				if (url.startsWith('/')) return `${baseUrl}${url}`;
+				try {
+					const parsedUrl = new URL(url);
+					const isIp = /^(?:[0-9]{1,3}\.){3}[0-9]{1,3}$/.test(parsedUrl.hostname);
+					if (parsedUrl.hostname.endsWith('xernerx.com') || parsedUrl.hostname === 'localhost' || isIp) {
+						return url;
+					}
+				} catch {
+					// ignore
 				}
-			} catch (e) {
-				// ignore
-			}
-			return baseUrl;
-		},
-		async signIn() {
-			return true;
-		},
+				return baseUrl;
+			},
+			async signIn() {
+				return true;
+			},
 
-		async jwt({ token, user, account }) {
-			// QR Handoff sign-in
-			if (account?.provider === 'qr-login' && user) {
+			async jwt({ token, user, account }) {
+				// QR Handoff sign-in
+				if (account?.provider === 'qr-login' && user) {
+					return {
+						...token,
+						sub: user.id,
+						name: user.name,
+						email: user.email,
+						picture: user.image,
+						accessToken: (user as any).accessToken,
+						refreshToken: (user as any).refreshToken,
+						accessTokenExpires: (user as any).accessTokenExpires || Date.now() + 7 * 24 * 60 * 60 * 1000,
+						signedInAt: Date.now(),
+						needsRefresh: false,
+						error: undefined,
+					};
+				}
+
+				// Initial Discord OAuth sign-in: Save tokens and expiration time
+				if (account) {
+					return {
+						...token,
+						accessToken: account.access_token,
+						refreshToken: account.refresh_token,
+						accessTokenExpires: account.expires_at ? account.expires_at * 1000 : Date.now() + 7 * 24 * 60 * 60 * 1000,
+						signedInAt: Date.now(),
+						needsRefresh: false,
+						error: undefined,
+					};
+				}
+
+				if (!token.signedInAt) {
+					token.signedInAt = Date.now();
+				}
+
+				// Return previous token if the access token has not expired yet (60s safety buffer on route handlers)
+				const expiryBufferMs = canRefreshTokens ? 60_000 : 0;
+				if (token.accessTokenExpires && Date.now() < (token.accessTokenExpires as number) - expiryBufferMs) {
+					return { ...token, needsRefresh: false };
+				}
+
+				// Read-only RSC / getServerSession callers cannot send Set-Cookie headers back to the browser.
+				// Never consume Discord's one-time rotating refresh_token unless we can persist the new cookie!
+				if (!canRefreshTokens) {
+					const cached = token?.refreshToken ? recentRefreshes.get(token.refreshToken as string) : null;
+					if (cached && Date.now() < cached.expiresAt) {
+						return { ...token, ...cached.token, needsRefresh: false };
+					}
+					return {
+						...token,
+						accessToken: undefined,
+						needsRefresh: Boolean(token?.refreshToken && !token?.error),
+					};
+				}
+
+				// Inside /api/auth/[...nextauth] route handler: rotate token and persist via Set-Cookie
+				return await refreshAccessToken(token);
+			},
+
+			async session({ session, token }) {
+				let qrHandoffToken: string | undefined;
+				if (token?.sub && token?.accessToken) {
+					qrHandoffToken = encryptQrHandoffTicket({
+						sub: token.sub,
+						name: token.name,
+						email: token.email,
+						picture: token.picture,
+						accessToken: token.accessToken,
+						refreshToken: token.refreshToken,
+						accessTokenExpires: token.accessTokenExpires,
+						exp: Date.now() + 5 * 60 * 1000,
+					});
+				}
+
 				return {
-					...token,
-					sub: user.id,
-					name: user.name,
-					email: user.email,
-					picture: user.image,
-					accessToken: (user as any).accessToken,
-					refreshToken: (user as any).refreshToken,
-					accessTokenExpires: (user as any).accessTokenExpires || Date.now() + 7 * 24 * 60 * 60 * 1000,
-					signedInAt: Date.now(),
+					...session,
+					user: {
+						...session.user,
+						id: token.sub as string,
+					},
+					accessToken: token.accessToken as string | undefined,
+					qrHandoffToken,
+					signedInAt: typeof token.signedInAt === 'number' ? token.signedInAt : undefined,
+					needsRefresh: Boolean((token as any)?.needsRefresh),
+					error: token.error as string | undefined,
 				};
-			}
-
-			// Initial Discord OAuth sign-in: Save tokens and expiration time
-			if (account) {
-				return {
-					...token,
-					accessToken: account.access_token,
-					refreshToken: account.refresh_token,
-					accessTokenExpires: account.expires_at ? account.expires_at * 1000 : Date.now() + 7 * 24 * 60 * 60 * 1000,
-					signedInAt: Date.now(),
-				};
-			}
-
-			if (!token.signedInAt) {
-				token.signedInAt = Date.now();
-			}
-
-			// Return previous token if the access token has not expired yet
-			if (token.accessTokenExpires && Date.now() < (token.accessTokenExpires as number)) {
-				return token;
-			}
-
-			// Access token has expired, try to refresh it
-			return await refreshAccessToken(token);
+			},
 		},
+	};
+}
 
-		async session({ session, token }) {
-			let qrHandoffToken: string | undefined;
-			if (token?.sub && token?.accessToken) {
-				qrHandoffToken = encryptQrHandoffTicket({
-					sub: token.sub,
-					name: token.name,
-					email: token.email,
-					picture: token.picture,
-					accessToken: token.accessToken,
-					refreshToken: token.refreshToken,
-					accessTokenExpires: token.accessTokenExpires,
-					exp: Date.now() + 5 * 60 * 1000,
-				});
-			}
+/**
+ * Safe read-only NextAuth options for `getServerSession(auth)` in Server Components and API routes
+ * (prevents burning Discord's one-time rotating `refresh_token` where `Set-Cookie` cannot be written).
+ */
+export const auth: NextAuthOptions = createAuthOptions({ canRefreshTokens: false });
 
-			return {
-				...session,
-				user: {
-					...session.user,
-					id: token.sub as string,
-				},
-				accessToken: token.accessToken as string | undefined,
-				qrHandoffToken,
-				signedInAt: typeof token.signedInAt === 'number' ? token.signedInAt : undefined,
-				error: token.error as string | undefined,
-			};
-		},
-	},
-};
+/**
+ * Full NextAuth options for `/api/auth/[...nextauth]/route.ts` HTTP Route Handlers
+ * where rotated Discord tokens are persisted back to `.xernerx.com` via `Set-Cookie`.
+ */
+export const authRouteOptions: NextAuthOptions = createAuthOptions({ canRefreshTokens: true });
+const authRouteDomainSharedOptions: NextAuthOptions = createAuthOptions({ canRefreshTokens: true, shareFlowCookiesAcrossDomain: true });
+
+export function getAuthRouteOptions(rawHost?: string | null): NextAuthOptions {
+	const cleanHost = (rawHost || '').split(',')[0].trim().toLowerCase().replace(/:\d+$/, '');
+	const isXernerxHost = cleanHost === 'xernerx.com' || cleanHost.endsWith('.xernerx.com');
+	return isXernerxHost ? authRouteDomainSharedOptions : authRouteOptions;
+}
 
 const LEGACY_FLOW_COOKIE_CLEARS = [
 	'__Secure-next-auth.callback-url=; Domain=.xernerx.com; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=None',

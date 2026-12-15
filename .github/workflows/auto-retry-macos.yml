@@ -1,0 +1,113 @@
+name: Auto-Retry macOS Runner Timeouts
+
+on:
+    workflow_run:
+        workflows:
+            - Canary
+            - Release
+        types:
+            - completed
+
+env:
+    FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+jobs:
+    retry-macos-capacity-timeout:
+        name: Check for macOS Runner Acquisition Timeout
+        if: ${{ github.event.workflow_run.conclusion != 'success' && github.event.workflow_run.run_attempt < 3 }}
+        runs-on: ubuntu-latest
+        permissions:
+            actions: write
+            checks: read
+        steps:
+            - name: Inspect Jobs & Auto-Retry Starved macOS Runner
+              env:
+                  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+                  REPO: ${{ github.repository }}
+                  RUN_ID: ${{ github.event.workflow_run.id }}
+                  ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
+                  WORKFLOW_NAME: ${{ github.event.workflow_run.name }}
+              run: |
+                  node --input-type=module << 'EOF'
+                  const repo = process.env.REPO;
+                  const runId = process.env.RUN_ID;
+                  const attempt = Number(process.env.ATTEMPT || '1');
+                  const wfName = process.env.WORKFLOW_NAME || 'Workflow';
+                  const headers = {
+                    Accept: 'application/vnd.github+json',
+                    Authorization: `Bearer ${process.env.GH_TOKEN}`,
+                    'X-GitHub-Api-Version': '2022-11-28',
+                  };
+
+                  if (attempt >= 3) {
+                    console.log(`Max retry attempts reached (attempt ${attempt}); skipping.`);
+                    process.exit(0);
+                  }
+
+                  const jobsRes = await fetch(`https://api.github.com/repos/${repo}/actions/runs/${runId}/jobs?per_page=50`, { headers });
+                  if (!jobsRes.ok) {
+                    throw new Error(`Failed to fetch jobs for run ${runId}: HTTP ${jobsRes.status}`);
+                  }
+                  const { jobs = [] } = await jobsRes.json();
+
+                  // 1. Never retry if any non-macOS job failed or was cancelled
+                  const nonMacFailures = jobs.filter(
+                    (j) => !/macos/i.test(j.name) && ['failure', 'cancelled', 'timed_out'].includes(j.conclusion)
+                  );
+                  if (nonMacFailures.length > 0) {
+                    console.log(`Non-macOS job(s) failed (${nonMacFailures.map((j) => j.name).join(', ')}); skipping auto-retry.`);
+                    process.exit(0);
+                  }
+
+                  // 2. Inspect failed/cancelled macOS jobs specifically
+                  const failedMacJobs = jobs.filter(
+                    (j) => /macos/i.test(j.name) && ['cancelled', 'failure', 'timed_out'].includes(j.conclusion)
+                  );
+                  if (failedMacJobs.length === 0) {
+                    console.log('No failed or cancelled macOS jobs detected; nothing to retry.');
+                    process.exit(0);
+                  }
+
+                  let shouldRetry = true;
+                  for (const job of failedMacJobs) {
+                    const steps = Array.isArray(job.steps) ? job.steps : [];
+                    const hasStepFailure = steps.some((s) => s.conclusion === 'failure');
+                    if (hasStepFailure) {
+                      console.log(`Job "${job.name}" failed inside an executed build step; genuine build failure — do NOT retry.`);
+                      shouldRetry = false;
+                      break;
+                    }
+
+                    let runnerStarved = !job.runner_name || steps.length === 0;
+                    if (!runnerStarved) {
+                      const annRes = await fetch(`https://api.github.com/repos/${repo}/check-runs/${job.id}/annotations`, { headers });
+                      if (annRes.ok) {
+                        const anns = await annRes.json();
+                        runnerStarved = Array.isArray(anns) && anns.some((a) => /not acquired by runner|capacity constraints/i.test(a.message || ''));
+                      }
+                    }
+
+                    if (!runnerStarved) {
+                      console.log(`Job "${job.name}" ran on "${job.runner_name}" without a runner-acquisition timeout; skipping auto-retry.`);
+                      shouldRetry = false;
+                      break;
+                    }
+                  }
+
+                  if (!shouldRetry) {
+                    process.exit(0);
+                  }
+
+                  console.log(`Detected hosted macOS runner capacity timeout on ${wfName} run #${runId} (attempt ${attempt}). Waiting 120s before retry...`);
+                  await new Promise((r) => setTimeout(r, 120_000));
+
+                  const rerunRes = await fetch(`https://api.github.com/repos/${repo}/actions/runs/${runId}/rerun-failed-jobs`, {
+                    method: 'POST',
+                    headers,
+                  });
+                  if (!rerunRes.ok) {
+                    const txt = await rerunRes.text();
+                    throw new Error(`Failed to trigger rerun-failed-jobs (HTTP ${rerunRes.status}): ${txt}`);
+                  }
+                  console.log(`Successfully triggered rerun-failed-jobs for ${wfName} run #${runId} (attempt ${attempt + 1}).`);
+                  EOF

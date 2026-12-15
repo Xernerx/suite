@@ -18,35 +18,37 @@ This repository is the **Xernerx Suite** monorepo (`pnpm@12.21.0`, Node `>=24`),
 
 ## 🧭 Workspace Directory & Port Map
 
-| Workspace             | Package / App         | Port    | Subdomain             | Purpose                                                                                      |
-| :-------------------- | :-------------------- | :------ | :-------------------- | :------------------------------------------------------------------------------------------- |
-| `apps/www`            | `www`                 | `4000`  | `xernerx.com`         | Marketing, `/terms`, `/privacy`, `/cookies`, `/security`, `/license`, `/download`            |
-| `apps/api`            | `api`                 | `4001`  | `api.xernerx.com`     | Core backend gateway, Bearer auth, Discord & Stripe webhooks                                 |
-| `apps/cdn`            | `cdn`                 | `4002`  | `cdn.xernerx.com`     | Media pipeline, `@vercel/blob` private storage, `/raw/[id]` streaming                        |
-| `apps/account`        | `account`             | `4003`  | `account.xernerx.com` | Identity hub, profile settings, localization, tokens, billing history                        |
-| `apps/app`            | `app`                 | `4004`  | `app.xernerx.com`     | Dashboard, bot/server explorer, Virtue & YourApps settings, live `/overlay`                  |
-| `apps/docs`           | `docs`                | `4005`  | `docs.xernerx.com`    | Developer docs, interactive API specs, package docs reader                                   |
-| `apps/admin`          | `admin`               | `4006`  | `admin.xernerx.com`   | Internal staff portal, RBAC roles, moderation, translations, system config                   |
-| `apps/info`           | `info`                | `4007`  | `info.xernerx.com`    | Feedback & support (`roadmap`, `suggestions`, `bugs`, `faq`, `changelog`)                    |
-| `apps/store`          | `store`               | `4008`  | `store.xernerx.com`   | Store portal, Virtue subscriptions, add-ons, credits, checkout                               |
-| `apps/portal`         | `portal`              | `4009`  | `portal.xernerx.com`  | Developer portal, organizations, bot publishing, commands, webhooks                          |
-| `apps/hosting`        | `hosting`             | `4010`  | `hosting.xernerx.com` | Staff multi-node server hosting & Easypanel console (`one/two-dummi`)                        |
-| `apps/haste`          | `haste`               | `4011`  | `haste.xernerx.com`   | Hastebin-compatible code pastebin, TTL expirations, `/raw/[id]`                              |
-| `apps/blog`           | `blog`                | `4012`  | `blog.xernerx.com`    | Official newsroom, engineering/security posts, `/rss.xml`                                    |
-| `packages/components` | `@xernerx/components` | —       | —                     | Shared app shell (`AppLayout`, `Header`, `Sidebar`, `Footer`, onboarding)                    |
-| `packages/feedback`   | `@xernerx/feedback`   | —       | —                     | Route feedback & error boundaries (`Loading`, `Error`, `NotFound`)                           |
-| `packages/lib`        | `@xernerx/lib`        | —       | —                     | Mongoose models, NextAuth, i18n dictionaries, server utilities                               |
-| `packages/providers`  | `@xernerx/providers`  | —       | —                     | Global React providers & hooks (`useUser`, `useDictionary`, `useShortcuts`)                  |
-| `packages/public`     | —                     | —       | —                     | Canonical static branding assets synced across web apps                                      |
-| `packages/styles`     | `@xernerx/styles`     | —       | —                     | Tailwind CSS v4 stylesheet & CSS custom property design tokens                               |
-| `packages/ui`         | `@xernerx/ui`         | —       | —                     | Primitive UI components (`Button`, `Modal`, `Input`, `Selector`, `Toggle`, `Check`)          |
-| `services/app`        | `@xernerx/app`        | —       | —                     | Xernerx App Discord bot daemon (support, docs, status, info)                                 |
-| `services/bot`        | `bot`                 | —       | —                     | Xernerx Bot Discord daemon (directory, stats, guild sync)                                    |
-| `services/websocket`  | `websocket`           | `5000`  | —                     | Bidirectional WebSocket gateway & microservice router                                        |
-| `clients/desktop`     | `desktop`             | —       | —                     | Electron desktop companion client wrapping `app.xernerx.com`                                 |
-| `clients/mobile`      | `mobile`              | —       | —                     | Native React Native (Expo) iOS & Android companion for Account, Authenticator & Staff Admin  |
-| `.xernerx/cli`        | `@xernerx/cli`        | —       | —                     | Internal `suite` CLI (`dev`, `build`, `generate-locales`, `initialize`, `commit`, `promote`) |
-| `.xernerx/database`   | —                     | `27017` | —                     | Local WiredTiger persistence for `mongodb-memory-server`                                     |
+| Workspace             | Package / App         | Port    | Subdomain               | Purpose                                                                                      |
+| :-------------------- | :-------------------- | :------ | :---------------------- | :------------------------------------------------------------------------------------------- |
+| `apps/www`            | `www`                 | `4000`  | `xernerx.com`           | Marketing, `/terms`, `/privacy`, `/cookies`, `/security`, `/license`, `/download`            |
+| `apps/api`            | `api`                 | `4001`  | `api.xernerx.com`       | Core backend gateway, Bearer auth, Discord & Stripe webhooks                                 |
+| `apps/cdn`            | `cdn`                 | `4002`  | `cdn.xernerx.com`       | Media pipeline, `@vercel/blob` private storage, `/raw/[id]` streaming                        |
+| `apps/account`        | `account`             | `4003`  | `account.xernerx.com`   | Identity hub, profile settings, localization, tokens, billing history                        |
+| `apps/app`            | `app`                 | `4004`  | `app.xernerx.com`       | Dashboard, bot/server explorer, Virtue & YourApps settings, live `/overlay`                  |
+| `apps/docs`           | `docs`                | `4005`  | `docs.xernerx.com`      | Developer docs, interactive API specs, package docs reader                                   |
+| `apps/admin`          | `admin`               | `4006`  | `admin.xernerx.com`     | Internal staff portal, RBAC roles, moderation, translations, system config                   |
+| `apps/info`           | `info`                | `4007`  | `info.xernerx.com`      | Feedback & support (`roadmap`, `suggestions`, `bugs`, `faq`, `changelog`)                    |
+| `apps/store`          | `store`               | `4008`  | `store.xernerx.com`     | Store portal, Virtue subscriptions, add-ons, credits, checkout                               |
+| `apps/portal`         | `portal`              | `4009`  | `portal.xernerx.com`    | Developer portal, organizations, bot publishing, commands, webhooks                          |
+| `apps/hosting`        | `hosting`             | `4010`  | `hosting.xernerx.com`   | Staff multi-node server hosting & Easypanel console (`one/two-dummi`)                        |
+| `apps/haste`          | `haste`               | `4011`  | `haste.xernerx.com`     | Hastebin-compatible code pastebin, TTL expirations, `/raw/[id]`                              |
+| `apps/blog`           | `blog`                | `4012`  | `blog.xernerx.com`      | Official newsroom, engineering/security posts, `/rss.xml`                                    |
+| `apps/panel`          | `panel`               | `4014`  | `panel.xernerx.com`     | Staff multi-server Docker control plane, projects, SSH keys, & GitHub repository deployments |
+| `apps/translate`      | `translate`           | `4015`  | `translate.xernerx.com` | Localization & translation workspace for the Xernerx Suite                                   |
+| `packages/components` | `@xernerx/components` | —       | —                       | Shared app shell (`AppLayout`, `Header`, `Sidebar`, `Footer`, onboarding)                    |
+| `packages/feedback`   | `@xernerx/feedback`   | —       | —                       | Route feedback & error boundaries (`Loading`, `Error`, `NotFound`)                           |
+| `packages/lib`        | `@xernerx/lib`        | —       | —                       | Mongoose models, NextAuth, i18n dictionaries, server utilities                               |
+| `packages/providers`  | `@xernerx/providers`  | —       | —                       | Global React providers & hooks (`useUser`, `useDictionary`, `useShortcuts`)                  |
+| `packages/public`     | —                     | —       | —                       | Canonical static branding assets synced across web apps                                      |
+| `packages/styles`     | `@xernerx/styles`     | —       | —                       | Tailwind CSS v4 stylesheet & CSS custom property design tokens                               |
+| `packages/ui`         | `@xernerx/ui`         | —       | —                       | Primitive UI components (`Button`, `Modal`, `Input`, `Selector`, `Toggle`, `Check`)          |
+| `services/app`        | `@xernerx/app`        | —       | —                       | Xernerx App Discord bot daemon (support, docs, status, info)                                 |
+| `services/bot`        | `bot`                 | —       | —                       | Xernerx Bot Discord daemon (directory, stats, guild sync)                                    |
+| `services/websocket`  | `websocket`           | `5000`  | —                       | Bidirectional WebSocket gateway & microservice router                                        |
+| `clients/desktop`     | `desktop`             | —       | —                       | Electron desktop companion client wrapping `app.xernerx.com`                                 |
+| `clients/mobile`      | `mobile`              | —       | —                       | Native React Native (Expo) iOS & Android companion for Account, Authenticator & Staff Admin  |
+| `.xernerx/cli`        | `@xernerx/cli`        | —       | —                       | Internal `suite` CLI (`dev`, `build`, `generate-locales`, `initialize`, `commit`, `promote`) |
+| `.xernerx/database`   | —                     | `27017` | —                       | Local WiredTiger persistence for `mongodb-memory-server`                                     |
 
 _(Sibling org repositories live one level up in `..`: `../apps/{virtue,yourapps}`, `../packages/*`, `../docs`, `../examples`, `../.github` — see `xernerx-legal-and-org` skill for full map.)_
 

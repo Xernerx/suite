@@ -13,7 +13,7 @@ export interface DocsQuickLinkItem {
 export interface DocsItem {
 	id: string;
 	slug: string;
-	category: 'api' | 'cdn' | 'websocket' | 'packages';
+	category: 'api' | 'cdn' | 'websocket' | 'packages' | 'translate';
 	categoryTitle: string;
 	sectionTitle: string;
 	title: string;
@@ -92,7 +92,7 @@ export async function buildDocsCatalog(requestedLocale?: string | null, reqUrl?:
 		const embedFields: { name: string; value: string; inline?: boolean }[] = [];
 
 		if (bp.method && bp.path) {
-			const baseServiceUrl = bp.category === 'cdn' ? 'https://cdn.xernerx.com' : 'https://api.xernerx.com';
+			const baseServiceUrl = bp.category === 'cdn' ? 'https://cdn.xernerx.com' : bp.category === 'translate' ? 'https://translate.xernerx.com' : 'https://api.xernerx.com';
 			embedFields.push({
 				name: 'Endpoint Details',
 				value: `• Method: \`${bp.method}\`\n• Path: \`${bp.path}\`\n• Base URL: \`${resolveEnvHref(baseServiceUrl, reqUrl)}\``,

@@ -114,15 +114,36 @@ export function UserProvider({ children }: { children: React.ReactNode }) {
 			inFlightRef.current = true;
 
 			try {
+				const userUrl = getEnvUrl(`https://api.xernerx.com/secure/users/${userId}`);
+				const fetchXernerxUser = async (): Promise<Response> => {
+					try {
+						const first = await fetch(userUrl, {
+							credentials: 'include',
+							cache: 'no-store',
+						});
+						if (first.status >= 500) {
+							await new Promise((resolve) => setTimeout(resolve, 400));
+							return await fetch(userUrl, {
+								credentials: 'include',
+								cache: 'no-store',
+							});
+						}
+						return first;
+					} catch {
+						await new Promise((resolve) => setTimeout(resolve, 400));
+						return await fetch(userUrl, {
+							credentials: 'include',
+							cache: 'no-store',
+						});
+					}
+				};
+
 				// Fetch Discord profile and Xernerx profile in parallel
 				const [discordResult, xernerxResult] = await Promise.allSettled([
 					fetch('https://discord.com/api/v10/users/@me', {
 						headers: { Authorization: `Bearer ${sessionWithError.accessToken}` },
 					}).then((res) => (res.ok ? res.json() : null)),
-					fetch(getEnvUrl(`https://api.xernerx.com/secure/users/${userId}`), {
-						credentials: 'include',
-						cache: 'no-store',
-					}),
+					fetchXernerxUser(),
 				]);
 
 				const fetchedDiscord = discordResult.status === 'fulfilled' ? discordResult.value : null;

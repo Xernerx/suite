@@ -1514,6 +1514,44 @@ function buildFallbackAndErrorGuardScript(state: { httpStatus: number; loadError
 `;
 }
 
+const discordRpcGuardedSessions = new WeakSet<Electron.Session>();
+
+/**
+ * Discord's web OAuth2 page (`discord.com/oauth2/authorize`) attempts to hand off unauthenticated
+ * sessions to a locally running Discord Desktop client over `ws://127.0.0.1:6463..6472` (`AUTHORIZE`).
+ * Discord Desktop's RPC Joi validator strips `redirect_uri`, forcing Discord's backend to ignore
+ * Canary/Production `redirect_uri` values and fall back to `redirect_uris[0]` (often `.dev.`).
+ * Blocking `discord.com` -> `127.0.0.1:6463..6472` makes Discord immediately fall back to standard
+ * Web OAuth inside the window while leaving main-process Named Pipe Rich Presence untouched.
+ */
+function installDiscordLocalRpcGuard(targetSession: Electron.Session) {
+	if (discordRpcGuardedSessions.has(targetSession)) return;
+	discordRpcGuardedSessions.add(targetSession);
+
+	try {
+		targetSession.webRequest.onBeforeRequest(
+			{
+				urls: ['*://127.0.0.1:*/*', '*://localhost:*/*', '*://[::1]:*/*'],
+			},
+			(details, callback) => {
+				try {
+					const parsed = new URL(details.url);
+					const port = Number(parsed.port);
+					if (port >= 6463 && port <= 6472) {
+						const initiator = (details as { initiator?: string }).initiator || '';
+						const pageUrl = details.webContents && !details.webContents.isDestroyed() ? details.webContents.getURL() : '';
+						const source = `${initiator} ${details.referrer || ''} ${pageUrl}`.toLowerCase();
+						if (source.includes('discord.com') || source.includes('discordapp.com')) {
+							return callback({ cancel: true });
+						}
+					}
+				} catch {}
+				callback({ cancel: false });
+			}
+		);
+	} catch {}
+}
+
 export function configureFramelessWindow(
 	targetWin: BrowserWindow,
 	opts: {
@@ -1569,6 +1607,7 @@ export function configureFramelessWindow(
 	try {
 		targetWin.setMenuBarVisibility(false);
 		targetWin.removeMenu();
+		installDiscordLocalRpcGuard(targetWin.webContents.session);
 		targetWin.webContents.session.setPermissionRequestHandler((_webContents, permission, callback) => {
 			if (permission === 'notifications') return callback(true);
 			callback(true);

@@ -2,6 +2,13 @@
 
 # @xernerx/websocket
 
+## 1.9.4
+
+### Patch Changes
+
+- Updated dependencies
+  - @xernerx/lib@1.31.0
+
 ## 1.9.3
 
 ### Patch Changes

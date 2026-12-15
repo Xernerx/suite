@@ -1,5 +1,5 @@
 /** @format */
-import { Globe, Package, Rocket, Zap } from 'lucide-react';
+import { Globe, Languages, Package, Rocket, Zap } from 'lucide-react';
 
 export const categories = [
 	{
@@ -31,6 +31,14 @@ export const categories = [
 		descKey: 'docs.home.categories.websocket.description',
 		icon: Zap,
 		href: '/websocket',
+		color: 'text-(--accent)',
+		bg: 'bg-(--accent)/10',
+	},
+	{
+		titleKey: 'docs.home.categories.translate.title',
+		descKey: 'docs.home.categories.translate.description',
+		icon: Languages,
+		href: '/translate',
 		color: 'text-(--accent)',
 		bg: 'bg-(--accent)/10',
 	},
@@ -351,5 +359,36 @@ export const searchTopics = [
 		color: 'text-(--accent)',
 		bg: 'bg-(--accent)/10',
 		keywords: 'npm packages xernerx @xernerx/framework @xernerx/commands @xernerx/hooks @xernerx/stats @xernerx/websocket @xernerx/terminal classes interfaces functions changelog',
+	},
+	// Translate API
+	{
+		titleKey: 'docs.translate.title',
+		descKey: 'docs.translate.description',
+		categoryKey: 'docs.home.categories.translate.title',
+		href: '/translate#overview',
+		icon: Languages,
+		color: 'text-(--accent)',
+		bg: 'bg-(--accent)/10',
+		keywords: 'translate api libretranslate neural languages bearer token overview free premium',
+	},
+	{
+		titleKey: 'docs.translate.languages.title',
+		descKey: 'docs.translate.languages.description',
+		categoryKey: 'docs.home.categories.translate.title',
+		href: '/translate#languages',
+		icon: Languages,
+		color: 'text-(--accent)',
+		bg: 'bg-(--accent)/10',
+		keywords: 'get /api translate languages tier limits quotas engine readiness',
+	},
+	{
+		titleKey: 'docs.translate.execute.title',
+		descKey: 'docs.translate.execute.description',
+		categoryKey: 'docs.home.categories.translate.title',
+		href: '/translate#translate',
+		icon: Languages,
+		color: 'text-(--accent)',
+		bg: 'bg-(--accent)/10',
+		keywords: 'post /api translate batch array auto detect alternatives html',
 	},
 ];

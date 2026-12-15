@@ -30,6 +30,8 @@ export const SUITE_APPS: AppDefinition[] = [
 	{ id: 'hosting', label: 'Hosting', port: 4010, internalPort: 14010, dir: 'apps/hosting', color: '\x1b[93m' },
 	{ id: 'haste', label: 'Haste', port: 4011, internalPort: 14011, dir: 'apps/haste', color: '\x1b[90m' },
 	{ id: 'blog', label: 'Blog', port: 4012, internalPort: 14012, dir: 'apps/blog', color: '\x1b[91m' },
+	{ id: 'panel', label: 'Panel', port: 4014, internalPort: 14014, dir: 'apps/panel', color: '\x1b[96m' },
+	{ id: 'translate', label: 'Translate', port: 4015, internalPort: 14015, dir: 'apps/translate', color: '\x1b[38;5;45m' },
 ];
 
 type AppState = 'sleeping' | 'booting' | 'running';
@@ -60,18 +62,41 @@ const CORS_JSON_HEADERS: http.OutgoingHttpHeaders = {
 	'Content-Type': 'application/json; charset=utf-8',
 	'Access-Control-Allow-Origin': '*',
 	'Access-Control-Allow-Methods': 'GET, OPTIONS',
+	'Access-Control-Allow-Headers': 'Content-Type, Authorization, Accept',
 	'Cache-Control': 'no-store, max-age=0',
 };
+
+function buildCorsJsonHeaders(req?: http.IncomingMessage): http.OutgoingHttpHeaders {
+	const origin = typeof req?.headers?.origin === 'string' ? req.headers.origin : '';
+	const reqHeaders = typeof req?.headers?.['access-control-request-headers'] === 'string' ? req.headers['access-control-request-headers'] : 'Content-Type, Authorization, Accept';
+	if (origin) {
+		try {
+			const host = new URL(origin).hostname.toLowerCase();
+			if (host === 'xernerx.com' || host.endsWith('.xernerx.com') || host === 'localhost' || host === '127.0.0.1') {
+				return {
+					'Content-Type': 'application/json; charset=utf-8',
+					'Access-Control-Allow-Origin': origin,
+					'Access-Control-Allow-Credentials': 'true',
+					'Access-Control-Allow-Methods': 'GET, OPTIONS',
+					'Access-Control-Allow-Headers': reqHeaders,
+					Vary: 'Origin',
+					'Cache-Control': 'no-store, max-age=0',
+				};
+			}
+		} catch {}
+	}
+	return { ...CORS_JSON_HEADERS, 'Access-Control-Allow-Headers': reqHeaders };
+}
 
 function getAppDisplayUrl(app: AppDefinition, domain: string, isCustomDomain: boolean): string {
 	return isCustomDomain ? `https://${app.id}.dev.${domain}` : `http://${domain}:${app.port}`;
 }
 
-function serveStaticAppVersion(app: AppDefinition, res: http.ServerResponse): boolean {
+function serveStaticAppVersion(app: AppDefinition, res: http.ServerResponse, req?: http.IncomingMessage): boolean {
 	try {
 		const pkgPath = path.join(process.cwd(), app.dir, 'package.json');
 		const pkg = JSON.parse(fs.readFileSync(pkgPath, 'utf8'));
-		res.writeHead(200, CORS_JSON_HEADERS);
+		res.writeHead(200, buildCorsJsonHeaders(req));
 		res.end(JSON.stringify({ version: pkg.version || '0.0.0' }));
 		return true;
 	} catch {
@@ -79,13 +104,14 @@ function serveStaticAppVersion(app: AppDefinition, res: http.ServerResponse): bo
 	}
 }
 
-function serveStaticAppChangelog(app: AppDefinition, reqUrl: string, res: http.ServerResponse): boolean {
+function serveStaticAppChangelog(app: AppDefinition, reqUrl: string, res: http.ServerResponse, req?: http.IncomingMessage): boolean {
 	try {
+		const headers = buildCorsJsonHeaders(req);
 		const parsedUrl = new URL(reqUrl, 'http://localhost');
 		const requestedVersion = parsedUrl.searchParams.get('version');
 		const changelogPath = path.join(process.cwd(), app.dir, 'CHANGELOG.md');
 		if (!fs.existsSync(changelogPath)) {
-			res.writeHead(404, CORS_JSON_HEADERS);
+			res.writeHead(404, headers);
 			res.end(JSON.stringify({ error: 'Changelog not found' }));
 			return true;
 		}
@@ -106,7 +132,7 @@ function serveStaticAppChangelog(app: AppDefinition, reqUrl: string, res: http.S
 		}
 
 		if (parsedSections.length === 0 || requestedVersion === 'all') {
-			res.writeHead(200, CORS_JSON_HEADERS);
+			res.writeHead(200, headers);
 			res.end(
 				JSON.stringify({
 					versions: versions.length > 0 ? versions : ['latest'],
@@ -121,7 +147,7 @@ function serveStaticAppChangelog(app: AppDefinition, reqUrl: string, res: http.S
 		if (requestedVersion) {
 			const found = parsedSections.find((s) => s.version === requestedVersion);
 			if (found) {
-				res.writeHead(200, CORS_JSON_HEADERS);
+				res.writeHead(200, headers);
 				res.end(
 					JSON.stringify({
 						versions,
@@ -134,7 +160,7 @@ function serveStaticAppChangelog(app: AppDefinition, reqUrl: string, res: http.S
 			}
 		}
 
-		res.writeHead(200, CORS_JSON_HEADERS);
+		res.writeHead(200, headers);
 		res.end(
 			JSON.stringify({
 				versions,
@@ -1704,11 +1730,16 @@ export async function startLazyAppsSupervisor(options: LazySupervisorOptions): P
 
 						// 2. Serve /api/version and /api/changelog directly without waking sleeping apps or resetting the idle timer
 						// (Prevents background health/version monitors in services/app and apps/api from waking all 12 apps every 60s)
+						if (req.method === 'OPTIONS' && (pathname === '/api/version' || pathname === '/api/changelog')) {
+							res.writeHead(200, buildCorsJsonHeaders(req));
+							res.end();
+							return;
+						}
 						if (req.method === 'GET' && pathname === '/api/version') {
-							if (serveStaticAppVersion(app, res)) return;
+							if (serveStaticAppVersion(app, res, req)) return;
 						}
 						if (req.method === 'GET' && pathname === '/api/changelog') {
-							if (serveStaticAppChangelog(app, url, res)) return;
+							if (serveStaticAppChangelog(app, url, res, req)) return;
 						}
 
 						// 3. Ignore stray background favicon requests while sleeping so bookmark/tab checks don't wake the app
