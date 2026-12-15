@@ -24,10 +24,15 @@ jobs:
     check-soak:
         name: Check Canary Soak & Readiness
         runs-on: ubuntu-latest
+        permissions:
+            actions: write
+            checks: read
+            contents: read
         outputs:
             should_promote: ${{ steps.soak.outputs.should_promote }}
             canary_sha: ${{ steps.soak.outputs.canary_sha }}
             canary_commit_epoch: ${{ steps.soak.outputs.canary_commit_epoch }}
+            recovered_run_id: ${{ steps.recover_macos.outputs.recovered_run_id }}
         steps:
             - uses: actions/checkout@v4
               with:
@@ -78,6 +83,78 @@ jobs:
                     echo "should_promote=false" >> $GITHUB_OUTPUT
                   fi
 
+            - name: Recover Runner-Starved macOS Canary Job (Pre-Flight)
+              id: recover_macos
+              if: steps.soak.outputs.should_promote == 'true'
+              env:
+                  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+                  REPO: ${{ github.repository }}
+                  CANARY_SHA: ${{ steps.soak.outputs.canary_sha }}
+              run: |
+                  node --input-type=module << 'EOF'
+                  import fs from 'node:fs';
+
+                  const repo = process.env.REPO;
+                  const sha = process.env.CANARY_SHA;
+                  const outPath = process.env.GITHUB_OUTPUT;
+                  const headers = {
+                    Accept: 'application/vnd.github+json',
+                    Authorization: `Bearer ${process.env.GH_TOKEN}`,
+                    'X-GitHub-Api-Version': '2022-11-28',
+                  };
+
+                  const runsRes = await fetch(`https://api.github.com/repos/${repo}/actions/runs?head_sha=${sha}&per_page=20`, { headers });
+                  if (!runsRes.ok) {
+                    fs.appendFileSync(outPath, 'recovered_run_id=\n');
+                    process.exit(0);
+                  }
+                  const { workflow_runs = [] } = await runsRes.json();
+                  const canaryRun = workflow_runs.find((r) => r.name === 'Canary');
+                  if (!canaryRun || canaryRun.conclusion === 'success') {
+                    fs.appendFileSync(outPath, 'recovered_run_id=\n');
+                    process.exit(0);
+                  }
+
+                  if (canaryRun.status !== 'completed') {
+                    console.log(`Canary run #${canaryRun.id} is currently ${canaryRun.status}; will wait for completion before Gate 2.`);
+                    fs.appendFileSync(outPath, `recovered_run_id=${canaryRun.id}\n`);
+                    process.exit(0);
+                  }
+
+                  if ((canaryRun.run_attempt || 1) >= 4) {
+                    console.log(`Canary run #${canaryRun.id} already reached attempt ${canaryRun.run_attempt}; not retrying further.`);
+                    fs.appendFileSync(outPath, 'recovered_run_id=\n');
+                    process.exit(0);
+                  }
+
+                  const jobsRes = await fetch(`https://api.github.com/repos/${repo}/actions/runs/${canaryRun.id}/jobs?per_page=50`, { headers });
+                  const { jobs = [] } = jobsRes.ok ? await jobsRes.json() : {};
+                  const nonMacFailures = jobs.filter((j) => !/macos/i.test(j.name) && ['failure', 'cancelled', 'timed_out'].includes(j.conclusion));
+                  const failedMacJobs = jobs.filter((j) => /macos/i.test(j.name) && ['cancelled', 'failure', 'timed_out'].includes(j.conclusion));
+
+                  const canRecover =
+                    nonMacFailures.length === 0 &&
+                    failedMacJobs.length > 0 &&
+                    failedMacJobs.every((j) => !j.runner_name || !Array.isArray(j.steps) || j.steps.length === 0) &&
+                    failedMacJobs.every((j) => !(j.steps || []).some((s) => s.conclusion === 'failure'));
+
+                  if (!canRecover) {
+                    fs.appendFileSync(outPath, 'recovered_run_id=\n');
+                    process.exit(0);
+                  }
+
+                  const rerunRes = await fetch(`https://api.github.com/repos/${repo}/actions/runs/${canaryRun.id}/rerun-failed-jobs`, {
+                    method: 'POST',
+                    headers,
+                  });
+                  if (rerunRes.ok) {
+                    console.log(`Triggered pre-promotion recovery rerun for runner-starved macOS job on Canary run #${canaryRun.id}.`);
+                    fs.appendFileSync(outPath, `recovered_run_id=${canaryRun.id}\n`);
+                  } else {
+                    fs.appendFileSync(outPath, 'recovered_run_id=\n');
+                  }
+                  EOF
+
     build:
         needs: [check-soak]
         if: needs.check-soak.outputs.should_promote == 'true'
@@ -110,6 +187,32 @@ jobs:
             - name: Install Vercel CLI for Soak Log Audit
               if: ${{ github.event.inputs.skip_vercel_logs != 'true' }}
               run: npm install -g vercel@latest
+
+            - name: Wait for Recovered macOS Canary Run (if active)
+              if: ${{ needs.check-soak.outputs.recovered_run_id != '' }}
+              env:
+                  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+                  REPO: ${{ github.repository }}
+                  RUN_ID: ${{ needs.check-soak.outputs.recovered_run_id }}
+              run: |
+                  node --input-type=module << 'EOF'
+                  const repo = process.env.REPO;
+                  const runId = process.env.RUN_ID;
+                  const headers = {
+                    Accept: 'application/vnd.github+json',
+                    Authorization: `Bearer ${process.env.GH_TOKEN}`,
+                    'X-GitHub-Api-Version': '2022-11-28',
+                  };
+                  const deadline = Date.now() + 15 * 60 * 1000;
+                  while (Date.now() < deadline) {
+                    const res = await fetch(`https://api.github.com/repos/${repo}/actions/runs/${runId}`, { headers });
+                    if (!res.ok) break;
+                    const run = await res.json();
+                    console.log(`Canary run #${runId} status=${run.status}, conclusion=${run.conclusion}`);
+                    if (run.status === 'completed') break;
+                    await new Promise((r) => setTimeout(r, 20_000));
+                  }
+                  EOF
 
             - name: Run 5-Gate Canary Soak-Error, Deployment & Stress Verification
               env:

@@ -13,6 +13,7 @@ export async function GET() {
 
 - [Interactive v1 REST API Reference](https://docs.xernerx.com/api/v1): Bearer token authentication (\`xrx_...\`), bot telemetry (\`POST /v1/bots/[id]/stats\`), command syncing (\`PUT /v1/bots/[id]/commands\`), release notes (\`POST /v1/bots/[id]/releases\`), votes, reviews, leaderboards, and SVG badges.
 - [WebSocket RPC Gateway Reference](https://docs.xernerx.com/websocket): Real-time bidirectional event router and microservice RPC specification.
+- [Translate API Reference](https://docs.xernerx.com/translate): Self-hosted neural translation gateway (\`GET /api\`, \`POST /api\`) with 200+ languages (LibreTranslate + Meta NLLB-200), batch arrays, and Free vs Premium token quotas.
 - [Media CDN & Blob Streaming Docs](https://docs.xernerx.com/cdn): Upload, 3-tier privacy enforcement (\`public\`, \`limited\`, \`private\`), \`/view/[id]\`, and \`/raw/[id]\` binary streaming.
 
 ## Open-Source TypeScript Packages

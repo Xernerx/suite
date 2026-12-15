@@ -34,6 +34,7 @@ export default function Tokens({ initialSearch = '', onViewAuditLogs }: { initia
 	const [newSelectedOwners, setNewSelectedOwners] = useState<string[]>([]);
 	const [newSecure, setNewSecure] = useState(false);
 	const [newWebsocket, setNewWebsocket] = useState(false);
+	const [newTranslate, setNewTranslate] = useState(false);
 	const [newTtlDays, setNewTtlDays] = useState('never');
 	const [newAllowedIps, setNewAllowedIps] = useState('');
 	const [creating, setCreating] = useState(false);
@@ -96,6 +97,7 @@ export default function Tokens({ initialSearch = '', onViewAuditLogs }: { initia
 					permissions: {
 						secure: newSecure,
 						websocket: newWebsocket,
+						translate: newTranslate,
 					},
 				}),
 			});
@@ -109,6 +111,7 @@ export default function Tokens({ initialSearch = '', onViewAuditLogs }: { initia
 				setNewSelectedOwners([]);
 				setNewSecure(false);
 				setNewWebsocket(false);
+				setNewTranslate(false);
 				setNewTtlDays('never');
 				setNewAllowedIps('');
 				toast({
@@ -160,7 +163,7 @@ export default function Tokens({ initialSearch = '', onViewAuditLogs }: { initia
 			URL.revokeObjectURL(url);
 			return;
 		}
-		const headers = ['id', 'name', 'status', 'botId', 'owners', 'secure', 'websocket'];
+		const headers = ['id', 'name', 'status', 'botId', 'owners', 'secure', 'websocket', 'translate'];
 		const rows = filteredTokens.map((tk) =>
 			[
 				tk.id || tk._id || '',
@@ -170,6 +173,7 @@ export default function Tokens({ initialSearch = '', onViewAuditLogs }: { initia
 				(tk.owners || []).join(';'),
 				String(Boolean(tk.permissions?.secure)),
 				String(Boolean(tk.permissions?.websocket)),
+				String(Boolean(tk.permissions?.translate)),
 			]
 				.map((cell) => `"${cell}"`)
 				.join(',')
@@ -243,6 +247,7 @@ export default function Tokens({ initialSearch = '', onViewAuditLogs }: { initia
 							setNewSelectedOwners([]);
 							setNewSecure(false);
 							setNewWebsocket(false);
+							setNewTranslate(false);
 							setIsCreateOpen(true);
 						}}
 						style={{
@@ -320,6 +325,8 @@ export default function Tokens({ initialSearch = '', onViewAuditLogs }: { initia
 				setNewSecure={setNewSecure}
 				newWebsocket={newWebsocket}
 				setNewWebsocket={setNewWebsocket}
+				newTranslate={newTranslate}
+				setNewTranslate={setNewTranslate}
 				newTtlDays={newTtlDays}
 				setNewTtlDays={setNewTtlDays}
 				newAllowedIps={newAllowedIps}

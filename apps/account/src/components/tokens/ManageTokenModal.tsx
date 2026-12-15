@@ -1,7 +1,7 @@
 /** @format */
 'use client';
 
-import { Activity, Check, Clock, Copy, Eye, EyeOff, Loader2, RefreshCw, Save, Shield, Trash2 } from 'lucide-react';
+import { Activity, Check, Clock, Copy, Eye, EyeOff, Languages, Loader2, RefreshCw, Save, Shield, Trash2 } from 'lucide-react';
 import { Badge, Button, Confirm, Input, Modal, Selector, Toggle } from '@xernerx/ui';
 import { useDictionary, useEnvironment, useToast } from '@xernerx/providers';
 import { useEffect, useState } from 'react';
@@ -253,6 +253,11 @@ export default function ManageTokenModal({ tokenId, onClose, onSuccess, onTokenR
 							<div className="flex items-center justify-between gap-2">
 								<label className="text-xs font-semibold uppercase tracking-wider text-(--text-muted)">{t('account.tokens.manage.accessKeyLabel')}</label>
 								<div className="flex flex-wrap items-center gap-1.5">
+									{token.permissions?.translate && (
+										<Badge variant="accent" size="sm" icon={<Languages size={11} />}>
+											{t('account.tokens.translateBadge')}
+										</Badge>
+									)}
 									<Badge variant="muted" size="sm" icon={<Activity size={11} />}>
 										{t('account.tokens.requestsBadge', { count: (token.requestCount ?? 0).toLocaleString() })}
 									</Badge>

@@ -23,7 +23,7 @@ export function V1ProfileEndpoints({ activeGroup = 'all', searchQuery = '', meth
 	const appBase = getEnvUrl('https://app.xernerx.com');
 
 	const effectiveBotId = botId.trim() || 'YOUR_BOT_ID';
-	const badgeBotId = botId.trim() || '1059956767103668244';
+	const badgeBotId = botId.trim() || '1484880634844287138';
 	const sampleBadgeUrl = `${apiBase}/v1/bots/${badgeBotId}/badge.svg?type=votes`;
 	const sampleBotUrl = `${appBase}/bots/${badgeBotId}`;
 
@@ -241,9 +241,9 @@ export function V1ProfileEndpoints({ activeGroup = 'all', searchQuery = '', meth
 					<CodeBlock
 						preview={
 							<div className="flex flex-wrap items-center gap-2">
-								<Image src={`${apiBase}/v1/bots/1059956767103668244/badge.svg?type=votes`} alt="Votes Badge" width={110} height={24} unoptimized className="h-6 w-auto" />
-								<Image src={`${apiBase}/v1/bots/1059956767103668244/badge.svg?type=servers`} alt="Servers Badge" width={120} height={24} unoptimized className="h-6 w-auto" />
-								<Image src={`${apiBase}/v1/bots/1059956767103668244/badge.svg?type=status`} alt="Status Badge" width={110} height={24} unoptimized className="h-6 w-auto" />
+								<Image src={`${apiBase}/v1/bots/1484880634844287138/badge.svg?type=votes`} alt="Votes Badge" width={110} height={24} unoptimized className="h-6 w-auto" />
+								<Image src={`${apiBase}/v1/bots/1484880634844287138/badge.svg?type=servers`} alt="Servers Badge" width={120} height={24} unoptimized className="h-6 w-auto" />
+								<Image src={`${apiBase}/v1/bots/1484880634844287138/badge.svg?type=status`} alt="Status Badge" width={110} height={24} unoptimized className="h-6 w-auto" />
 								<Image src={`${apiBase}/v1/status/badge.svg`} alt="System Status Badge" width={130} height={24} unoptimized className="h-6 w-auto" />
 							</div>
 						}

@@ -785,7 +785,9 @@
 				"failedToFetchToken": "Failed to fetch token config: ",
 				"secure": "Secure",
 				"websocket": "Websocket Access",
-				"websocketDescription": "Requires increased elevation to use the unfiltered direct connection."
+				"websocketDescription": "Requires increased elevation to use the unfiltered direct connection.",
+				"translate": "Translate API Access",
+				"translateDescription": "Allows this token to send programmatic translation requests to translate.xernerx.com/api."
 			},
 			"unknownBot": "Unknown Bot",
 			"tokenUpdated": "Token updated",
@@ -3373,6 +3375,7 @@
 			"filterPending": "Pending",
 			"filterInactive": "Inactive",
 			"unboundBadge": "Unbound",
+			"translateBadge": "Translate API",
 			"copyId": "Copy Token ID",
 			"idCopied": "Token ID copied to clipboard",
 			"totalRequestsPill": "{count} Total Requests",
@@ -8901,6 +8904,10 @@
 				"websocket": {
 					"title": "WebSocket",
 					"description": "Real-time event streaming and gateway connection details."
+				},
+				"translate": {
+					"title": "Translate API",
+					"description": "Self-hosted neural translation endpoints, 200+ language coverage (LibreTranslate + NLLB-200), batch string arrays, and Free vs Premium tier quotas."
 				}
 			}
 		},
@@ -9547,6 +9554,52 @@
 				"wscatCopied": "wscat command copied to clipboard",
 				"recentDispatches": "Recent Dispatches"
 			}
+		},
+		"translate": {
+			"title": "Xernerx Translate API",
+			"description": "Programmatic self-hosted neural translation gateway supporting 200+ languages (LibreTranslate primary + Meta NLLB-200 secondary), auto-detection, batch arrays, beam-search alternatives, and HTML-preserving translation.",
+			"nav": {
+				"backToCategories": "Back to Categories",
+				"categoryNavigation": "Navigation",
+				"categoryTranslateApi": "Translate API",
+				"categoryEndpoints": "Endpoints",
+				"languagesAndTier": "Languages & Tier Status",
+				"translateText": "Translate Text & Batch"
+			},
+			"overview": {
+				"title": "Gateway Base URLs",
+				"productionEndpoint": "Production Endpoint",
+				"canaryEndpoint": "Canary Endpoint",
+				"developmentEndpoint": "Development Endpoint",
+				"authDesc1": "All programmatic requests require ",
+				"authDesc2": " using an Account API Token with ",
+				"authDesc3": " enabled in the Admin Panel.",
+				"manageTokensButton": "Manage Account Tokens",
+				"freeTierTitle": "Free Translate Tier",
+				"freeTierDesc": "2,500 characters/request, up to 10 strings per batch array, 60 requests/min per token, plain-text output.",
+				"premiumTierTitle": "Premium Translate Tier",
+				"premiumTierDesc": "Automatically unlocked when any token owner holds an active Xernerx subscription: 25,000 characters/request (10x), 100-item batch arrays, 300 requests/min, up to 3 beam-search phrasing alternatives, and HTML-preserving mode.",
+				"permissionCardTitle": "Admin Permission Gate",
+				"permissionCardDesc": "Regular users cannot self-enable translate: true. Staff with the tokens RBAC permission grant it in Admin Panel -> Tokens.",
+				"routesHeading": "Translate Endpoints"
+			},
+			"languages": {
+				"title": "Languages & Token Tier Status",
+				"description": "Inspect the caller token's resolved Free or Premium tier, active rate/character/batch quotas, primary and secondary engine readiness, and all 200+ supported neural languages.",
+				"summaryGet": "Returns active token tier, quota limits, engine readiness, and supported source/target language catalog.",
+				"headersHeading": "Response Headers"
+			},
+			"execute": {
+				"title": "Translate Single Text or Batch Array",
+				"description": "Translate a single string or an array of strings into any target language with optional auto-detection, beam-search phrasing alternatives, and HTML tag preservation.",
+				"summaryPost": "Executes single or batch neural translation on the token's resolved Free or Premium tier.",
+				"fieldsHeading": "JSON Request Body Fields",
+				"fieldTextDesc": "Single string or array of strings to translate (alias: q). Max 2,500 chars / 10 items on Free; 25,000 chars / 100 items on Premium.",
+				"fieldTargetDesc": "Target language ISO code or English/native name (e.g. nl, pt-BR, zh-Hans, Dutch). Alias: to.",
+				"fieldSourceDesc": "Optional source language code/name, or auto (default) for automatic language detection with confidence %. Alias: from.",
+				"fieldFormatDesc": "Output format: text (default) or html (Premium tier only; preserves HTML markup tags).",
+				"fieldAlternativesDesc": "Number of beam-search alternative phrasings to return (0-3, Premium tier only; defaults to 3 on Premium single-string requests)."
+			}
 		}
 	},
 	"components": {
@@ -9966,9 +10019,11 @@
 				"website": "Website",
 				"admin": "Admin",
 				"hosting": "Hosting",
+				"panel": "Panel",
 				"help": "Support",
 				"haste": "Haste",
-				"blog": "Blog"
+				"blog": "Blog",
+				"translate": "Translate"
 			}
 		}
 	},
@@ -10659,6 +10714,393 @@
 			"enterFailed": "Could not enter giveaway",
 			"notEligible": "You do not meet the eligibility requirements for this giveaway.",
 			"leftTitle": "Left giveaway"
+		}
+	},
+	"panel": {
+		"common": {
+			"refresh": "Refresh",
+			"reconnect": "Reconnect",
+			"loading": "Loading workspace...",
+			"done": "Done",
+			"save": "Save Changes",
+			"edit": "Edit",
+			"create": "Create",
+			"copySecret": "Copy Secret"
+		},
+		"sidebar": {
+			"controlPlaneLabel": "Control Plane",
+			"onlineBadge": "{online}/{total} Online",
+			"overviewTitle": "Overview",
+			"overviewSubtitle": "{running} running • {projects} projects",
+			"activeProjectLabel": "Active Project",
+			"newProjectShort": "+ New",
+			"createFirstProject": "Create First Project",
+			"githubConnected": "@{login}",
+			"githubReposSubtitle": "{count} repositories",
+			"connectGithub": "Connect GitHub",
+			"githubSubtitle": "GitHub Token & Submodules"
+		},
+		"overview": {
+			"title": "Control Plane Overview",
+			"subtitle": "Always-on multi-server orchestration, live Wings telemetry, and one-step GitHub container deployments.",
+			"kpiProjects": "Projects",
+			"kpiProjectsSub": "{running} running • {total} deployed",
+			"kpiServers": "Server Fleet",
+			"kpiServersSub": "{online} online • {total} registered",
+			"kpiGithub": "GitHub",
+			"kpiGithubConnected": "@{login} • {count} repos",
+			"kpiGithubDisconnected": "Connect token",
+			"kpiSsh": "SSH Keys",
+			"kpiSshSub": "{count} authorized keys",
+			"recentProjectsTitle": "Hosted Projects",
+			"viewAllProjects": "All Projects",
+			"fleetHealthTitle": "Server Fleet Status",
+			"manageServers": "Manage Servers"
+		},
+		"nav": {
+			"categories": {
+				"activeProject": "Selected Project",
+				"fleet": "Control Plane",
+				"workspaces": "Projects",
+				"suite": "Suite Portals"
+			},
+			"items": {
+				"projects": "Projects",
+				"apps": "Projects",
+				"nodes": "Servers",
+				"github": "GitHub",
+				"sshKeys": "SSH Keys"
+			}
+		},
+		"nodes": {
+			"title": "Server Fleet",
+			"subtitle": "Always-on control plane connected directly to your standalone Wings Docker daemons.",
+			"searchPlaceholder": "Search servers by name, IP, or region...",
+			"appCount": "{count} projects",
+			"status": {
+				"online": "Online",
+				"offline": "Offline"
+			},
+			"metrics": {
+				"cpu": "CPU",
+				"ram": "Memory",
+				"disk": "Disk",
+				"connecting": "Connecting to live telemetry...",
+				"offlineHint": "Server daemon is currently unreachable. The panel stays online and will reconnect automatically when your server starts."
+			},
+			"actions": {
+				"addServer": "Add Server",
+				"viewApps": "Projects",
+				"syncProxy": "Sync Domains",
+				"rotateSecret": "Rotate Secret"
+			},
+			"empty": {
+				"title": "No Servers Registered Yet",
+				"description": "Add your first VPS node (such as one-dummi or two-dummi) to generate a 1-line Wings daemon install command."
+			},
+			"modal": {
+				"createTitle": "Add Server Node",
+				"editTitle": "Edit Server Node",
+				"description": "Register a VPS running the standalone Xernerx Wings Docker WebSocket daemon."
+			},
+			"installModal": {
+				"title": "Bootstrap Wings on {name}",
+				"description": "Run this 1-line command on your server to install and connect the standalone Docker WebSocket daemon.",
+				"scriptLabel": "Ubuntu / Debian Bootstrapper",
+				"secretLabel": "Daemon Shared Secret"
+			},
+			"fields": {
+				"name": "Server Name",
+				"slug": "Server Slug",
+				"daemonUrl": "Daemon Endpoint URL",
+				"daemonUrlHint": "Public HTTPS domain (e.g. https://wings-one.xernerx.com) or IP:Port (e.g. http://203.0.113.10:8090).",
+				"publicIp": "Public IPv4 Address",
+				"region": "Region / Location",
+				"sshUser": "SSH Username",
+				"sshPort": "SSH Port"
+			},
+			"placeholders": {
+				"name": "one-dummi",
+				"slug": "one-dummi",
+				"daemonUrl": "https://wings-one.xernerx.com",
+				"publicIp": "203.0.113.10",
+				"region": "EU Central (Frankfurt)"
+			},
+			"deleteConfirm": {
+				"title": "Remove Server Node",
+				"description": "Removing {name} deletes its panel metadata and app records. Running containers on the VPS itself are not touched."
+			},
+			"toasts": {
+				"created": "Server node registered",
+				"updated": "Server node updated",
+				"deleted": "Server node removed",
+				"proxySynced": "Caddy reverse proxy routes synced"
+			},
+			"errors": {
+				"missingFields": "Server name and daemon URL are required",
+				"saveFailed": "Could not save server node",
+				"rotateFailed": "Could not rotate daemon secret",
+				"syncFailed": "Could not sync reverse proxy routes",
+				"deleteFailed": "Could not remove server node"
+			}
+		},
+		"apps": {
+			"title": "Projects",
+			"subtitle": "Deploy bots, workers, and containers directly onto any server in one step.",
+			"searchPlaceholder": "Search projects by name, repo, or server...",
+			"logsTitle": "Live Container Output — {name}",
+			"logsWaiting": "Streaming container output...",
+			"logsDaemonOffline": "Server daemon is offline — live logs and shell will reconnect automatically when your server is online.",
+			"filters": {
+				"allServers": "All Servers"
+			},
+			"status": {
+				"running": "Running",
+				"stopped": "Stopped"
+			},
+			"sources": {
+				"gitRailpack": "Git Repository (Railpack Auto-Build)",
+				"gitDockerfile": "Git Repository (Dockerfile)",
+				"image": "Docker Image",
+				"compose": "Docker Compose"
+			},
+			"actions": {
+				"createApp": "New Project",
+				"openConsole": "Console",
+				"deploy": "Deploy",
+				"start": "Start",
+				"restart": "Restart",
+				"stop": "Stop",
+				"editConfig": "Edit Configuration",
+				"deleteApp": "Delete Project"
+			},
+			"empty": {
+				"noServersTitle": "Add a Server First",
+				"noServersDescription": "Register at least one server node in the Servers tab before creating a project.",
+				"title": "No Projects Deployed Yet",
+				"description": "Click New Project to pick a server and GitHub repository and launch your first bot or container."
+			},
+			"modal": {
+				"createTitle": "Create Project",
+				"editTitle": "Edit Project Configuration",
+				"description": "Pick a target server, select a GitHub repository or Docker image, and configure persistent volumes and environment variables."
+			},
+			"fields": {
+				"server": "Target Server",
+				"githubRepo": "GitHub Repository",
+				"name": "App Name",
+				"slug": "App Slug",
+				"sourceKind": "Deployment Source",
+				"restartPolicy": "Restart Policy",
+				"image": "Docker Image",
+				"repoUrl": "Git Repository URL",
+				"branch": "Git Branch",
+				"dockerfilePath": "Dockerfile Path",
+				"composeYaml": "docker-compose.yml",
+				"command": "Startup Command Override (Optional)",
+				"ports": "Published Ports (host:container/tcp)",
+				"mounts": "Persistent Volumes (data:/app/data)",
+				"domains": "Custom Domain (hostname:port)",
+				"env": "Environment Variables (.env)"
+			},
+			"placeholders": {
+				"customGitUrl": "Custom Git URL (manual entry)...",
+				"name": "Example Bot",
+				"slug": "example-bot",
+				"command": "node dist/index.js"
+			},
+			"githubAutoTokenHint": "Private GitHub repositories and Git submodules authenticate automatically using your Panel GitHub token.",
+			"deleteConfirm": {
+				"title": "Delete App",
+				"description": "Destroy container and remove {name} from the panel?"
+			},
+			"toasts": {
+				"created": "App created",
+				"updated": "App configuration saved",
+				"deleted": "App deleted",
+				"deploy": "Deployed {name}",
+				"start": "Started {name}",
+				"stop": "Stopped {name}",
+				"restart": "Restarted {name}"
+			},
+			"errors": {
+				"missingFields": "Target server and app name are required",
+				"saveFailed": "Could not save app",
+				"loadFailed": "Could not load app workspace",
+				"actionFailed": "Daemon action failed",
+				"deleteFailed": "Could not delete app"
+			}
+		},
+		"workspace": {
+			"tabs": {
+				"console": "Console",
+				"files": "Files & SSH",
+				"settings": "Settings & Env"
+			}
+		},
+		"code": {
+			"remoteSshBadge": "Remote-SSH",
+			"emptyFolder": "Workspace folder is empty",
+			"selectFilePrompt": "Select a file to inspect or edit",
+			"unsaved": "Unsaved",
+			"editorPlaceholder": "Choose a file from the left tree or create a new file...",
+			"offline": {
+				"title": "Server Daemon Unreachable",
+				"description": "Live file editing connects directly to the server's Wings daemon. Start the daemon on your server and click Reconnect."
+			},
+			"actions": {
+				"openVscode": "VS Code",
+				"openCursor": "Cursor",
+				"newFile": "New File",
+				"newFolder": "New Folder",
+				"saveFile": "Save File"
+			},
+			"terminal": {
+				"title": "Interactive Shell",
+				"hostWorkspace": "App Workspace Shell",
+				"containerShell": "Running Container Shell",
+				"readyPrompt": "Connected to server shell. Type a command below...",
+				"inputPlaceholder": "ls -la, pnpm install, node -v...",
+				"run": "Send"
+			},
+			"deleteConfirm": {
+				"title": "Delete Path",
+				"description": "Permanently delete {name} from this app's workspace?"
+			},
+			"toasts": {
+				"saved": "Saved {path}"
+			},
+			"errors": {
+				"listFailed": "Could not read app directory",
+				"readFailed": "Could not open file",
+				"saveFailed": "Could not save file",
+				"createFailed": "Could not create file or folder",
+				"deleteFailed": "Could not delete target path"
+			}
+		},
+		"ssh": {
+			"title": "Staff SSH Keys",
+			"subtitle": "OpenSSH public keys synced automatically to authorized_keys across your server nodes for VS Code & Cursor Remote-SSH.",
+			"searchPlaceholder": "Search keys by label or fingerprint...",
+			"actions": {
+				"addKey": "Add SSH Key",
+				"copyPublicKey": "Copy Public Key"
+			},
+			"empty": {
+				"title": "No Staff SSH Keys Added",
+				"description": "Add your ~/.ssh/id_ed25519.pub key to unlock 1-click VS Code and Cursor Remote-SSH access into project folders."
+			},
+			"modal": {
+				"title": "Add Staff SSH Key",
+				"description": "Paste an OpenSSH public key (ssh-ed25519 or ssh-rsa). It will be synced to all reachable server nodes."
+			},
+			"fields": {
+				"label": "Key Label",
+				"publicKey": "OpenSSH Public Key"
+			},
+			"placeholders": {
+				"label": "Dummi Desktop (Ed25519)"
+			},
+			"deleteConfirm": {
+				"title": "Revoke SSH Key",
+				"description": "Remove {label} and resync authorized_keys across your servers?"
+			},
+			"toasts": {
+				"added": "SSH key added and synced",
+				"deleted": "SSH key revoked"
+			},
+			"errors": {
+				"addFailed": "Could not add SSH key",
+				"deleteFailed": "Could not revoke SSH key"
+			}
+		},
+		"github": {
+			"title": "GitHub Repositories",
+			"subtitle": "Connect a GitHub Personal Access Token to browse private repositories, branches, and pull Git submodules automatically.",
+			"searchPlaceholder": "Search repositories by name or language...",
+			"notConnected": "No GitHub Token Connected",
+			"repoCount": "{count} accessible repositories",
+			"scopesHint": "Use a Classic PAT (repo scope) or Fine-Grained PAT (Contents & Metadata: Read-only).",
+			"sourceEnv": "Loaded from .env",
+			"sourcePanel": "Encrypted in Panel",
+			"statusMissing": "Token Needed",
+			"submodulesBadge": "Recursive Git Submodules Supported",
+			"private": "Private",
+			"public": "Public",
+			"fields": {
+				"token": "GitHub Personal Access Token",
+				"tokenHint": "Encrypted at rest with AES-256-GCM and injected automatically on private Git & submodule deployments."
+			},
+			"actions": {
+				"saveToken": "Connect Token",
+				"updateToken": "Override Token",
+				"removeToken": "Remove Override",
+				"copyClone": "Clone URL",
+				"createApp": "Create App"
+			},
+			"empty": {
+				"title": "Connect Your GitHub Token",
+				"description": "Paste a GitHub Personal Access Token above to list your personal and Xernerx organization repositories directly in the app builder."
+			},
+			"emptySearch": {
+				"title": "No Matching Repositories",
+				"description": "Try clearing your search filter to see all connected repositories."
+			},
+			"disconnectConfirm": {
+				"title": "Remove Panel GitHub Token",
+				"description": "Remove the custom token stored in the panel? If GITHUB_PAT is set in your server .env, the panel will fall back to it."
+			},
+			"toasts": {
+				"connected": "Connected to GitHub as @{login}",
+				"disconnected": "Custom GitHub token removed"
+			},
+			"errors": {
+				"saveFailed": "Could not verify or save GitHub token",
+				"disconnectFailed": "Could not remove GitHub token"
+			}
+		}
+	},
+	"translate": {
+		"base": {
+			"badge": "translate.xernerx.com",
+			"title": "Xernerx Translate",
+			"description": "Base workspace initialized and wired into the Xernerx Suite shell, authentication, localization, and local proxy."
+		},
+		"workspace": {
+			"title": "Xernerx Translate",
+			"subtitle": "Fast neural translation across 200+ languages.",
+			"autoTranslateLabel": "Auto-translate",
+			"preserveHtmlLabel": "Preserve HTML",
+			"signInUpgradeHint": "Sign in for Premium limits",
+			"upgradeHint": "Unlock 25,000-character Premium limits"
+		},
+		"tiers": {
+			"freeBadge": "Free",
+			"premiumBadge": "Premium"
+		},
+		"editor": {
+			"autoDetect": "Auto Detect",
+			"recentLanguages": "Recent languages",
+			"allLanguages": "All languages",
+			"detectedBadge": "Detected: {language} ({confidence}%)",
+			"swapAria": "Swap languages",
+			"sourcePlaceholder": "Type or paste text to translate (Ctrl + Enter to translate immediately)...",
+			"targetPlaceholder": "Your translation will appear here...",
+			"translating": "Translating...",
+			"translateButton": "Translate",
+			"clearButton": "Clear",
+			"copyButton": "Copy",
+			"copiedButton": "Copied",
+			"copiedToast": "Translation copied to clipboard",
+			"charCounter": "{used} / {max}",
+			"latencyBadge": "{ms} ms",
+			"alternativesTitle": "Alternative Phrasings",
+			"useAlternativeHint": "Click an alternative to apply it as the primary output",
+			"overLimitToast": "Text exceeds your {max}-character tier limit"
+		},
+		"history": {
+			"title": "Recent Session Translations",
+			"clearButton": "Clear History"
 		}
 	}
 }

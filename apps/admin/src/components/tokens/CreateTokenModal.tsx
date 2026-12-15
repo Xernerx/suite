@@ -23,6 +23,8 @@ interface CreateTokenModalProps {
 	setNewSecure: (secure: boolean) => void;
 	newWebsocket: boolean;
 	setNewWebsocket: (ws: boolean) => void;
+	newTranslate: boolean;
+	setNewTranslate: (tr: boolean) => void;
 	newTtlDays?: string;
 	setNewTtlDays?: (ttl: string) => void;
 	newAllowedIps?: string;
@@ -47,6 +49,8 @@ export function CreateTokenModal({
 	setNewSecure,
 	newWebsocket,
 	setNewWebsocket,
+	newTranslate,
+	setNewTranslate,
 	newTtlDays = 'never',
 	setNewTtlDays,
 	newAllowedIps = '',
@@ -156,19 +160,26 @@ export function CreateTokenModal({
 						)}
 					</div>
 				)}
-				<div className="flex items-center justify-between pt-1">
+				<div className="flex items-center justify-between p-3 rounded-2xl border border-(--border)/10 bg-(--background)/50 backdrop-blur-md shadow-sm">
 					<div className="flex flex-col">
 						<span className="text-xs font-medium text-(--text)">{t('admin.tokens.edit.secure')}</span>
 						<span className="text-[11px] text-(--text-muted)">{t('admin.tokens.edit.allowFetching')}</span>
 					</div>
 					<Toggle checked={newSecure} onChange={(e) => setNewSecure(e.target.checked)} size="sm" />
 				</div>
-				<div className="flex items-center justify-between p-3 rounded-2xl border border-(--border)/10 bg-(--background)/50 backdrop-blur-md shadow-sm mt-3">
+				<div className="flex items-center justify-between p-3 rounded-2xl border border-(--border)/10 bg-(--background)/50 backdrop-blur-md shadow-sm">
 					<div className="flex flex-col">
 						<span className="text-xs font-medium text-(--text)">{t('admin.tokens.edit.websocket')}</span>
 						<span className="text-[11px] text-(--text-muted)">{t('admin.tokens.edit.websocketDescription')}</span>
 					</div>
 					<Toggle checked={newWebsocket} onChange={(e) => setNewWebsocket(e.target.checked)} size="sm" />
+				</div>
+				<div className="flex items-center justify-between p-3 rounded-2xl border border-(--border)/10 bg-(--background)/50 backdrop-blur-md shadow-sm">
+					<div className="flex flex-col">
+						<span className="text-xs font-medium text-(--text)">{t('admin.tokens.edit.translate')}</span>
+						<span className="text-[11px] text-(--text-muted)">{t('admin.tokens.edit.translateDescription')}</span>
+					</div>
+					<Toggle checked={newTranslate} onChange={(e) => setNewTranslate(e.target.checked)} size="sm" />
 				</div>
 				<div className="flex justify-end gap-3 pt-2">
 					<Button type="button" variant="ghost" onClick={() => onOpenChange(false)}>

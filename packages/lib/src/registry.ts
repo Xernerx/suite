@@ -53,6 +53,10 @@ import UserProfileSchema from './models/xernerx/users/Profile';
 import UserSubscriptionSchema from './models/xernerx/users/Subscription';
 import UserTokenSchema from './models/xernerx/users/Token';
 
+import PanelNodeSchema from './models/xernerx/panel/Node';
+import PanelAppSchema from './models/xernerx/panel/App';
+import PanelSshKeySchema from './models/xernerx/panel/SshKey';
+
 export const xernerxModels = {
 	bots: {
 		Bot: { schema: BotProfileSchema, modelName: 'Bot', collection: 'profiles' },
@@ -112,6 +116,11 @@ export const xernerxModels = {
 		User: { schema: UserProfileSchema, modelName: 'User', collection: 'profiles' },
 		Subscription: { schema: UserSubscriptionSchema, modelName: 'Subscription' },
 		Token: { schema: UserTokenSchema, modelName: 'Token' },
+	},
+	panel: {
+		Node: { schema: PanelNodeSchema, modelName: 'PanelNode', collection: 'nodes' },
+		App: { schema: PanelAppSchema, modelName: 'PanelApp', collection: 'apps' },
+		SshKey: { schema: PanelSshKeySchema, modelName: 'PanelSshKey', collection: 'ssh_keys' },
 	},
 };
 

@@ -11,6 +11,7 @@ const schema = new Schema(
 		permissions: {
 			secure: Boolean, // can fetch data from /secure
 			websocket: Boolean, // can connect to the websocket gateway directly
+			translate: Boolean, // can send translation requests to translate.xernerx.com/api
 		},
 		botId: { type: String },
 		lastUsedAt: { type: Date, default: null },

@@ -29,16 +29,17 @@ function getServerEnvironment(): Environment {
 }
 
 function getInitialEnvironment(): Environment {
-	if (typeof window !== 'undefined') {
-		const hostname = window.location.hostname;
+	if (typeof window !== 'undefined' && window.location.hostname) {
+		const hostname = window.location.hostname.toLowerCase();
 		const isIp = /^(?:[0-9]{1,3}\.){3}[0-9]{1,3}$/.test(hostname);
 
-		if (hostname.includes('.dev.') || hostname === 'localhost' || isIp) {
+		if (hostname.includes('.dev.') || hostname === 'localhost' || hostname === '127.0.0.1' || isIp) {
 			return 'dev';
 		}
 		if (hostname.includes('.canary.')) {
 			return 'canary';
 		}
+		return 'public';
 	}
 	return getServerEnvironment();
 }
@@ -57,8 +58,10 @@ export function EnvironmentProvider({ children, initialEnvironment }: { children
 
 	const getEnvUrl = React.useCallback(
 		(baseUrl: string) => {
-			const domain = process.env.NEXT_PUBLIC_DOMAIN || '';
-			const windowHostname = isReady && typeof window !== 'undefined' ? window.location.hostname : '';
+			const rawDomain = process.env.NEXT_PUBLIC_DOMAIN || '';
+			const windowHostname = isReady && typeof window !== 'undefined' ? window.location.hostname.toLowerCase() : '';
+			const isLiveHostedWindow = Boolean(windowHostname && (windowHostname === 'xernerx.com' || windowHostname.endsWith('.xernerx.com')));
+			const domain = isLiveHostedWindow && (rawDomain === 'localhost' || rawDomain === '127.0.0.1' || /^(?:[0-9]{1,3}\.){3}[0-9]{1,3}$/.test(rawDomain)) ? 'xernerx.com' : rawDomain;
 			const isIp = /^(?:[0-9]{1,3}\.){3}[0-9]{1,3}$/.test(domain) || /^(?:[0-9]{1,3}\.){3}[0-9]{1,3}$/.test(windowHostname);
 			const isLocalhost = domain === 'localhost' || domain === '127.0.0.1' || windowHostname === 'localhost' || windowHostname === '127.0.0.1';
 			let transformedUrl = baseUrl;
@@ -104,6 +107,12 @@ export function EnvironmentProvider({ children, initialEnvironment }: { children
 							break;
 						case 'blog.xernerx.com':
 							url.port = '4012';
+							break;
+						case 'panel.xernerx.com':
+							url.port = '4014';
+							break;
+						case 'translate.xernerx.com':
+							url.port = '4015';
 							break;
 						case 'xernerx.com':
 						case 'www.xernerx.com':

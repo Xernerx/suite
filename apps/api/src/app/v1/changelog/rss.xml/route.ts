@@ -14,6 +14,8 @@ const APPS = [
 	{ id: 'hosting', name: 'Hosting', devPort: 4010 },
 	{ id: 'haste', name: 'Haste', devPort: 4011 },
 	{ id: 'blog', name: 'Blog', devPort: 4012 },
+	{ id: 'panel', name: 'Panel', devPort: 4014 },
+	{ id: 'translate', name: 'Translate', devPort: 4015 },
 	{ id: 'api', name: 'API', devPort: 4001 },
 	{ id: 'cdn', name: 'CDN', devPort: 4002 },
 	{ id: 'docs', name: 'Docs', devPort: 4005 },

@@ -1,7 +1,7 @@
 /** @format */
 'use client';
 
-import { Activity, Bot, Clock, ExternalLink, Settings2 } from 'lucide-react';
+import { Activity, Bot, Clock, ExternalLink, Languages, Settings2 } from 'lucide-react';
 import { Badge, CopyButton } from '@xernerx/ui';
 import { useDictionary, useEnvironment } from '@xernerx/providers';
 
@@ -62,6 +62,11 @@ export default function TokenCard({ token, index, onSelect }: TokenCardProps) {
 				) : (
 					<Badge variant="muted" size="sm" icon={<Bot size={11} />}>
 						{t('account.tokens.unboundBadge')}
+					</Badge>
+				)}
+				{token.permissions?.translate && (
+					<Badge variant="accent" size="sm" icon={<Languages size={11} />}>
+						{t('account.tokens.translateBadge')}
 					</Badge>
 				)}
 				<Badge variant="muted" size="sm" icon={<Activity size={11} />}>

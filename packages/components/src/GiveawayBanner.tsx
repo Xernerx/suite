@@ -20,13 +20,13 @@ export function GiveawayBanner() {
 
 	const fetchActiveGiveaways = useCallback(() => {
 		if (typeof window === 'undefined') return;
-		const PORT_APPS = ['www', 'api', 'cdn', 'account', 'app', 'docs', 'admin', 'info', 'store', 'portal', 'hosting', 'haste', 'blog'];
+		const PORT_APPS = ['www', 'api', 'cdn', 'account', 'app', 'docs', 'admin', 'info', 'store', 'portal', 'hosting', 'haste', 'blog', '', 'panel', 'translate'];
 		const host = window.location.hostname;
 		const portIdx = Number(window.location.port) - 4000;
 		const isLocalHost = host === 'localhost' || host === '127.0.0.1' || /^(?:[0-9]{1,3}\.){3}[0-9]{1,3}$/.test(host);
 		let appPre = 'app';
 		if (isLocalHost && PORT_APPS[portIdx]) appPre = PORT_APPS[portIdx];
-		else PORT_APPS.forEach((p) => host.startsWith(`${p}.`) && (appPre = p));
+		else PORT_APPS.forEach((p) => p && host.startsWith(`${p}.`) && (appPre = p));
 
 		try {
 			const stored = JSON.parse(localStorage.getItem('xernerx-dismissed-giveaways') || '[]');

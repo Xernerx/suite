@@ -2,6 +2,24 @@
 
 # app
 
+## 2.27.3
+
+### Patch Changes
+
+- ## Environment-Aware Session & Dashboard Routing
+  
+  Keep dashboard authentication and cross-app links aligned with the active Canary or Production domain.
+  
+  ### Changed
+  
+  - **Host-Matched Environment Routing**: Resolve active Suite environment links directly from the incoming request hostname.
+- Updated dependencies
+  - @xernerx/components@0.21.0
+  - @xernerx/lib@1.31.0
+  - @xernerx/providers@0.26.0
+  - @xernerx/ui@0.11.0
+  - @xernerx/feedback@0.7.5
+
 ## 2.27.2
 
 ### Patch Changes

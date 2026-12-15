@@ -310,8 +310,10 @@ export function Header() {
 				[port === '4008' || host.startsWith('store.'), 'Xernerx Store'],
 				[port === '4009' || host.startsWith('portal.') || Boolean(pathname?.startsWith('/portal')), 'Developer Portal'],
 				[port === '4010' || host.startsWith('hosting.'), 'Server Hosting'],
+				[port === '4014' || host.startsWith('panel.'), 'Hosting Panel'],
 				[port === '4011' || host.startsWith('haste.'), 'Xernerx Haste'],
 				[port === '4012' || host.startsWith('blog.'), 'Xernerx Blog'],
+				[port === '4015' || host.startsWith('translate.'), 'Xernerx Translate'],
 				[Boolean(pathname?.startsWith('/dashboard')), 'Server Dashboard'],
 				[Boolean(pathname?.startsWith('/overlay')), 'Live Overlay Monitor'],
 			];
@@ -386,7 +388,9 @@ export function Header() {
 		const isLocalHost = host === 'localhost' || host === '127.0.0.1' || /^(?:[0-9]{1,3}\.){3}[0-9]{1,3}$/.test(host);
 		const env = host.includes('.dev.') || isLocalHost ? 'dev' : host.includes('.canary.') ? 'canary' : 'public';
 		let pre = 'app';
-		const pairs = '4000:www,4001:api,4002:cdn,4003:account,4004:app,4005:docs,4006:admin,4007:info,4008:store,4009:portal,4010:hosting,4011:haste,4012:blog'.split(',').map((s) => s.split(':'));
+		const pairs = '4000:www,4001:api,4002:cdn,4003:account,4004:app,4005:docs,4006:admin,4007:info,4008:store,4009:portal,4010:hosting,4011:haste,4012:blog,4014:panel,4015:translate'
+			.split(',')
+			.map((s) => s.split(':'));
 		const matchedPort = pairs.find(([p]) => p === port)?.[1];
 		if (isLocalHost && matchedPort) pre = matchedPort;
 		else pairs.forEach(([, p]) => host.startsWith(`${p}.`) && (pre = p));

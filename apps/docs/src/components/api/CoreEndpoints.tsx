@@ -84,7 +84,7 @@ export function CoreEndpoints({ activeGroup = 'all', searchQuery = '', methodFil
 			icon: Server,
 			description: t('docs.api.core.fetchBotEmbed.description'),
 			routes: [{ method: 'GET', path: '/core/bots/[id]?type=json|svg|png|iframe&theme=dark|light', auth: 'public' as const }],
-			extra: renderEmbedExtra('bots', '1059956767103668244', '/bots/1059956767103668244', 'Virtue'),
+			extra: renderEmbedExtra('bots', '1484880634844287138', '/bots/1484880634844287138', 'Virtue'),
 		},
 		{
 			id: 'fetch-organization-embed',
@@ -102,7 +102,7 @@ export function CoreEndpoints({ activeGroup = 'all', searchQuery = '', methodFil
 			icon: Globe,
 			description: t('docs.api.core.fetchGuildEmbed.description'),
 			routes: [{ method: 'GET', path: '/core/guilds/[id]?type=json|svg|png|iframe&theme=dark|light', auth: 'public' as const }],
-			extra: renderEmbedExtra('guilds', '1020060643106795631', '/servers/1020060643106795631', 'Xernerx Community'),
+			extra: renderEmbedExtra('guilds', '687429190165069838', '/servers/687429190165069838', 'Xernerx Studios'),
 		},
 		{
 			id: 'fetch-user-embed',

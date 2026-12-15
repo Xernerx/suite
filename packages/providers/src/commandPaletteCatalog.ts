@@ -311,6 +311,16 @@ export const SUITE_DEEP_PORTALS: Array<{ id: string; section: PaletteSectionKey;
 		icon: Megaphone,
 	},
 	{
+		id: 'app-translate',
+		section: 'apps',
+		baseUrl: 'https://translate.xernerx.com',
+		path: '',
+		label: 'Xernerx Translate',
+		subtitle: 'translate.xernerx.com • Translation & localization workspace across the Xernerx Suite',
+		keywords: 'translate translation localization languages dictionary i18n workspace',
+		icon: Languages,
+	},
+	{
 		id: 'www-download',
 		section: 'apps',
 		baseUrl: 'https://www.xernerx.com',

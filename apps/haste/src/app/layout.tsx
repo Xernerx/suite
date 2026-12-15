@@ -7,8 +7,8 @@ import { Locale, dictionary, getThemeLayoutProps } from '@xernerx/lib/server';
 import { AppLayout } from '@xernerx/components';
 import type { Metadata, Viewport } from 'next';
 import { SessionProvider, PermissionProvider } from '@xernerx/providers';
-import { auth } from '@xernerx/lib';
-import { cookies } from 'next/headers';
+import { auth, resolveSuiteEnvironment } from '@xernerx/lib';
+import { cookies, headers } from 'next/headers';
 import { getServerSession } from 'next-auth';
 
 export const viewport: Viewport = {
@@ -72,7 +72,8 @@ export default async function RootLayout({
 }>) {
 	const session = await getServerSession(auth);
 
-	const cookieStore = await cookies();
+	const [cookieStore, headersList] = await Promise.all([cookies(), headers()]);
+	const initialEnv = resolveSuiteEnvironment(headersList.get('x-forwarded-host') || headersList.get('host'));
 	const locale = cookieStore.get('NEXT_LOCALE')?.value || 'en';
 	const dict = await dictionary(locale as Locale);
 
@@ -82,7 +83,7 @@ export default async function RootLayout({
 		<html lang={locale} suppressHydrationWarning className={themeProps.className} style={themeProps.style}>
 			<body style={themeProps.style} suppressHydrationWarning>
 				<SessionProvider session={session}>
-					<AppLayout dictionary={dict}>
+					<AppLayout dictionary={dict} initialEnvironment={initialEnv}>
 						<PermissionProvider>{children}</PermissionProvider>
 					</AppLayout>
 				</SessionProvider>

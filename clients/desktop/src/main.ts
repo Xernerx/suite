@@ -27,6 +27,7 @@ import {
 	type Metadata,
 	broadcastMetadataUpdate,
 	createSystemTray,
+	isPersistableSuiteUrl,
 	loadEnvDomain,
 	loadMetadata,
 	normalizeStartupLocation,
@@ -159,7 +160,7 @@ function resolveConfiguredStartupUrl(metaOverride?: Metadata): string {
 	const currentMeta = metaOverride || getMetadata();
 	const targetLocation = normalizeStartupLocation(currentMeta.startupLocation);
 	const savedLastUrl = store.get('lastVisitedUrl') as string | undefined;
-	if (targetLocation === 'last' && savedLastUrl && /^https?:\/\//i.test(savedLastUrl)) {
+	if (targetLocation === 'last' && isPersistableSuiteUrl(savedLastUrl, domain)) {
 		return resolveDesktopTargetUrl(savedLastUrl, { isPackaged: app.isPackaged, isCanary, domain });
 	}
 	const locKey = targetLocation === 'last' ? 'dashboard' : targetLocation;
@@ -808,8 +809,8 @@ function createMainWindow(bounds: Electron.Rectangle) {
 	}
 
 	const recordLastVisited = (url: string, httpResponseCode?: number) => {
-		if (!url || !/^https?:\/\//i.test(url) || url.includes('/overlay')) return;
-		if (typeof httpResponseCode === 'number' && httpResponseCode >= 500) return;
+		if (!isPersistableSuiteUrl(url, domain)) return;
+		if (typeof httpResponseCode === 'number' && httpResponseCode >= 400) return;
 		try {
 			store.set('lastVisitedUrl', url);
 		} catch {}
@@ -875,7 +876,7 @@ async function createWindow() {
 		let startupUrl: string;
 		if (initialDeepLink) {
 			startupUrl = resolveDeepLinkUrl(initialDeepLink);
-		} else if (targetLocation === 'last' && savedLastUrl && /^https?:\/\//i.test(savedLastUrl)) {
+		} else if (targetLocation === 'last' && isPersistableSuiteUrl(savedLastUrl, domain)) {
 			startupUrl = resolveDesktopTargetUrl(savedLastUrl, { isPackaged: app.isPackaged, isCanary, domain });
 		} else {
 			const locKey = targetLocation === 'last' ? 'dashboard' : targetLocation;

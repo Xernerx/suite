@@ -2,6 +2,24 @@
 
 # Changelog — `portal` (`portal.xernerx.com`)
 
+## 1.7.10
+
+### Patch Changes
+
+- ## Environment-Aware Developer Portal Routing
+  
+  Keep developer portal authentication and cross-subdomain links aligned with the active Canary or Production host.
+  
+  ### Changed
+  
+  - **Host-Matched Environment Routing**: Resolve active Suite environment links directly from the incoming request hostname.
+- Updated dependencies
+  - @xernerx/components@0.21.0
+  - @xernerx/lib@1.31.0
+  - @xernerx/providers@0.26.0
+  - @xernerx/ui@0.11.0
+  - @xernerx/feedback@0.7.5
+
 ## 1.7.9
 
 ### Patch Changes

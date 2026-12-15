@@ -1,6 +1,6 @@
 /** @format */
 
-const TRUSTED_SUITE_APPS = new Set(['www', 'api', 'cdn', 'account', 'app', 'docs', 'admin', 'info', 'store', 'portal', 'hosting', 'haste', 'blog']);
+const TRUSTED_SUITE_APPS = new Set(['www', 'api', 'cdn', 'account', 'app', 'docs', 'admin', 'info', 'store', 'portal', 'hosting', 'haste', 'blog', 'panel', 'translate']);
 
 const EXPLICIT_TRUSTED_ORIGINS = new Set([
 	'https://xernerx.com',

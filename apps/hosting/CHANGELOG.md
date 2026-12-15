@@ -2,6 +2,24 @@
 
 # Changelog
 
+## 1.4.5
+
+### Patch Changes
+
+- ## Environment-Aware Hosting Console Routing
+  
+  Keep staff hosting console authentication aligned with the active Canary or Production host.
+  
+  ### Changed
+  
+  - **Host-Matched Environment Routing**: Resolve active Suite environment links directly from the incoming request hostname.
+- Updated dependencies
+  - @xernerx/components@0.21.0
+  - @xernerx/lib@1.31.0
+  - @xernerx/providers@0.26.0
+  - @xernerx/ui@0.11.0
+  - @xernerx/feedback@0.7.5
+
 ## 1.4.4
 
 ### Patch Changes

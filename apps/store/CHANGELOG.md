@@ -4,6 +4,24 @@
 
 All notable changes to the `store` application will be documented in this file.
 
+## 0.13.8
+
+### Patch Changes
+
+- ## Environment-Aware Store Session Routing
+  
+  Keep store sign-in callbacks and cross-app navigation aligned with the active Canary or Production domain.
+  
+  ### Changed
+  
+  - **Host-Matched Environment Routing**: Resolve active Suite environment links directly from the incoming request hostname.
+- Updated dependencies
+  - @xernerx/components@0.21.0
+  - @xernerx/lib@1.31.0
+  - @xernerx/providers@0.26.0
+  - @xernerx/ui@0.11.0
+  - @xernerx/feedback@0.7.5
+
 ## 0.13.7
 
 ### Patch Changes

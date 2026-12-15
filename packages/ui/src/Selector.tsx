@@ -24,6 +24,7 @@ export interface SelectorOption {
 	value: string;
 	label: React.ReactNode;
 	badge?: React.ReactNode;
+	group?: React.ReactNode;
 	backgroundImage?: string;
 	backgroundStyle?: React.CSSProperties;
 }
@@ -173,12 +174,19 @@ export function Selector({ value, options, onChange, placeholder, items, require
 	const activeBg = backgroundImage ?? selectedOption?.backgroundImage;
 	const activeBgStyle = backgroundStyle ?? selectedOption?.backgroundStyle;
 
+	const trimmedQuery = query.trim().toLowerCase();
+	const seenSearchValues = new Set<string>();
 	const filteredOptions = options.filter((option) => {
-		const q = query.toLowerCase();
-		const valueMatch = option.value.toLowerCase().includes(q);
+		if (!trimmedQuery) return true;
+		if (seenSearchValues.has(option.value)) return false;
+		const valueMatch = option.value.toLowerCase().includes(trimmedQuery);
 		const labelString = getLabelString(option.label);
-		const labelMatch = labelString.toLowerCase().includes(q);
-		return valueMatch || labelMatch;
+		const labelMatch = labelString.toLowerCase().includes(trimmedQuery);
+		const matched = valueMatch || labelMatch;
+		if (matched) {
+			seenSearchValues.add(option.value);
+		}
+		return matched;
 	});
 
 	const openUpwards = coords?.openUpwards ?? false;
@@ -292,59 +300,73 @@ export function Selector({ value, options, onChange, placeholder, items, require
 									{filteredOptions.length === 0 ? (
 										<div className="py-3 text-center text-xs text-(--text-muted)">{t('common.selector.description')}</div>
 									) : (
-										filteredOptions.map((option) => {
+										filteredOptions.map((option, idx) => {
 											const isSelected = option.value === value;
+											const prevGroup = idx > 0 ? filteredOptions[idx - 1]?.group : undefined;
+											const showGroupHeader = !trimmedQuery && Boolean(option.group) && option.group !== prevGroup;
 											return (
-												<button
-													type="button"
-													key={option.value}
-													onClick={() => {
-														onChange(option.value);
-														setIsOpen(false);
-														setQuery('');
-													}}
-													className={`group/opt relative overflow-hidden flex w-full items-center justify-between gap-3 whitespace-nowrap rounded-xl text-sm transition-all cursor-pointer ${
-														option.backgroundImage
-															? isSelected
-																? 'border border-(--accent)/70 shadow-xs'
-																: 'border border-(--border)/15 hover:border-(--accent)/45'
-															: isSelected
-																? 'bg-(--active-accent)/20 text-(--accent)'
-																: 'text-(--text) hover:bg-(--border)/5'
-													} ${optionClassName}`}
-													style={{
-														padding: 'calc(var(--ui-gap) * 0.6) var(--ui-gap)',
-													}}
-												>
-													{option.backgroundImage && (
-														<>
-															<div
-																aria-hidden="true"
-																className="pointer-events-none absolute inset-0 z-0 bg-cover bg-center transition-transform duration-300 group-hover/opt:scale-[1.03]"
-																style={{ backgroundImage: `url("${option.backgroundImage}")`, ...option.backgroundStyle }}
-															/>
-															<div
-																aria-hidden="true"
-																className={`pointer-events-none absolute inset-0 z-0 transition-colors ${
-																	isSelected
-																		? 'bg-gradient-to-r from-black/50 via-black/25 to-black/50'
-																		: 'bg-gradient-to-r from-black/70 via-black/40 to-black/65 group-hover/opt:from-black/55 group-hover/opt:via-black/30 group-hover/opt:to-black/55'
-																}`}
-															/>
-														</>
+												<React.Fragment key={`${typeof option.group === 'string' ? option.group : 'opt'}-${option.value}-${idx}`}>
+													{showGroupHeader && (
+														<div
+															className={`px-3 pt-2 pb-1 text-[10px] font-bold uppercase tracking-wider text-(--text-muted)/80 select-none ${
+																idx > 0 ? 'mt-1 border-t border-(--border)/10' : ''
+															}`}
+														>
+															{option.group}
+														</div>
 													)}
-													<div
-														className={`relative z-10 flex min-w-0 flex-1 items-center gap-2 whitespace-nowrap ${
-															option.backgroundImage ? 'text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.85)]' : ''
-														}`}
+													<button
+														type="button"
+														onClick={() => {
+															onChange(option.value);
+															setIsOpen(false);
+															setQuery('');
+														}}
+														className={`group/opt relative overflow-hidden flex w-full items-center justify-between gap-3 whitespace-nowrap rounded-xl text-sm transition-all cursor-pointer ${
+															option.backgroundImage
+																? isSelected
+																	? 'border border-(--accent)/70 shadow-xs'
+																	: 'border border-(--border)/15 hover:border-(--accent)/45'
+																: isSelected
+																	? 'bg-(--active-accent)/20 text-(--accent)'
+																	: 'text-(--text) hover:bg-(--border)/5'
+														} ${optionClassName}`}
+														style={{
+															padding: 'calc(var(--ui-gap) * 0.6) var(--ui-gap)',
+														}}
 													>
-														<span className="flex min-w-0 flex-1 items-center font-medium whitespace-nowrap truncate">{option.label}</span>
-														{option.badge && <span className="flex items-center opacity-90 shrink-0">{option.badge}</span>}
-													</div>
-													{isSelected && (
-														<Check className={`relative z-10 h-4 w-4 shrink-0 ${option.backgroundImage ? 'text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.85)]' : ''}`} />
-													)}
-												</button>
+														{option.backgroundImage && (
+															<>
+																<div
+																	aria-hidden="true"
+																	className="pointer-events-none absolute inset-0 z-0 bg-cover bg-center transition-transform duration-300 group-hover/opt:scale-[1.03]"
+																	style={{ backgroundImage: `url("${option.backgroundImage}")`, ...option.backgroundStyle }}
+																/>
+																<div
+																	aria-hidden="true"
+																	className={`pointer-events-none absolute inset-0 z-0 transition-colors ${
+																		isSelected
+																			? 'bg-gradient-to-r from-black/50 via-black/25 to-black/50'
+																			: 'bg-gradient-to-r from-black/70 via-black/40 to-black/65 group-hover/opt:from-black/55 group-hover/opt:via-black/30 group-hover/opt:to-black/55'
+																	}`}
+																/>
+															</>
+														)}
+														<div
+															className={`relative z-10 flex min-w-0 flex-1 items-center gap-2 whitespace-nowrap ${
+																option.backgroundImage ? 'text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.85)]' : ''
+															}`}
+														>
+															<span className="flex min-w-0 flex-1 items-center font-medium whitespace-nowrap truncate">{option.label}</span>
+															{option.badge && <span className="flex items-center opacity-90 shrink-0">{option.badge}</span>}
+														</div>
+														{isSelected && (
+															<Check
+																className={`relative z-10 h-4 w-4 shrink-0 ${option.backgroundImage ? 'text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.85)]' : ''}`}
+															/>
+														)}
+													</button>
+												</React.Fragment>
 											);
 										})
 									)}

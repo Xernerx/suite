@@ -9,7 +9,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const repoRoot = path.resolve(__dirname, '../..');
 
-const VALID_APPS = new Set(['www', 'api', 'cdn', 'account', 'app', 'docs', 'admin', 'info', 'store', 'portal', 'hosting', 'haste', 'blog']);
+const VALID_APPS = new Set(['www', 'api', 'cdn', 'account', 'app', 'docs', 'admin', 'info', 'store', 'portal', 'hosting', 'haste', 'blog', 'panel', 'translate']);
 const IGNORED_BRANCHES = new Set(['dictionary', 'community']);
 
 // Map each app to the top-level dictionary namespaces in packages/lib/src/dictionaries/*.json that it consumes
@@ -27,6 +27,8 @@ const APP_DICTIONARY_NAMESPACES = {
 	hosting: new Set(['hosting', 'account', 'lib', 'common', 'components', 'feedback']),
 	haste: new Set(['haste', 'common', 'components', 'feedback']),
 	blog: new Set(['blog', 'common', 'components', 'feedback']),
+	panel: new Set(['panel', 'account', 'lib', 'common', 'components', 'feedback']),
+	translate: new Set(['translate', 'account', 'lib', 'common', 'components', 'feedback']),
 };
 
 function detectAppName() {

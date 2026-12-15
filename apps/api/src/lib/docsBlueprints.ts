@@ -6,7 +6,7 @@ import { API_DOCS_BLUEPRINTS } from './docsBlueprintsApi';
 export interface RawDocBlueprint {
 	id: string;
 	slug: string;
-	category: 'api' | 'cdn' | 'websocket' | 'packages';
+	category: 'api' | 'cdn' | 'websocket' | 'packages' | 'translate';
 	categoryTitleKey: string;
 	sectionTitleKey: string;
 	titleKey?: string;
@@ -296,5 +296,50 @@ export const DOCS_BLUEPRINTS: RawDocBlueprint[] = [
 			{ label: 'NPM Registry', href: 'https://www.npmjs.com/package/@xernerx/extension-builder', external: true },
 		],
 		keywords: ['npm', 'package', 'extension', 'builder', 'extensionbuilder', 'lifecycle', 'defer', 'main', 'framework'],
+	},
+
+	// Translate API (`translate.xernerx.com/api`)
+	{
+		id: 'translate-overview',
+		slug: 'translate-overview',
+		category: 'translate',
+		categoryTitleKey: 'docs.translate.title',
+		sectionTitleKey: 'docs.api.common.nav.overviewAndAuth',
+		titleKey: 'docs.translate.title',
+		descKey: 'docs.translate.description',
+		docPath: '/translate#overview',
+		quickLinks: [
+			{ label: 'Translate API Documentation', href: 'https://docs.xernerx.com/translate#overview' },
+			{ label: 'Translate Workspace', href: 'https://translate.xernerx.com', vanity: 'translate.xernerx.com' },
+		],
+		keywords: ['translate', 'translation', 'libretranslate', 'neural', 'languages', 'token', 'premium', 'free'],
+	},
+	{
+		id: 'translate-languages',
+		slug: 'languages',
+		category: 'translate',
+		categoryTitleKey: 'docs.translate.title',
+		sectionTitleKey: 'docs.translate.nav.languagesAndTier',
+		titleKey: 'docs.translate.languages.title',
+		descKey: 'docs.translate.languages.description',
+		method: 'GET',
+		path: '/api',
+		docPath: '/translate#languages',
+		quickLinks: [{ label: 'Languages & Tier Status Reference', href: 'https://docs.xernerx.com/translate#languages' }],
+		keywords: ['translate', 'languages', 'tier', 'limits', 'quotas', 'get', '/api'],
+	},
+	{
+		id: 'translate-execute',
+		slug: 'translate',
+		category: 'translate',
+		categoryTitleKey: 'docs.translate.title',
+		sectionTitleKey: 'docs.translate.nav.translateText',
+		titleKey: 'docs.translate.execute.title',
+		descKey: 'docs.translate.execute.description',
+		method: 'POST',
+		path: '/api',
+		docPath: '/translate#translate',
+		quickLinks: [{ label: 'Translate Text & Batch Reference', href: 'https://docs.xernerx.com/translate#translate' }],
+		keywords: ['translate', 'post', '/api', 'batch', 'auto-detect', 'alternatives', 'html', 'libretranslate'],
 	},
 ];

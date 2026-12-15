@@ -18,7 +18,7 @@ import { useWindowControlsStyle } from './HeaderWindowControls';
 import NextTopLoader from 'nextjs-toploader';
 import { Sidebar } from './Sidebar';
 
-const PORT_APP_APPS = ['www', 'api', 'cdn', 'account', 'app', 'docs', 'admin', 'info', 'store', 'portal', 'hosting', 'haste', 'blog'];
+const PORT_APP_APPS = ['www', 'api', 'cdn', 'account', 'app', 'docs', 'admin', 'info', 'store', 'portal', 'hosting', 'haste', 'blog', '', 'panel', 'translate'];
 
 export function Page({ children }: { children: React.ReactNode }) {
 	const { device } = usePlatform();
@@ -56,7 +56,7 @@ export function Page({ children }: { children: React.ReactNode }) {
 		const isLocalHost = host === 'localhost' || host === '127.0.0.1' || /^(?:[0-9]{1,3}\.){3}[0-9]{1,3}$/.test(host);
 		let appPre = 'app';
 		if (isLocalHost && PORT_APP_APPS[portIdx]) appPre = PORT_APP_APPS[portIdx];
-		else PORT_APP_APPS.forEach((p) => host.startsWith(`${p}.`) && (appPre = p));
+		else PORT_APP_APPS.forEach((p) => p && host.startsWith(`${p}.`) && (appPre = p));
 
 		fetch(getEnvUrl(`https://api.xernerx.com/secure/announcements?activeOnly=true&app=${encodeURIComponent(appPre)}`), { credentials: 'include' })
 			.then((res) => (res.ok ? res.json() : []))

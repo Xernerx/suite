@@ -1,7 +1,7 @@
 /** @format */
 
 import React from 'react';
-import { BookOpen, Cloud, FileCode2, Gauge, Globe, Newspaper, Server, ShieldAlert, Terminal, UserCircle, Compass, Building2, LifeBuoy, Store } from 'lucide-react';
+import { BookOpen, Cloud, FileCode2, Gauge, Globe, Languages, Newspaper, Server, ShieldAlert, Terminal, UserCircle, Compass, Building2, LifeBuoy, Store } from 'lucide-react';
 
 export function BungieTricornIcon({ size = 24, strokeWidth = 2, className, ...props }: React.SVGProps<SVGSVGElement> & { size?: number | string; strokeWidth?: number | string }) {
 	return React.createElement(
@@ -41,6 +41,7 @@ export const navigation: NavigationItem[] = [
 	{ label: 'lib.navigation.items.dashboard', href: 'https://app.xernerx.com/dashboard', icon: Gauge, category: 'lib.navigation.categories.user' },
 	{ label: 'lib.navigation.items.account', href: 'https://account.xernerx.com', icon: UserCircle, category: 'lib.navigation.categories.user' },
 	{ label: 'lib.navigation.items.store', href: 'https://store.xernerx.com', icon: Store, category: 'lib.navigation.categories.user' },
+	{ label: 'lib.navigation.items.translate', href: 'https://translate.xernerx.com', icon: Languages, category: 'lib.navigation.categories.user' },
 
 	// Developer
 	{ label: 'lib.navigation.items.portal', href: 'https://portal.xernerx.com', icon: Building2, category: 'lib.navigation.categories.developer' },
@@ -57,10 +58,11 @@ export const navigation: NavigationItem[] = [
 	// Management
 	{ label: 'lib.navigation.items.admin', href: 'https://admin.xernerx.com', icon: ShieldAlert, category: 'lib.navigation.categories.management', adminOnly: true, requiredPermission: 'access' },
 	{ label: 'lib.navigation.items.hosting', href: 'https://hosting.xernerx.com', icon: Server, category: 'lib.navigation.categories.management', adminOnly: true, requiredPermission: 'hosting' },
+	{ label: 'lib.navigation.items.panel', href: 'https://panel.xernerx.com', icon: Server, category: 'lib.navigation.categories.management', adminOnly: true, requiredPermission: 'hosting' },
 ];
 
 export type HeaderSubdomainItem = {
-	id: 'app' | 'dashboard' | 'portal' | 'store' | 'account' | 'info' | 'docs' | 'cdn' | 'haste' | 'blog' | 'api' | 'www' | 'admin' | 'hosting';
+	id: 'app' | 'dashboard' | 'portal' | 'store' | 'account' | 'info' | 'docs' | 'cdn' | 'haste' | 'blog' | 'api' | 'www' | 'admin' | 'hosting' | 'panel' | 'translate';
 	label: string;
 	host: string;
 	href: string;
@@ -80,8 +82,10 @@ export const headerSubdomainsCatalog: HeaderSubdomainItem[] = [
 	{ id: 'docs', label: 'lib.navigation.items.docs', host: 'docs.xernerx.com', href: 'https://docs.xernerx.com', icon: BookOpen },
 	{ id: 'cdn', label: 'lib.navigation.items.cdn', host: 'cdn.xernerx.com', href: 'https://cdn.xernerx.com', icon: Cloud },
 	{ id: 'haste', label: 'lib.navigation.items.haste', host: 'haste.xernerx.com', href: 'https://haste.xernerx.com', icon: FileCode2 },
+	{ id: 'translate', label: 'lib.navigation.items.translate', host: 'translate.xernerx.com', href: 'https://translate.xernerx.com', icon: Languages },
 	{ id: 'api', label: 'lib.navigation.items.api', host: 'api.xernerx.com', href: 'https://api.xernerx.com', icon: Terminal },
 	{ id: 'www', label: 'lib.navigation.items.website', host: 'www.xernerx.com', href: 'https://www.xernerx.com', icon: Globe },
 	{ id: 'admin', label: 'lib.navigation.items.admin', host: 'admin.xernerx.com', href: 'https://admin.xernerx.com', icon: ShieldAlert, adminOnly: true, requiredPermission: 'access' },
 	{ id: 'hosting', label: 'lib.navigation.items.hosting', host: 'hosting.xernerx.com', href: 'https://hosting.xernerx.com', icon: Server, adminOnly: true, requiredPermission: 'hosting' },
+	{ id: 'panel', label: 'lib.navigation.items.panel', host: 'panel.xernerx.com', href: 'https://panel.xernerx.com', icon: Server, adminOnly: true, requiredPermission: 'hosting' },
 ];

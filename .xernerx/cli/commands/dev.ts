@@ -1,6 +1,7 @@
 /** @format */
 
 import fs from 'fs';
+import os from 'os';
 import path from 'path';
 import { execSync } from 'child_process';
 import { confirm, isCancel } from '@clack/prompts';
@@ -45,6 +46,34 @@ function getEagerAppSpecs(rootDir: string): ScopedProcessSpec[] {
 	}));
 }
 
+function syncCloudflaredIngress(domain: string) {
+	if (!domain || domain === 'localhost' || domain === '127.0.0.1' || /^(?:[0-9]{1,3}\.){3}[0-9]{1,3}$/.test(domain)) {
+		return;
+	}
+	const candidates = [path.join(os.homedir(), '.cloudflared', 'config.yml'), 'D:\\.cloudflared\\config.yml'];
+	for (const cfgPath of candidates) {
+		try {
+			if (!fs.existsSync(cfgPath)) continue;
+			let content = fs.readFileSync(cfgPath, 'utf8');
+			let modified = false;
+			for (const app of SUITE_APPS) {
+				const host = `${app.id}.dev.${domain}`;
+				if (!content.includes(`hostname: ${host}`)) {
+					const entry = `  - hostname: ${host}\n    service: http://localhost:${app.port}\n`;
+					if (content.includes('  - service: http_status:404')) {
+						content = content.replace('  - service: http_status:404', `${entry}  - service: http_status:404`);
+						modified = true;
+					}
+				}
+			}
+			if (modified) {
+				fs.writeFileSync(cfgPath, content, 'utf8');
+				terminal.log(`Synced missing Suite dev ingress hostnames into ${cfgPath}`);
+			}
+		} catch {}
+	}
+}
+
 function getTunnelSpec(): ScopedProcessSpec {
 	return {
 		scope: 'TUNNEL',
@@ -60,7 +89,7 @@ export default function registerDev(program: Command) {
 		.description('Start the development servers and conditionally run the tunnel')
 		.option('--only <type>', 'Run only a specific workspace type (apps, services, clients, mobile, tunnel)')
 		.option('--prepare-only', 'Run only the environment preparation step and exit')
-		.option('--eager', 'Start all 13 web apps immediately instead of waiting for URL requests')
+		.option('--eager', 'Start all 15 web apps immediately instead of waiting for URL requests')
 		.option('--idle-timeout <seconds>', 'Seconds of inactivity before spinning down an awake app (0 to disable)', '300')
 		.action(async (options) => {
 			const rootEnvPath = path.join(process.cwd(), '.env');
@@ -233,7 +262,7 @@ export default function registerDev(program: Command) {
 				if (type === 'apps') {
 					process.env.NEXT_PUBLIC_DOMAIN = currentDomain;
 					if (isLazy) {
-						terminal.log(`Starting On-Demand URL Listener for all 13 apps (idle spin-down: ${idleTimeoutSeconds > 0 ? `${idleTimeoutSeconds}s` : 'off'})...`);
+						terminal.log(`Starting On-Demand URL Listener for all 15 apps (idle spin-down: ${idleTimeoutSeconds > 0 ? `${idleTimeoutSeconds}s` : 'off'})...`);
 						await startLazyAppsSupervisor({
 							domain: currentDomain,
 							isCustomDomain: hasCustomDomain,
@@ -258,6 +287,7 @@ export default function registerDev(program: Command) {
 						child.on('exit', () => resolve());
 					});
 				} else if (type === 'tunnel') {
+					syncCloudflaredIngress(currentDomain);
 					runScopedProcesses([getTunnelSpec()]);
 				} else {
 					terminal.error(`Unknown --only type: ${type}`);
@@ -266,7 +296,7 @@ export default function registerDev(program: Command) {
 				process.env.NEXT_PUBLIC_DOMAIN = currentDomain;
 
 				if (isLazy) {
-					terminal.log(`Starting On-Demand URL Listener for apps (4000-4012) [idle spin-down: ${idleTimeoutSeconds > 0 ? `${idleTimeoutSeconds}s` : 'off'}]...`);
+					terminal.log(`Starting On-Demand URL Listener for apps (4000-4015) [idle spin-down: ${idleTimeoutSeconds > 0 ? `${idleTimeoutSeconds}s` : 'off'}]...`);
 					await startLazyAppsSupervisor({
 						domain: currentDomain,
 						isCustomDomain: hasCustomDomain,
@@ -275,6 +305,7 @@ export default function registerDev(program: Command) {
 
 					const specs: ScopedProcessSpec[] = [...getServiceSpecs(process.cwd()), ...getClientSpecs(process.cwd())];
 					if (hasCustomDomain) {
+						syncCloudflaredIngress(currentDomain);
 						terminal.log('Custom domain detected. Starting services, clients, and Cloudflare Tunnel...');
 						specs.push(getTunnelSpec());
 					} else {
@@ -285,6 +316,7 @@ export default function registerDev(program: Command) {
 				} else {
 					const specs: ScopedProcessSpec[] = [...getEagerAppSpecs(process.cwd()), ...getServiceSpecs(process.cwd()), ...getClientSpecs(process.cwd())];
 					if (hasCustomDomain) {
+						syncCloudflaredIngress(currentDomain);
 						terminal.log('Custom domain detected (--eager). Starting all apps, services, clients, and Cloudflare Tunnel...');
 						specs.push(getTunnelSpec());
 					} else {

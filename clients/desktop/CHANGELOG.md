@@ -2,6 +2,19 @@
 
 # @xernerx/desktop
 
+## 2.6.9
+
+### Patch Changes
+
+- ## Discord Sign-In Isolation & Translate Workspace Support
+  
+  Prevent local Discord Desktop clients from hijacking web OAuth callbacks and register the Translate workspace.
+  
+  ### Changed
+  
+  - **OAuth Callback Isolation**: Block embedded Discord OAuth pages from handing sign-in sessions off to local Discord RPC ports so Canary and Production logins always return to the matching environment.
+  - **Workspace Metadata**: Register the Translate subdomain in allowed Suite URLs and startup navigation helpers.
+
 ## 2.6.8
 
 ### Patch Changes

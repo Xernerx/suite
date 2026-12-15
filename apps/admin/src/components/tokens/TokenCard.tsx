@@ -3,13 +3,10 @@
 
 import React, { useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
-import { Button, Confirm, Input, Modal, Selector, Toggle } from '@xernerx/ui';
-import { Copy, Key, ScrollText, Settings2, Trash2 } from 'lucide-react';
+import { Copy, Key, Languages, Settings2 } from 'lucide-react';
 import { useDictionary, useToast } from '@xernerx/providers';
-import { Loading } from '@xernerx/feedback';
 import type { Token } from './types';
-import { BotProfilePreview } from './BotProfilePreview';
-import { AsyncUserMultiSelector } from './AsyncUserMultiSelector';
+import { EditTokenModal } from './EditTokenModal';
 
 interface TokenCardProps {
 	token: Token;
@@ -34,8 +31,9 @@ export function TokenCard({ token, getEnvUrl, onTokenDeleted, onTokenUpdated, on
 	const [status, setStatus] = useState<Token['status']>(token.status || 'active');
 	const [botId, setBotId] = useState('');
 	const [selectedOwners, setSelectedOwners] = useState<string[]>(token.owners || []);
-	const [secure, setSecure] = useState(false);
-	const [websocket, setWebsocket] = useState(false);
+	const [secure, setSecure] = useState(Boolean(token.permissions?.secure));
+	const [websocket, setWebsocket] = useState(Boolean(token.permissions?.websocket));
+	const [translate, setTranslate] = useState(Boolean(token.permissions?.translate));
 	const [ttlOption, setTtlOption] = useState<string>('never');
 	const [allowedIpsInput, setAllowedIpsInput] = useState('');
 
@@ -63,10 +61,11 @@ export function TokenCard({ token, getEnvUrl, onTokenDeleted, onTokenUpdated, on
 			ownersChanged ||
 			secure !== !!fullToken.permissions?.secure ||
 			websocket !== !!fullToken.permissions?.websocket ||
+			translate !== !!fullToken.permissions?.translate ||
 			ttlOption !== initialTtl ||
 			normalizedIps !== originalIps
 		);
-	}, [fullToken, name, status, botId, selectedOwners, secure, websocket, ttlOption, allowedIpsInput]);
+	}, [fullToken, name, status, botId, selectedOwners, secure, websocket, translate, ttlOption, allowedIpsInput]);
 
 	const handleToggleExpand = async () => {
 		setIsModalOpen(true);
@@ -85,6 +84,7 @@ export function TokenCard({ token, getEnvUrl, onTokenDeleted, onTokenUpdated, on
 					setSelectedOwners(data.owners || []);
 					setSecure(!!data.permissions?.secure);
 					setWebsocket(!!data.permissions?.websocket);
+					setTranslate(!!data.permissions?.translate);
 					setTtlOption(data.expiresAt ? 'keep' : 'never');
 					setAllowedIpsInput(Array.isArray(data.allowedIps) ? data.allowedIps.join(', ') : '');
 				}
@@ -116,6 +116,7 @@ export function TokenCard({ token, getEnvUrl, onTokenDeleted, onTokenUpdated, on
 				permissions: {
 					secure,
 					websocket,
+					translate,
 				},
 			};
 			const res = await fetch(getEnvUrl(`https://api.xernerx.com/secure/tokens/${token.id}`), {
@@ -139,6 +140,7 @@ export function TokenCard({ token, getEnvUrl, onTokenDeleted, onTokenUpdated, on
 					permissions: {
 						secure,
 						websocket,
+						translate,
 					},
 				};
 				setFullToken(manuallyUpdatedToken);
@@ -200,22 +202,15 @@ export function TokenCard({ token, getEnvUrl, onTokenDeleted, onTokenUpdated, on
 		pending: 'bg-(--accent-orange)/10 text-(--accent-orange)',
 	};
 
+	const hasTranslatePerm = Boolean((fullToken ?? token).permissions?.translate);
+
 	return (
 		<>
 			<motion.div
 				layout
-				initial={{
-					opacity: 0,
-					y: 10,
-				}}
-				animate={{
-					opacity: 1,
-					y: 0,
-				}}
-				exit={{
-					opacity: 0,
-					scale: 0.95,
-				}}
+				initial={{ opacity: 0, y: 10 }}
+				animate={{ opacity: 1, y: 0 }}
+				exit={{ opacity: 0, scale: 0.95 }}
 				onClick={handleToggleExpand}
 				className="flex items-center justify-between rounded-3xl border border-(--border)/10 bg-(--foreground)/30 backdrop-blur-md shadow-sm overflow-hidden transition-all duration-300 cursor-pointer hover:shadow-xl hover:-translate-y-1 hover:border-(--accent)/30 group relative"
 				style={{
@@ -224,21 +219,22 @@ export function TokenCard({ token, getEnvUrl, onTokenDeleted, onTokenUpdated, on
 			>
 				<div className="absolute inset-0 bg-gradient-to-br from-transparent to-(--border)/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
 
-				<div
-					className="flex items-center relative z-10"
-					style={{
-						gap: 'calc(var(--ui-gap) * 0.75)',
-					}}
-				>
+				<div className="flex items-center relative z-10" style={{ gap: 'calc(var(--ui-gap) * 0.75)' }}>
 					<div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-(--accent)/10 shrink-0 text-(--accent) shadow-inner transition-colors duration-300 group-hover:bg-(--accent)/20">
 						<Key size={24} />
 					</div>
 					<div className="flex flex-col overflow-hidden">
 						<h2 className="font-bold text-base text-(--text) truncate group-hover:text-(--accent) transition-colors">{token.name || t('admin.tokens.empty.title')}</h2>
-						<div className="flex items-center gap-2 mt-0.5">
+						<div className="flex flex-wrap items-center gap-1.5 mt-0.5">
 							<span className={`text-xs px-2 py-0.5 rounded-full font-medium capitalize ${statusColors[token.status] || statusColors.active}`}>
 								{t(`admin.tokens.statusOptions.${token.status}`)}
 							</span>
+							{hasTranslatePerm && (
+								<span className="inline-flex items-center gap-1 text-[11px] px-2 py-0.5 rounded-full font-semibold bg-(--accent)/15 text-(--accent) border border-(--accent)/30">
+									<Languages size={11} />
+									<span>{t('account.tokens.translateBadge')}</span>
+								</span>
+							)}
 						</div>
 						<button
 							type="button"
@@ -266,221 +262,39 @@ export function TokenCard({ token, getEnvUrl, onTokenDeleted, onTokenUpdated, on
 				</div>
 			</motion.div>
 
-			<Modal
-				open={isModalOpen}
-				onOpenChange={setIsModalOpen}
-				title={t('admin.tokens.manage.modalTitle')}
-				description={t('admin.tokens.manage.description', { name: token.name || t('admin.tokens.empty.title') })}
-				maxWidth="max-w-2xl"
-			>
-				<div
-					className="flex flex-col overflow-visible"
-					style={{
-						padding: 'var(--ui-gap)',
-						gap: 'var(--ui-gap)',
-					}}
-				>
-					{loadingDetails ? (
-						<div className="flex justify-center py-6">
-							<Loading variant="small" />
-						</div>
-					) : (
-						<form
-							onSubmit={handleUpdate}
-							className="flex flex-col overflow-visible"
-							style={{
-								gap: 'calc(var(--ui-gap) * 1.5)',
-							}}
-						>
-							<div
-								className="grid grid-cols-1 md:grid-cols-2"
-								style={{
-									gap: 'var(--ui-gap)',
-								}}
-							>
-								<div
-									className="flex flex-col"
-									style={{
-										gap: 'calc(var(--ui-gap) * 0.4)',
-									}}
-								>
-									<label className="block text-xs font-medium text-(--text)">{t('admin.tokens.manage.nameLabel')}</label>
-									<Input type="text" value={name} onChange={(e) => setName(e.target.value)} required />
-								</div>
-
-								<div
-									className="flex flex-col"
-									style={{
-										gap: 'calc(var(--ui-gap) * 0.4)',
-									}}
-								>
-									<label className="block text-xs font-medium text-(--text)">{t('admin.tokens.edit.status')}</label>
-									<Selector
-										value={status}
-										options={[
-											{
-												label: t('admin.tokens.statusOptions.active'),
-												value: 'active',
-											},
-											{
-												label: t('admin.tokens.statusOptions.inactive'),
-												value: 'inactive',
-											},
-											{
-												label: t('admin.tokens.statusOptions.suspended'),
-												value: 'suspended',
-											},
-											{
-												label: t('admin.tokens.statusOptions.pending'),
-												value: 'pending',
-											},
-										]}
-										onChange={(val: string) => setStatus(val as Token['status'])}
-									/>
-								</div>
-							</div>
-
-							<div
-								className="grid grid-cols-1 md:grid-cols-2"
-								style={{
-									gap: 'var(--ui-gap)',
-								}}
-							>
-								<div
-									className="flex flex-col"
-									style={{
-										gap: 'calc(var(--ui-gap) * 0.4)',
-									}}
-								>
-									<label className="block text-xs font-medium text-(--text)">{t('admin.tokens.edit.botId')}</label>
-									<div className="flex flex-col gap-2 w-full">
-										{botId && botId.length >= 15 && (
-											<div className="flex flex-wrap gap-2">
-												<BotProfilePreview botId={botId} getEnvUrl={getEnvUrl} onClear={() => setBotId('')} />
-											</div>
-										)}
-										<div className="relative w-full">
-											<Input type="text" value={botId} onChange={(e) => setBotId(e.target.value)} placeholder={t('admin.tokens.edit.botIdPlaceholder')} />
-										</div>
-									</div>
-								</div>
-
-								<div
-									className="flex flex-col overflow-visible"
-									style={{
-										gap: 'calc(var(--ui-gap) * 0.4)',
-									}}
-								>
-									<label className="block text-xs font-medium text-(--text)">{t('admin.tokens.manage.ownersLabel')}</label>
-									<AsyncUserMultiSelector values={selectedOwners} onChange={setSelectedOwners} getEnvUrl={getEnvUrl} />
-								</div>
-							</div>
-
-							<div className="grid grid-cols-1 md:grid-cols-2" style={{ gap: 'var(--ui-gap)' }}>
-								<div className="flex flex-col" style={{ gap: 'calc(var(--ui-gap) * 0.4)' }}>
-									<label className="block text-xs font-medium text-(--text)">{t('account.tokens.ttl.label')}</label>
-									<Selector
-										value={ttlOption}
-										onChange={setTtlOption}
-										options={[
-											...(fullToken?.expiresAt
-												? [
-														{
-															value: 'keep',
-															label: t('account.tokens.ttl.keepCurrent', {
-																date: new Date(fullToken.expiresAt).toLocaleDateString(),
-															}),
-														},
-													]
-												: []),
-											{ value: 'never', label: t('account.tokens.ttl.never') },
-											{ value: '7', label: t('account.tokens.ttl.days7') },
-											{ value: '30', label: t('account.tokens.ttl.days30') },
-											{ value: '90', label: t('account.tokens.ttl.days90') },
-											{ value: '365', label: t('account.tokens.ttl.days365') },
-										]}
-									/>
-								</div>
-
-								<div className="flex flex-col" style={{ gap: 'calc(var(--ui-gap) * 0.4)' }}>
-									<label className="block text-xs font-medium text-(--text)">{t('account.tokens.allowedIps.label')}</label>
-									<Input type="text" value={allowedIpsInput} onChange={(e) => setAllowedIpsInput(e.target.value)} placeholder={t('account.tokens.allowedIps.placeholder')} />
-								</div>
-							</div>
-
-							<div className="flex items-center justify-between p-3 rounded-2xl border border-(--border)/10 bg-(--background)/50 backdrop-blur-md shadow-sm">
-								<div className="flex flex-col">
-									<span className="text-xs font-medium text-(--text)">{t('admin.tokens.edit.secure')}</span>
-									<span className="text-[11px] text-(--text-muted)">{t('admin.tokens.edit.allowFetching')}</span>
-								</div>
-								<Toggle checked={secure} onChange={(e) => setSecure(e.target.checked)} size="sm" />
-							</div>
-
-							<div className="flex items-center justify-between p-3 rounded-2xl border border-(--border)/10 bg-(--background)/50 backdrop-blur-md shadow-sm">
-								<div className="flex flex-col">
-									<span className="text-xs font-medium text-(--text)">{t('admin.tokens.edit.websocket')}</span>
-									<span className="text-[11px] text-(--text-muted)">{t('admin.tokens.edit.websocketDescription')}</span>
-								</div>
-								<Toggle checked={websocket} onChange={(e) => setWebsocket(e.target.checked)} size="sm" />
-							</div>
-
-							<div className="flex items-center justify-between pt-4 border-t border-(--border)/10 mt-auto">
-								<div className="flex flex-wrap items-center gap-2">
-									<button
-										type="button"
-										onClick={() => setConfirmDeleteOpen(true)}
-										className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-(--accent-red)/10 hover:bg-(--accent-red)/20 text-(--accent-red) text-xs font-medium transition-colors"
-									>
-										<Trash2 size={14} />
-										{t('admin.tokens.manage.revokeTitle')}
-									</button>
-									<button
-										type="button"
-										onClick={() => {
-											navigator.clipboard.writeText(token.id);
-											toast({
-												title: t('admin.tokens.tokenIdCopied'),
-												type: 'success',
-											});
-										}}
-										className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-(--background)/50 hover:bg-(--border)/10 text-(--text-muted) text-xs font-mono font-medium transition-colors"
-									>
-										<Copy size={12} />
-										{(token.id || '').substring(0, 8)}...
-									</button>
-									{onViewAuditLogs && (
-										<button
-											type="button"
-											onClick={() => {
-												setIsModalOpen(false);
-												onViewAuditLogs(token.id);
-											}}
-											className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-(--background)/50 hover:bg-(--border)/10 text-(--text-muted) hover:text-(--accent) text-xs font-medium transition-colors"
-										>
-											<ScrollText size={13} />
-											{t('admin.users.viewAuditHistory')}
-										</button>
-									)}
-								</div>
-								<Button type="submit" disabled={saving || !isDirty}>
-									{saving ? t('admin.roles.saving') : t('admin.tokens.manage.saveButton')}
-								</Button>
-							</div>
-						</form>
-					)}
-				</div>
-			</Modal>
-
-			<Confirm
-				open={confirmDeleteOpen}
-				onOpenChange={setConfirmDeleteOpen}
-				title={t('admin.tokens.manage.revokeTitle')}
-				description={t('admin.tokens.manage.deleteConfirm')}
-				confirmKeyword={token.name || token.id}
-				confirmText={t('admin.roles.confirmDelete')}
-				cancelText={t('admin.roles.cancel')}
-				onConfirm={handleDelete}
-				loading={deleting}
+			<EditTokenModal
+				token={token}
+				fullToken={fullToken}
+				isModalOpen={isModalOpen}
+				setIsModalOpen={setIsModalOpen}
+				loadingDetails={loadingDetails}
+				saving={saving}
+				isDirty={isDirty}
+				name={name}
+				setName={setName}
+				status={status}
+				setStatus={setStatus}
+				botId={botId}
+				setBotId={setBotId}
+				selectedOwners={selectedOwners}
+				setSelectedOwners={setSelectedOwners}
+				ttlOption={ttlOption}
+				setTtlOption={setTtlOption}
+				allowedIpsInput={allowedIpsInput}
+				setAllowedIpsInput={setAllowedIpsInput}
+				secure={secure}
+				setSecure={setSecure}
+				websocket={websocket}
+				setWebsocket={setWebsocket}
+				translate={translate}
+				setTranslate={setTranslate}
+				confirmDeleteOpen={confirmDeleteOpen}
+				setConfirmDeleteOpen={setConfirmDeleteOpen}
+				deleting={deleting}
+				getEnvUrl={getEnvUrl}
+				onSubmit={handleUpdate}
+				onDelete={handleDelete}
+				onViewAuditLogs={onViewAuditLogs}
 			/>
 		</>
 	);

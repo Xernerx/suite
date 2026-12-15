@@ -14,7 +14,7 @@ export default function DocsHome() {
 	const { t } = useDictionary();
 	const { hide } = useSidebar();
 	const router = useRouter();
-	const { isAdmin, hasWebsocket } = useDocsAccess();
+	const { isAdmin, hasWebsocket, hasTranslate } = useDocsAccess();
 	const [searchQuery, setSearchQuery] = useState('');
 	const [selectedIndex, setSelectedIndex] = useState(0);
 
@@ -26,10 +26,11 @@ export default function DocsHome() {
 		() =>
 			categories.filter((c) => {
 				if (c.href === '/websocket') return hasWebsocket;
+				if (c.href === '/translate') return hasTranslate;
 				if (c.href === '/cdn') return isAdmin;
 				return true;
 			}),
-		[hasWebsocket, isAdmin]
+		[hasWebsocket, hasTranslate, isAdmin]
 	);
 
 	const filteredTopics = useMemo(() => {
@@ -38,6 +39,7 @@ export default function DocsHome() {
 		return searchTopics
 			.filter((item) => {
 				if (item.href.startsWith('/websocket') && !hasWebsocket) return false;
+				if (item.href.startsWith('/translate') && !hasTranslate) return false;
 				if (item.href.startsWith('/cdn') && !isAdmin) return false;
 				const title = t(item.titleKey).toLowerCase();
 				const desc = t(item.descKey).toLowerCase();
@@ -45,7 +47,7 @@ export default function DocsHome() {
 				return title.includes(q) || desc.includes(q) || category.includes(q) || item.keywords.includes(q) || item.href.toLowerCase().includes(q);
 			})
 			.slice(0, 8);
-	}, [searchQuery, t, hasWebsocket]);
+	}, [searchQuery, t, hasWebsocket, hasTranslate, isAdmin]);
 
 	useEffect(() => {
 		setSelectedIndex(0);

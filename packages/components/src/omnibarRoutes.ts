@@ -26,6 +26,13 @@ export const SUBDOMAIN_ROUTES: Record<string, { path: string; label: string }[]>
 		{ path: '/', label: 'Infrastructure & Node Console' },
 		{ path: '/errors', label: 'Service & Bot Error Logs' },
 	],
+	panel: [
+		{ path: '/', label: 'Control Plane Overview' },
+		{ path: '/projects', label: 'Hosted Projects & Containers' },
+		{ path: '/servers', label: 'Server Fleet & Nodes' },
+		{ path: '/repositories', label: 'GitHub Token & Repositories' },
+		{ path: '/ssh-keys', label: 'Staff SSH Keys' },
+	],
 	portal: [
 		{ path: '/', label: 'Developer Portal Studio' },
 		{ path: '/?org=personal', label: 'Personal Developer Workspace' },
@@ -61,6 +68,7 @@ export const SUBDOMAIN_ROUTES: Record<string, { path: string; label: string }[]>
 		{ path: '/', label: 'New Code Paste' },
 		{ path: '/?view=mine', label: 'My Saved Pastes' },
 	],
+	translate: [{ path: '/', label: 'Xernerx Translate Workspace' }],
 	blog: [
 		{ path: '/', label: 'Blog Home & Latest Articles' },
 		{ path: '/platform-and-bot-security-architecture', label: 'Platform & Bot Security Architecture' },

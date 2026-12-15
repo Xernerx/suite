@@ -2,6 +2,26 @@
 
 # @xernerx/components
 
+## 0.21.0
+
+### Minor Changes
+
+- ## Translate Omnibar Routing & Shared Token Permission Types
+  
+  Wire the Translate workspace into shared shell navigation and extend shared token interfaces.
+  
+  ### Changed
+  
+  - **Shell Navigation & Token Types**: Add `translate` to Header, Omnibar, and Page shell routing and include `permissions.translate` on shared token TypeScript definitions.
+
+### Patch Changes
+
+- Updated dependencies
+  - @xernerx/lib@1.31.0
+  - @xernerx/providers@0.26.0
+  - @xernerx/ui@0.11.0
+  - @xernerx/feedback@0.7.5
+
 ## 0.20.1
 
 ### Patch Changes

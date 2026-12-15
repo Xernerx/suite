@@ -2,6 +2,23 @@
 
 # @xernerx/ui
 
+## 0.11.0
+
+### Minor Changes
+
+- ## Grouped Selector Sections & Deduplicated Search
+  
+  Support grouped option headers such as pinned recent items inside Selector dropdowns.
+  
+  ### Added
+  
+  - **Grouped Selector Options**: Render optional section headers inside `<Selector />` menus and automatically deduplicate pinned items while filtering via search.
+
+### Patch Changes
+
+- Updated dependencies
+  - @xernerx/providers@0.26.0
+
 ## 0.10.4
 
 ### Patch Changes

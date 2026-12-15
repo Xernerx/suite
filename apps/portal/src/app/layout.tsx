@@ -7,7 +7,7 @@ import { Locale, dictionary, getThemeLayoutProps } from '@xernerx/lib/server';
 import { AppLayout } from '@xernerx/components';
 import type { Metadata, Viewport } from 'next';
 import { SessionProvider, PermissionProvider } from '@xernerx/providers';
-import { auth } from '@xernerx/lib';
+import { auth, resolveSuiteEnvironment } from '@xernerx/lib';
 import { getServerSession } from 'next-auth';
 import { cookies, headers } from 'next/headers';
 import { redirect } from 'next/navigation';
@@ -103,12 +103,7 @@ export default async function RootLayout({
 		redirect(`${url}?redirect=${encodeURIComponent(returnTo)}`);
 	}
 
-	const initialEnv: 'dev' | 'canary' | 'public' =
-		host.includes('.dev.') || host.includes('localhost') || process.env.ENVIRONMENT?.toLowerCase() === 'development'
-			? 'dev'
-			: host.includes('.canary.') || process.env.ENVIRONMENT?.toLowerCase() === 'canary'
-				? 'canary'
-				: 'public';
+	const initialEnv = resolveSuiteEnvironment(headersList.get('x-forwarded-host') || host);
 
 	const cookieStore = await cookies();
 	const locale = cookieStore.get('NEXT_LOCALE')?.value || headersList.get('x-locale') || 'en';

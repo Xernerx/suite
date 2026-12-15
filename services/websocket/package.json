@@ -1,6 +1,6 @@
 {
 	"name": "websocket",
-	"version": "1.9.3",
+	"version": "1.9.4",
 	"description": "Xernerx Websocket",
 	"main": "dist/main.js",
 	"type": "module",

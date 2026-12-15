@@ -7,7 +7,7 @@ import { Locale, dictionary, getThemeLayoutProps } from '@xernerx/lib/server';
 import { AppLayout } from '@xernerx/components';
 import type { Metadata, Viewport } from 'next';
 import { SessionProvider } from '@xernerx/providers';
-import { auth } from '@xernerx/lib';
+import { auth, resolveSuiteEnvironment } from '@xernerx/lib';
 import { cookies, headers } from 'next/headers';
 import { getServerSession } from 'next-auth';
 
@@ -90,16 +90,7 @@ export default async function RootLayout({
 	const session = await getServerSession(auth);
 
 	const headersList = await headers();
-	const host = (headersList.get('x-forwarded-host') || headersList.get('host') || '').split(',')[0].trim().toLowerCase();
-	const initialEnv: 'dev' | 'canary' | 'public' = host.includes('.canary.')
-		? 'canary'
-		: host.includes('.dev.') || host.includes('localhost') || host.includes('127.0.0.1')
-			? 'dev'
-			: !host && process.env.ENVIRONMENT?.toLowerCase() === 'canary'
-				? 'canary'
-				: !host && process.env.ENVIRONMENT?.toLowerCase() === 'development'
-					? 'dev'
-					: 'public';
+	const initialEnv = resolveSuiteEnvironment(headersList.get('x-forwarded-host') || headersList.get('host'));
 
 	const cookieStore = await cookies();
 	const locale = cookieStore.get('NEXT_LOCALE')?.value || 'en';

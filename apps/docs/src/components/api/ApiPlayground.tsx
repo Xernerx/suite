@@ -7,13 +7,13 @@ import { Button, Input, Selector, CodeBlock } from '@xernerx/ui';
 import { Play, Terminal, Activity, Copy, Check, Clock, Trash2 } from 'lucide-react';
 
 const PRESET_PATHS: Record<string, string[]> = {
-	v1: ['/api/version', '/v1/leaderboard', '/v1/status/badge.svg', '/v1/bots/1059956767103668244/profile', '/v1/bots/1059956767103668244/stats', '/v1/bots/1059956767103668244/commands'],
+	v1: ['/api/version', '/v1/leaderboard', '/v1/status/badge.svg', '/v1/bots/1484880634844287138/profile', '/v1/bots/1484880634844287138/stats', '/v1/bots/1484880634844287138/commands'],
 	core: [
 		'/core/faq/categories',
 		'/core/faq/bots/registration',
-		'/core/bots/1059956767103668244',
+		'/core/bots/1484880634844287138',
 		'/core/users/482513687417061376',
-		'/core/guilds/1059955754800001054/discord/channels',
+		'/core/guilds/687429190165069838/discord/channels',
 		'/info/roadmap',
 		'/info/issues',
 		'/info/suggestions',
@@ -128,7 +128,7 @@ export function ApiPlayground({ version, initialMethod, initialPath }: { version
 			const res = await fetch(targetUrl, {
 				method,
 				headers,
-				credentials: 'include',
+				credentials: cleanPath.startsWith('/secure') && !token.trim() ? 'include' : 'omit',
 				body: method !== 'GET' && method !== 'DELETE' && body.trim() ? body : undefined,
 			});
 

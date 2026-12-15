@@ -55,14 +55,14 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
 		}
 
 		if (!caller.authorized) {
-			body.permissions = { secure: false, websocket: false };
+			body.permissions = { secure: false, websocket: false, translate: false };
 			if (!body.botId) {
 				body.status = 'pending';
 			}
 		}
 
 		// Enforce 1 free Bot / API Token slot (+ extraBotSlots from Credit Store, or Unlimited with Developer Pro / Ultra / Staff)
-		const isAdminCreation = caller.authorized && (userId === 'admin' || Boolean(body.permissions?.secure) || Boolean(body.permissions?.websocket));
+		const isAdminCreation = caller.authorized && (userId === 'admin' || Boolean(body.permissions?.secure) || Boolean(body.permissions?.websocket) || Boolean(body.permissions?.translate));
 		if (!isAdminCreation) {
 			const SubscriptionModel = (db.models.users as any).Subscription;
 			const CreditModel = (db.models.users as any).Credit;
@@ -204,7 +204,8 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
 		if (!caller.authorized) {
 			delete cleanBody.permissions;
 			delete cleanBody.botId;
-			if (cleanBody.status === 'active' && !existingToken.botId) {
+			const hasElevatedPerm = Boolean(existingToken.permissions?.secure || existingToken.permissions?.websocket || existingToken.permissions?.translate);
+			if (cleanBody.status === 'active' && !existingToken.botId && !hasElevatedPerm) {
 				cleanBody.status = 'pending';
 			}
 		}

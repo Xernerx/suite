@@ -2,6 +2,32 @@
 
 # api
 
+## 0.39.0
+
+### Minor Changes
+
+- ## Translate Token Permissions, Panel Control Plane & CORS Trust
+  
+  Add admin-governed Translate API token permissions, panel management endpoints, and trusted origin support for the Translate workspace.
+  
+  ### Added
+  
+  - **Admin-Governed Translate Token Permission**: Enforce staff-only assignment for the `translate` API token capability on `/secure/tokens/[id]` while keeping unbound service tokens active across validation and token listing routes.
+  - **Panel Control Plane Endpoints**: Add staff server node, SSH key, GitHub repository, and container management routes under `/secure/panel/*`.
+  
+  ### Changed
+  
+  - **Suite Subdomain & Version Registry**: Register `translate` across trusted CORS origins, suite version aggregators, changelog RSS feeds, and documentation catalog blueprints.
+
+### Patch Changes
+
+- Updated dependencies
+  - @xernerx/components@0.21.0
+  - @xernerx/lib@1.31.0
+  - @xernerx/providers@0.26.0
+  - @xernerx/ui@0.11.0
+  - @xernerx/feedback@0.7.5
+
 ## 0.38.5
 
 ### Patch Changes
