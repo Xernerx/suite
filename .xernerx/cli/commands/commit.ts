@@ -202,7 +202,7 @@ export default function registerCommit(program: Command) {
 		.description('Format, build, and create a changeset')
 		.action(async () => {
 			pruneUpdatedLocaleKeys();
-			runSync('npx prettier --write .');
+			runSync('pnpm exec prettier --write .');
 
 			if (process.stdin.isTTY) {
 				try {
@@ -337,7 +337,7 @@ export default function registerCommit(program: Command) {
 			}
 
 			if (!process.stdin.isTTY) {
-				runSync('npx @changesets/cli status');
+				runSync('pnpm exec changeset status');
 				return;
 			}
 
@@ -350,7 +350,7 @@ export default function registerCommit(program: Command) {
 					],
 				});
 				if (isCancel(action) || action === 'keep') {
-					runSync('npx @changesets/cli status');
+					runSync('pnpm exec changeset status');
 					return;
 				}
 			}
@@ -476,6 +476,6 @@ export default function registerCommit(program: Command) {
 				commitLog.log(`✔ Created dedicated changeset .changeset/${fileName} for ${pkgName} (${bumpType})`);
 			}
 
-			runSync('npx @changesets/cli status');
+			runSync('pnpm exec changeset status');
 		});
 }

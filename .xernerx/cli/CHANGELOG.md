@@ -2,6 +2,18 @@
 
 # @xernerx/cli
 
+## 2.9.4
+
+### Patch Changes
+
+- ## Replace `npx` Invocations with `pnpm exec`
+  
+  Switched internal CLI subprocesses (`prettier`, `changeset`, and `next dev`) from `npx` to `pnpm exec` to enforce strict `pnpm` usage and avoid Windows shim resolution errors in workspace paths containing spaces.
+  
+  ### Changed
+  
+  - CLI Commands & Lazy Proxy: Replaced `npx` with `pnpm exec` in `commit.ts`, `ship.ts`, and `lazyProxy.ts`.
+
 ## 2.9.3
 
 ### Patch Changes

@@ -682,6 +682,75 @@
 			}
 		}
 	],
+	"apps": [
+		{
+			"id": "pulse",
+			"name": "Xernerx Pulse",
+			"slogan": "Wake • Monitor • Control",
+			"primaryColorKey": "purple",
+			"primaryHex": "#8b7cf6",
+			"primaryRgb": "rgb(139, 124, 246)",
+			"description": "Local-first Wake-on-LAN, interactive multi-site device mesh, and cross-platform remote power orchestration platform across Desktop (Electron), Mobile (Expo), Cloud Web (Next.js), WebSocket Relay, and Headless Linux/Windows bridges.",
+			"url": "https://pulse.xernerx.com",
+			"repository": "https://github.com/Xernerx/pulse",
+			"palette": [
+				{
+					"key": "pulse-purple",
+					"name": "Pulse Xerple (Primary Accent)",
+					"xernerxColor": "purple",
+					"hex": "#8b7cf6",
+					"role": "Neon Power Ring, Waveform Glow & Primary CTA Accent",
+					"rgb": "rgb(139, 124, 246)"
+				},
+				{
+					"key": "pulse-lavender",
+					"name": "Electric Lavender",
+					"xernerxColor": "lavender",
+					"hex": "#c4b5fd",
+					"role": "Inner Waveform Highlight, Hover Halos & Mesh Pulses",
+					"rgb": "rgb(196, 181, 253)"
+				},
+				{
+					"key": "pulse-signal",
+					"name": "Pulse Signal White",
+					"xernerxColor": "white",
+					"hex": "#f5f3ff",
+					"role": "Core Heartbeat Waveform Stroke & Wordmark Typography",
+					"rgb": "rgb(245, 243, 255)"
+				},
+				{
+					"key": "pulse-emerald",
+					"name": "Live Bridge Emerald",
+					"xernerxColor": "emerald",
+					"hex": "#10b981",
+					"role": "Online Device Status, Active WOL Bridge & Live Mesh Edges",
+					"rgb": "rgb(16, 185, 129)"
+				},
+				{
+					"key": "pulse-obsidian",
+					"name": "Obsidian Canvas",
+					"xernerxColor": "black",
+					"hex": "#09090b",
+					"role": "Deep Glassmorphic Dark App & Banner Background",
+					"rgb": "rgb(9, 9, 11)"
+				}
+			],
+			"assets": {
+				"icon": {
+					"svg": "https://pulse.xernerx.com/brand/icon.svg",
+					"png": "https://pulse.xernerx.com/brand/icon.png",
+					"ico": "https://pulse.xernerx.com/brand/icon.ico"
+				},
+				"logo": {
+					"svg": "https://pulse.xernerx.com/brand/logo.svg",
+					"png": "https://pulse.xernerx.com/brand/logo.png"
+				},
+				"banner": {
+					"png": "https://pulse.xernerx.com/brand/banner.png"
+				}
+			}
+		}
+	],
 	"bots": [
 		{
 			"id": "virtue",
@@ -923,11 +992,11 @@
 			"id": "metamorphosis",
 			"name": "Metamorphosis",
 			"botId": "881678826906730547",
-			"slogan": "Dynamic Voice Channels & Community Automation",
+			"slogan": "Real-Time Multilingual Discord Translation",
 			"primaryColorKey": "sky",
 			"primaryHex": "#199fd9",
 			"primaryRgb": "rgb(25, 159, 217)",
-			"description": "Dynamic temporary voice channels, automated room management, and community utility Discord bot by Xernerx Studios.",
+			"description": "Real-time multilingual Discord translation bot supporting on-demand translation, Bridge Channels, and ephemeral in-memory text processing across 200+ languages.",
 			"url": "https://app.xernerx.com/bots/metamorphosis",
 			"palette": [
 				{

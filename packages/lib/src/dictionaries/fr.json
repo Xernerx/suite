@@ -128,12 +128,8 @@
 				},
 				"dataCollected": {
 					"title": "2. Informations que nous collectons",
-					"account": {
-						"title": "Informations du compte :"
-					},
 					"usage": {
-						"title": "Données d'utilisation :",
-						"desc": "Journaux, interactions système et paramètres de configuration."
+						"title": "Données d'utilisation :"
 					}
 				},
 				"legalBasis": {
@@ -142,35 +138,24 @@
 				"usage": {
 					"title": "4. Comment nous utilisons les informations"
 				},
-				"sharing": {
-					"title": "6. Partage des données"
-				},
 				"retention": {
 					"title": "7. Conservation des données"
 				},
 				"security": {
 					"title": "8. Sécurité des données"
 				},
-				"rights": {
-					"title": "9. Vos droits"
-				},
 				"cookies": {
-					"title": "10. Cookies et suivi",
-					"content": "Nous pouvons utiliser des cookies ou des technologies similaires pour améliorer les performances du service et les analyses. Pour plus de détails, consultez notre ",
 					"linkText": "Politique relative aux cookies",
 					"contentSuffix": "."
 				},
 				"international": {
-					"title": "11. Transferts internationaux",
-					"content": "Si des données sont transférées en dehors de votre juridiction, des garanties appropriées sont mises en œuvre pour assurer la conformité légale."
+					"title": "11. Transferts internationaux"
 				},
 				"changes": {
-					"title": "13. Modifications de cette politique",
-					"content": "Nous pouvons mettre à jour cette Politique de confidentialité périodiquement. L'utilisation continue des services indique l'acceptation de la version révisée."
+					"title": "13. Modifications de cette politique"
 				},
 				"contact": {
-					"title": "14. Contact",
-					"prefix": "Pour toute question relative à la confidentialité, contactez"
+					"title": "14. Contact"
 				}
 			}
 		},

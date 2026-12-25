@@ -2,6 +2,13 @@
 
 # bot
 
+## 2.4.10
+
+### Patch Changes
+
+- Updated dependencies
+  - @xernerx/lib@1.33.0
+
 ## 2.4.9
 
 ### Patch Changes

@@ -2,6 +2,21 @@
 
 # @xernerx/providers
 
+## 0.26.2
+
+### Patch Changes
+
+- ## Bump Cookie Policy Version & License v1.2 Metadata
+  
+  Updated cookie consent version gating and command palette license metadata for the 25 December 2026 legal update.
+  
+  ### Changed
+  
+  - CookieProvider: Bumped `COOKIES_VERSION` to `2026-12-25T00:00:00Z`.
+  - Command Palette: Updated `/license` catalog subtitle to Xernerx Proprietary & SaaS License v1.2.
+- Updated dependencies
+  - @xernerx/lib@1.33.0
+
 ## 0.26.1
 
 ### Patch Changes

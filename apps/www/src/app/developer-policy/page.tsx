@@ -83,6 +83,9 @@ export default function DeveloperPolicyPage() {
 						<PolicySubsection code="3.3" id="credentials-3-3" title={t('www.developerPolicy.sections.credentials.items.incidentReporting.title')}>
 							{t('www.developerPolicy.sections.credentials.items.incidentReporting.desc')}
 						</PolicySubsection>
+						<PolicySubsection code="3.4" id="credentials-3-4" title={t('www.developerPolicy.sections.credentials.items.sourceHygiene.title')}>
+							{t('www.developerPolicy.sections.credentials.items.sourceHygiene.desc')}
+						</PolicySubsection>
 					</div>
 				</div>
 			),
@@ -297,7 +300,7 @@ export default function DeveloperPolicyPage() {
 								{t('www.developerPolicy.header.title')}
 							</h1>
 							<p className="text-sm text-(--text-muted) max-w-2xl mx-auto mb-4">{t('www.developerPolicy.header.subtitle')}</p>
-							<div className="text-sm font-medium tracking-wide uppercase text-(--text-muted)">{t('www.developerPolicy.header.effectiveDate')} 15 December 2026</div>
+							<div className="text-sm font-medium tracking-wide uppercase text-(--text-muted)">{t('www.developerPolicy.header.effectiveDate')} 25 December 2026</div>
 						</header>
 
 						<div className="bg-(--foreground)/30 backdrop-blur-md border border-(--border)/10 rounded-3xl p-10 shadow-sm space-y-16">

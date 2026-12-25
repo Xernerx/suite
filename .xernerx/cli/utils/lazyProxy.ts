@@ -1557,7 +1557,7 @@ export async function startLazyAppsSupervisor(options: LazySupervisorOptions): P
 			}
 		} catch {}
 
-		const child = spawn(`npx next dev -p ${app.internalPort} -H 127.0.0.1`, {
+		const child = spawn(`pnpm exec next dev -p ${app.internalPort} -H 127.0.0.1`, {
 			cwd: appCwd,
 			shell: true,
 			stdio: ['ignore', 'pipe', 'pipe'],

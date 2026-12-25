@@ -37,7 +37,7 @@ export default function registerShip(program: Command) {
 		.command('ship')
 		.description('Version, commit, tag, and push release')
 		.action(() => {
-			const versionProcess = spawnSync('npx @changesets/cli version', { stdio: 'inherit', shell: true });
+			const versionProcess = spawnSync('pnpm exec changeset version', { stdio: 'inherit', shell: true });
 			if (versionProcess.status !== 0) {
 				shipLog.warn('Versioning was skipped or failed. Aborting release.');
 				return;
@@ -45,7 +45,7 @@ export default function registerShip(program: Command) {
 			deduplicateChangelogDependencies(process.cwd());
 			runSync('git add .');
 			runSync('git commit -m "chore: release"');
-			runSync('npx @changesets/cli git-tag');
+			runSync('pnpm exec changeset git-tag');
 
 			// Push the branch commit first, then push any desktop@* or mobile@* release tags
 			// individually so GitHub's 3-tag push webhook limit never suppresses release.yml.

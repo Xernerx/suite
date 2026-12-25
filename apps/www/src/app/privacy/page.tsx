@@ -53,6 +53,9 @@ export default function Page() {
 					<PolicySubsection code="2.8" id="data-collected-2-8" title={t('www.privacy.sections.dataCollected.integration.title')}>
 						{t('www.privacy.sections.dataCollected.integration.desc')}
 					</PolicySubsection>
+					<PolicySubsection code="2.9" id="data-collected-2-9" title={t('www.privacy.sections.dataCollected.pulse.title')}>
+						{t('www.privacy.sections.dataCollected.pulse.desc')}
+					</PolicySubsection>
 				</div>
 			),
 		},
@@ -102,6 +105,9 @@ export default function Page() {
 					</PolicySubsection>
 					<PolicySubsection code="6.4" id="sharing-6-4">
 						{t('www.privacy.sections.sharing.items.3')}
+					</PolicySubsection>
+					<PolicySubsection code="6.5" id="sharing-6-5">
+						{t('www.privacy.sections.sharing.items.4')}
 					</PolicySubsection>
 				</div>
 			),
@@ -222,7 +228,7 @@ export default function Page() {
 							>
 								{t('www.privacy.header.title')}
 							</h1>
-							<div className="text-sm font-medium tracking-wide uppercase text-(--text-muted)">{t('www.privacy.header.effectiveDate')} 15 December 2026</div>
+							<div className="text-sm font-medium tracking-wide uppercase text-(--text-muted)">{t('www.privacy.header.effectiveDate')} 25 December 2026</div>
 						</header>
 
 						<div className="bg-(--foreground)/30 backdrop-blur-md border border-(--border)/10 rounded-3xl p-10 shadow-sm space-y-16">

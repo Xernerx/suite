@@ -74,7 +74,19 @@ export default function Page() {
 		{
 			id: 'local-storage',
 			title: t('www.cookies.sections.localStorage.title'),
-			content: <p>{t('www.cookies.sections.localStorage.content')}</p>,
+			content: (
+				<div className="space-y-3">
+					<PolicySubsection code="5.1" id="local-storage-5-1" title={t('www.cookies.sections.localStorage.suiteWeb.title')}>
+						{t('www.cookies.sections.localStorage.suiteWeb.desc')}
+					</PolicySubsection>
+					<PolicySubsection code="5.2" id="local-storage-5-2" title={t('www.cookies.sections.localStorage.suiteClients.title')}>
+						{t('www.cookies.sections.localStorage.suiteClients.desc')}
+					</PolicySubsection>
+					<PolicySubsection code="5.3" id="local-storage-5-3" title={t('www.cookies.sections.localStorage.pulse.title')}>
+						{t('www.cookies.sections.localStorage.pulse.desc')}
+					</PolicySubsection>
+				</div>
+			),
 		},
 		{
 			id: 'third-party',
@@ -146,7 +158,7 @@ export default function Page() {
 							>
 								{t('www.cookies.header.title')}
 							</h1>
-							<div className="text-sm font-medium tracking-wide uppercase text-(--text-muted)">{t('www.cookies.header.effectiveDate')} 15 December 2026</div>
+							<div className="text-sm font-medium tracking-wide uppercase text-(--text-muted)">{t('www.cookies.header.effectiveDate')} 25 December 2026</div>
 						</header>
 
 						<div className="bg-(--foreground)/30 backdrop-blur-md border border-(--border)/10 rounded-3xl p-10 shadow-sm space-y-16">

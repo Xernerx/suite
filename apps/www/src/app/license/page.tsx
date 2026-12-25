@@ -10,16 +10,23 @@ import { PageFaqSection } from '@/components/PageFaqSection';
 import { PolicySubsection, PolicyTocSidebar } from '@/components/PolicySubsection';
 
 const PLAIN_TEXT_LICENSE = `XERNERX STUDIOS PROPRIETARY & SAAS LICENSE
-Version 1.1 — December 2026
+Version 1.2 — December 2026
 
 Copyright (c) 2022-2026 Xernerx Studios. All rights reserved.
 
-This software, source code, documentation, visual design system, and associated
-services (collectively, the "Software"), including the Xernerx Suite, Virtue,
-YourApps, Metamorphosis, Zodiac, To-Do List Bot, Xernerx App, Xernerx Bot,
-Xernerx Blog, Xernerx Haste, Xernerx CDN, Xernerx Translate, Xernerx Panel,
-Xernerx Hosting Node Daemon (Wings), Xernerx Docs, Xernerx Examples, and the
-Xernerx Desktop and Mobile Clients, are the proprietary property of Xernerx
+This software, source code, documentation, visual design system, brand kit, and
+associated services (collectively, the "Software"), including the Xernerx Suite
+(all 15 *.xernerx.com web applications—Xernerx Home, Xernerx App, Account Hub,
+Developer Portal, Store, Docs, Info & Support Hub, Xernerx Blog, Xernerx Haste,
+Xernerx CDN, Xernerx Translate, Admin, Xernerx Hosting, Xernerx Panel, and
+Xernerx API—plus shared internal packages, backend daemons, and the Xernerx
+Desktop and Mobile Clients), Xernerx Pulse (Pulse Cloud at pulse.xernerx.com,
+Pulse Relay at relay.pulse.xernerx.com, Pulse Desktop, Pulse Mobile, Pulse
+Headless Bridge Daemon, internal @xernerx/pulse-* packages, and brand assets),
+the Xernerx Hosting Node Daemon (Wings), official Discord bots and services
+(Virtue, YourApps, Metamorphosis, Zodiac, Zodiac Stats, To-Do List Bot, Xernerx
+App, and Xernerx Bot), Xernerx Docs, Xernerx Examples, and Xernerx Organization
+Governance & Brand Assets (.github), are the proprietary property of Xernerx
 Studios ("Licensor").
 
 1. GRANT OF LIMITED SAAS & CLIENT ACCESS
@@ -27,14 +34,16 @@ Studios ("Licensor").
    Studios Terms of Service (https://xernerx.com/terms), Licensor grants you a
    limited, non-exclusive, non-transferable, non-sublicensable, revocable
    license to access and use the Software solely through the official hosted
-   web applications (*.xernerx.com), official Discord bot instances, public
-   REST/WebSocket APIs, and official Desktop and Mobile Client binaries
-   distributed by Xernerx Studios.
+   web applications (*.xernerx.com and pulse.xernerx.com), official relay
+   services (relay.pulse.xernerx.com), official Discord bot instances, public
+   REST/WebSocket APIs, and official Desktop, Mobile, and Headless Client
+   binaries distributed by Xernerx Studios.
 
    Authorized Xernerx Studios staff members, moderators, and translators are
-   granted limited permission to clone, inspect, and execute this repository
-   solely for internal development, testing, and localization on behalf of
-   Xernerx Studios.
+   granted limited permission to clone, inspect, and execute proprietary
+   repositories solely for internal development, testing, and localization on
+   behalf of Xernerx Studios, subject to the Internal Developer Policy
+   (https://xernerx.com/developer-policy).
 
 2. STRICT PROHIBITIONS & RESTRICTIONS
    Except as expressly permitted in writing by Xernerx Studios, you may NOT:
@@ -43,8 +52,9 @@ Studios ("Licensor").
        schemas, or UI components of the Software to any third party.
    (b) Host, deploy, or operate a public, private, or commercial instance,
        clone, fork, or derivative service based on the Software (including
-       competing Discord bots, dashboards, pastebins, hosting panels, or API
-       gateways).
+       competing Discord bots, dashboards, pastebins, translation gateways,
+       hosting panels, Wake-on-LAN / remote-power relay services, or API
+       gateways) without prior written authorization from Xernerx Studios.
    (c) Reverse-engineer, decompile, disassemble, scrape, or attempt to extract
        the source code, underlying algorithms, or private API endpoints of the
        Software, except to the minimum extent expressly required by applicable
@@ -56,10 +66,12 @@ Studios ("Licensor").
    This License grants no rights whatsoever to use the trade names, trademarks,
    service marks, logos, mascot artwork, domain names, or branding assets of
    Xernerx Studios—including "Xernerx", "Xernerx Studios", "Xernerx Suite",
-   "Xernerx Translate", "Xernerx Panel", "Virtue", "YourApps", "Metamorphosis",
-   "Zodiac", "To-Do List Bot", and all static media in \`packages/public\`. All
-   goodwill generated from the use of Xernerx Studios marks inures exclusively
-   to Xernerx Studios.
+   "Xernerx Pulse", "Pulse Cloud", "Pulse Relay", "Xernerx Translate",
+   "Xernerx Panel", "Xernerx Hosting", "Xernerx Haste", "Xernerx CDN",
+   "Virtue", "YourApps", "Metamorphosis", "Zodiac", "To-Do List Bot", and all
+   static media in \`packages/public\`, \`.github/brand\`, and \`apps/pulse/brand\`.
+   All goodwill generated from the use of Xernerx Studios marks inures
+   exclusively to Xernerx Studios.
 
 4. CONTRIBUTOR LICENSE GRANT (CLA)
    By submitting any pull request, code, localization dictionary translation,
@@ -69,13 +81,16 @@ Studios ("Licensor").
    proprietary or open-source terms) to use, reproduce, modify, distribute,
    and commercialize your contribution as part of the Software.
 
-5. OPEN-SOURCE SDK CARVE-OUT
+5. OPEN-SOURCE SDK CARVE-OUT & THIRD-PARTY COMPONENTS
    Standalone developer SDKs separately published by Xernerx Studios to the
    public npm registry—specifically \`@xernerx/framework\`, \`@xernerx/stats\`,
    \`@xernerx/commands\`, \`@xernerx/websocket\`, \`@xernerx/hooks\`,
    \`@xernerx/terminal\`, \`@xernerx/extension-builder\`, and \`xernerx\`—are
    licensed separately under the Apache License, Version 2.0, and are not
-   governed by the proprietary restrictions of this License.
+   governed by the proprietary restrictions of this License. Third-party
+   open-source components integrated into hosted services (such as
+   LibreTranslate and Meta NLLB-200) remain subject to their respective
+   upstream open-source licenses.
 
 6. TERMINATION
    This License is effective until terminated. Your rights under this License

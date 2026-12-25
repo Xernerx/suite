@@ -4,6 +4,17 @@
 
 All notable changes to the `store` application will be documented in this file.
 
+## 0.13.10
+
+### Patch Changes
+
+- Updated dependencies
+  - @xernerx/components@0.22.1
+  - @xernerx/lib@1.33.0
+  - @xernerx/providers@0.26.2
+  - @xernerx/feedback@0.7.7
+  - @xernerx/ui@0.11.2
+
 ## 0.13.9
 
 ### Patch Changes

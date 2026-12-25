@@ -629,15 +629,8 @@
 				},
 				"dataCollected": {
 					"title": "2. Informatie die we verzamelen",
-					"account": {
-						"title": "Account- & apparaatsessie-informatie:"
-					},
-					"connections": {
-						"title": "Gekoppelde accounts van derden:"
-					},
 					"usage": {
-						"title": "Gebruiks- & diagnostische gegevens:",
-						"desc": "Foutlogboeken, beveiligingsaudittrails en systeeminteracties om de platformstabiliteit te waarborgen, rate-limits te handhaven en misbruik te voorkomen."
+						"title": "Gebruiks- & diagnostische gegevens:"
 					}
 				},
 				"legalBasis": {
@@ -646,40 +639,24 @@
 				"usage": {
 					"title": "5. Hoe we informatie gebruiken"
 				},
-				"sharing": {
-					"title": "6. Gegevens delen"
-				},
 				"retention": {
 					"title": "7. Bewaartermijn van gegevens"
 				},
 				"security": {
 					"title": "8. Gegevensbeveiliging"
 				},
-				"rights": {
-					"title": "9. Jouw rechten (AVG / GDPR & CCPA)",
-					"content": "Onder gegevensbeschermingswetgeving zoals de AVG (GDPR) en CCPA heb je uitgebreide rechten met betrekking tot je persoonsgegevens. Je kunt de meeste van deze rechten direct uitoefenen via je Accountdashboard of door contact op te nemen met ons juridische team."
-				},
 				"cookies": {
-					"title": "10. Cookies & Tracking",
-					"content": "We gebruiken cookies en lokale opslag om je sessie veilig te houden op alle *.xernerx.com-subdomeinen, je thema- en werkruimtevoorkeuren te onthouden en de prestaties van de site te meten. Diensten van derden zoals Google AdSense kunnen met jouw toestemming ook cookies gebruiken om relevante advertenties weer te geven. Voor een volledig overzicht van alle cookies die we plaatsen en hoe je je voorkeuren beheert, lees ons ",
 					"linkText": "Cookiebeleid",
 					"contentSuffix": "."
 				},
 				"international": {
-					"title": "11. Internationale overdrachten",
-					"content": "Als persoonsgegevens worden overgedragen buiten je jurisdictie (waaronder buiten de Europese Economische Ruimte), implementeren we passende juridische en technische waarborgen om ervoor te zorgen dat je gegevens beschermd blijven."
-				},
-				"childrensPrivacy": {
-					"title": "12. Privacy van kinderen",
-					"content": "Onze diensten zijn niet gericht op kinderen jonger dan 13 jaar (of de wettelijke minimumleeftijd voor digitale toestemming in jouw land). Wij verzamelen niet bewust persoonsgegevens van kinderen. Als je vermoedt dat een kind persoonsgegevens aan ons heeft verstrekt, neem dan contact met ons op zodat wij deze direct kunnen verwijderen."
+					"title": "11. Internationale overdrachten"
 				},
 				"changes": {
-					"title": "13. Wijzigingen in dit beleid",
-					"content": "We kunnen dit privacybeleid periodiek bijwerken. Bij materiële wijzigingen werken we de versiedatum bij en vragen we ingelogde gebruikers om het herziene beleid te bekijken en te accepteren."
+					"title": "13. Wijzigingen in dit beleid"
 				},
 				"contact": {
-					"title": "14. Contact",
-					"prefix": "Voor privacygerelateerde vragen of gegevensverzoeken kun je contact opnemen met"
+					"title": "14. Contact"
 				}
 			},
 			"description": "legal@xernerx.com"

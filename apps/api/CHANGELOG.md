@@ -2,6 +2,17 @@
 
 # api
 
+## 0.40.1
+
+### Patch Changes
+
+- Updated dependencies
+  - @xernerx/components@0.22.1
+  - @xernerx/lib@1.33.0
+  - @xernerx/providers@0.26.2
+  - @xernerx/feedback@0.7.7
+  - @xernerx/ui@0.11.2
+
 ## 0.40.0
 
 ### Minor Changes

@@ -46,6 +46,9 @@ export default function Page() {
 					<PolicySubsection code="3.4" id="acceptable-use-3-4">
 						{t('www.terms.sections.acceptableUse.items.3')}
 					</PolicySubsection>
+					<PolicySubsection code="3.5" id="acceptable-use-3-5">
+						{t('www.terms.sections.acceptableUse.items.4')}
+					</PolicySubsection>
 				</div>
 			),
 		},
@@ -70,6 +73,9 @@ export default function Page() {
 						</PolicySubsection>
 						<PolicySubsection code="4.5" id="api-usage-4-5">
 							{t('www.terms.sections.apiUsage.items.4')}
+						</PolicySubsection>
+						<PolicySubsection code="4.6" id="api-usage-4-6">
+							{t('www.terms.sections.apiUsage.items.5')}
 						</PolicySubsection>
 					</div>
 				</div>
@@ -114,7 +120,16 @@ export default function Page() {
 		{
 			id: 'desktop-client',
 			title: t('www.terms.sections.desktopClient.title'),
-			content: <p>{t('www.terms.sections.desktopClient.content')}</p>,
+			content: (
+				<div className="space-y-3">
+					<PolicySubsection code="8.1" id="desktop-client-8-1" title={t('www.terms.sections.desktopClient.suite.title')}>
+						{t('www.terms.sections.desktopClient.suite.desc')}
+					</PolicySubsection>
+					<PolicySubsection code="8.2" id="desktop-client-8-2" title={t('www.terms.sections.desktopClient.pulse.title')}>
+						{t('www.terms.sections.desktopClient.pulse.desc')}
+					</PolicySubsection>
+				</div>
+			),
 		},
 		{
 			id: 'data',
@@ -262,7 +277,7 @@ export default function Page() {
 							>
 								{t('www.terms.header.title')}
 							</h1>
-							<div className="text-sm font-medium tracking-wide uppercase text-(--text-muted)">{t('www.terms.header.effectiveDate')} 15 December 2026</div>
+							<div className="text-sm font-medium tracking-wide uppercase text-(--text-muted)">{t('www.terms.header.effectiveDate')} 25 December 2026</div>
 						</header>
 
 						<div className="bg-(--foreground)/30 backdrop-blur-md border border-(--border)/10 rounded-3xl p-10 shadow-sm space-y-16">

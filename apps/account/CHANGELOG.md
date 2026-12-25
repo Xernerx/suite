@@ -2,6 +2,17 @@
 
 # auth
 
+## 2.18.7
+
+### Patch Changes
+
+- Updated dependencies
+  - @xernerx/components@0.22.1
+  - @xernerx/lib@1.33.0
+  - @xernerx/providers@0.26.2
+  - @xernerx/feedback@0.7.7
+  - @xernerx/ui@0.11.2
+
 ## 2.18.6
 
 ### Patch Changes

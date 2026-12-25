@@ -93,6 +93,13 @@ export default function SecurityPage() {
 			badge: t('www.security.sections.bots.zodiac.badge'),
 			points: [t('www.security.sections.bots.zodiac.points.0'), t('www.security.sections.bots.zodiac.points.1'), t('www.security.sections.bots.zodiac.points.2')],
 		},
+		{
+			id: 'suite-bots',
+			href: getEnvUrl('https://app.xernerx.com'),
+			title: t('www.security.sections.bots.suiteBots.title'),
+			badge: t('www.security.sections.bots.suiteBots.badge'),
+			points: [t('www.security.sections.bots.suiteBots.points.0'), t('www.security.sections.bots.suiteBots.points.1'), t('www.security.sections.bots.suiteBots.points.2')],
+		},
 	];
 
 	const sections: Section[] = [
@@ -120,6 +127,9 @@ export default function SecurityPage() {
 					</PolicySubsection>
 					<PolicySubsection code="2.5" id="authentication-2-5" title={t('www.security.sections.authentication.items.connections.title')}>
 						{t('www.security.sections.authentication.items.connections.desc')}
+					</PolicySubsection>
+					<PolicySubsection code="2.6" id="authentication-2-6" title={t('www.security.sections.authentication.items.pulse.title')}>
+						{t('www.security.sections.authentication.items.pulse.desc')}
 					</PolicySubsection>
 				</div>
 			),
@@ -217,6 +227,9 @@ export default function SecurityPage() {
 					</PolicySubsection>
 					<PolicySubsection code="6.5" id="infrastructure-6-5" title={t('www.security.sections.infrastructure.items.translate.title')}>
 						{t('www.security.sections.infrastructure.items.translate.desc')}
+					</PolicySubsection>
+					<PolicySubsection code="6.6" id="infrastructure-6-6" title={t('www.security.sections.infrastructure.items.pulse.title')}>
+						{t('www.security.sections.infrastructure.items.pulse.desc')}
 					</PolicySubsection>
 				</div>
 			),
@@ -378,7 +391,7 @@ export default function SecurityPage() {
 								{t('www.security.header.title')}
 							</h1>
 							<p className="max-w-3xl text-base text-(--text-muted) leading-relaxed">{t('www.security.header.subtitle')}</p>
-							<div className="text-xs font-medium tracking-wide uppercase text-(--text-muted)">{t('www.security.header.effectiveDate')} 15 December 2026</div>
+							<div className="text-xs font-medium tracking-wide uppercase text-(--text-muted)">{t('www.security.header.effectiveDate')} 25 December 2026</div>
 						</header>
 
 						{/* Core Security Pillars Bento */}

@@ -2,6 +2,22 @@
 
 # @xernerx/lib
 
+## 1.33.0
+
+### Minor Changes
+
+- ## Organization-Wide Legal & Privacy Policy Dictionaries
+  
+  Updated all six `www.*` legal policy sections in `en-GB.json` to accurately reflect the full Xernerx Studios organization and pruned stale legal overrides in secondary locales.
+  
+  ### Added
+  
+  - Xernerx Pulse & Subprocessor Disclosures: Documented Pulse Cloud accounts, network fingerprints, wallpapers, console integrations, Pulse storage keys, Postmark, Expo Push Notification Service, and SDK telemetry/fallback behavior.
+  
+  ### Changed
+  
+  - Policy Accuracy & Licensing: Aligned bot intent/behavior disclosures, cookie/storage inventories (including `color-theme` and `resolvedTheme`), exact session/draft TTLs, Hosting vs. Panel credential boundaries, and Proprietary & SaaS License v1.2 wording across all six policies.
+
 ## 1.32.0
 
 ### Minor Changes

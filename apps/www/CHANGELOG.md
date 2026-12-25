@@ -2,6 +2,33 @@
 
 # www
 
+## 0.32.0
+
+### Minor Changes
+
+- ## Organization-Wide Legal Policies & License v1.2
+  
+  Expanded all six legal and security pages (`/terms`, `/privacy`, `/cookies`, `/security`, `/license`, `/developer-policy`) to cover the entire Xernerx Studios ecosystem, including Xernerx Pulse, all official Discord bots and services, open-source SDKs, and Wings.
+  
+  ### Added
+  
+  - Xernerx Pulse Coverage: Added dedicated legal, privacy, client storage, and security subsections covering Pulse Cloud (`pulse.xernerx.com`), Pulse Relay (`relay.pulse.xernerx.com`), Desktop, Mobile, and Headless clients.
+  - Suite Bots & Developer Hygiene: Added security coverage for Xernerx Bot & Xernerx App and developer source-hygiene / error-log sanitization requirements.
+  
+  ### Changed
+  
+  - Proprietary & SaaS License v1.2: Upgraded `PLAIN_TEXT_LICENSE` to Version 1.2 (25 December 2026) covering Xernerx Suite, Xernerx Pulse, Wings, all official bots (including Zodiac Stats), docs, examples, and `.github` with the Apache-2.0 SDK carve-out.
+  - Effective Dates: Updated Effective / Last Reviewed dates across all six policy pages to 25 December 2026.
+
+### Patch Changes
+
+- Updated dependencies
+  - @xernerx/components@0.22.1
+  - @xernerx/lib@1.33.0
+  - @xernerx/providers@0.26.2
+  - @xernerx/feedback@0.7.7
+  - @xernerx/ui@0.11.2
+
 ## 0.31.0
 
 ### Minor Changes

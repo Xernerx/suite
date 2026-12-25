@@ -2,6 +2,23 @@
 
 # @xernerx/components
 
+## 0.22.1
+
+### Patch Changes
+
+- ## Bump Terms & Privacy Agreement Versions
+  
+  Updated re-agreement thresholds in `TermsPrompt` for the 25 December 2026 organization-wide policy update.
+  
+  ### Changed
+  
+  - TermsPrompt: Bumped `TERMS_VERSION` and `PRIVACY_VERSION` to `2026-12-25T00:00:00Z`.
+- Updated dependencies
+  - @xernerx/lib@1.33.0
+  - @xernerx/providers@0.26.2
+  - @xernerx/feedback@0.7.7
+  - @xernerx/ui@0.11.2
+
 ## 0.22.0
 
 ### Minor Changes

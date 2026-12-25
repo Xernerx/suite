@@ -2,6 +2,13 @@
 
 # @xernerx/ui
 
+## 0.11.2
+
+### Patch Changes
+
+- Updated dependencies
+  - @xernerx/providers@0.26.2
+
 ## 0.11.1
 
 ### Patch Changes

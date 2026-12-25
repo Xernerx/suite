@@ -433,15 +433,8 @@
 				},
 				"dataCollected": {
 					"title": "2. Information We Collect",
-					"account": {
-						"title": "Account & Device Session Information:"
-					},
-					"connections": {
-						"title": "Connected Third-Party Accounts:"
-					},
 					"usage": {
-						"title": "Usage & Diagnostic Data:",
-						"desc": "Error logs, security audit trails, and system interactions collected to maintain platform stability, enforce rate limits, and prevent abuse."
+						"title": "Usage & Diagnostic Data:"
 					}
 				},
 				"legalBasis": {
@@ -450,40 +443,24 @@
 				"usage": {
 					"title": "5. How We Use Information"
 				},
-				"sharing": {
-					"title": "6. Data Sharing"
-				},
 				"retention": {
 					"title": "7. Data Retention"
 				},
 				"security": {
 					"title": "8. Data Security"
 				},
-				"rights": {
-					"title": "9. Your Rights (GDPR & CCPA)",
-					"content": "Under data protection frameworks including the GDPR, UK GDPR, and CCPA, you have comprehensive rights over your personal data. You can exercise most of these rights instantly through your Account Dashboard or by contacting our legal team."
-				},
 				"cookies": {
-					"title": "10. Cookies & Tracking",
-					"content": "We use cookies and local storage to keep your session secure across *.xernerx.com subdomains, remember your theme and workspace preferences, and measure site performance. Third-party services such as Google AdSense may also use cookies to serve relevant advertisements based on your consent. For a complete breakdown of every cookie we set and how to manage your preferences, please read our ",
 					"linkText": "Cookie Policy",
 					"contentSuffix": "."
 				},
 				"international": {
-					"title": "11. International Transfers",
-					"content": "If personal data is transferred outside your jurisdiction (including outside the European Economic Area or the United Kingdom), we implement appropriate legal and technical safeguards to ensure your data remains protected."
-				},
-				"childrensPrivacy": {
-					"title": "12. Children's Privacy (COPPA)",
-					"content": "Our services are not directed to children under the age of 13 (or the minimum digital consent age in your jurisdiction). We do not knowingly collect personal information from children. If you believe a child has provided us with personal data, please contact us so we can promptly delete it."
+					"title": "11. International Transfers"
 				},
 				"changes": {
-					"title": "13. Changes to This Policy",
-					"content": "We may update this Privacy Policy periodically. When material changes occur, we update the policy version timestamp and prompt authenticated users to review and accept the revised policy."
+					"title": "13. Changes to This Policy"
 				},
 				"contact": {
-					"title": "14. Contact",
-					"prefix": "For privacy-related inquiries or data requests, contact"
+					"title": "14. Contact"
 				}
 			},
 			"description": "legal@xernerx.com"
